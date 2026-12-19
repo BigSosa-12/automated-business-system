@@ -304,3 +304,27 @@ test('verified 50 receipts retain morning success when the latest send report is
   assert.equal(s.outreach.windows[0].state,'COMPLETED');
   assert.equal(s.outreach.windows[1].state,'SKIPPED');
 });
+
+
+test('explicit OAuth refresh failure blocks dispatch even with passing safety audit', () => {
+  const s = build(fixture({ gmailBlocked: false, reports: {
+    'foundry_gmail_reconcile_report.json': { at: '2026-11-04T16:00:00Z', status: 'BLOCKED', reason: 'GMAIL_AUTH_FAILED_400' },
+    'foundry_daily_audit.json': { at: '2026-11-04T16:00:00Z', status: 'FAIL', failures: ['SENT_HISTORY_NOT_RECONCILED_WITH_GMAIL'], counts: { database_ready: 3, send_eligible_email: 0 } }
+  }}));
+  assert.equal(s.health.status, 'BLOCKED');
+  assert.equal(s.health.checks.find(c => c.id === 'gmail_authorization').state, 'FAIL');
+  assert.equal(s.health.checks.find(c => c.id === 'ledger_reconciliation').state, 'FAIL');
+  assert.ok(s.alerts.some(a => a.id === 'NO_SEND_ELIGIBLE'));
+  assert.ok(s.alerts.some(a => a.id === 'GMAIL_AUTH_MISSING'));
+});
+test('Saturday recovery reports expose only aggregate counts, never inbound data', () => {
+  const s = build(fixture({ reports: {
+    'foundry_saturday_recovery_2026-11-04.json': { run_date: '2026-11-04', actual: { cold_emails_accepted: 0, inbound_quote_replies_persisted: 2, previous_contact_candidates_excluded: 10 }, repairs: [{ file: 'secret.txt', change: 'private' }], fixture_regression: { existing_regression_tests_passed: 34, existing_regression_tests_failed: 0 }, inbound: [{ email: 'private@example.com', body: 'private test text' }] }
+  }}));
+  assert.ok(s.alerts.some(a => a.id === 'SATURDAY_RECOVERY_RESULT' && a.detail.includes('0 cold emails accepted')));
+  assert.ok(s.alerts.some(a => a.id === 'SATURDAY_RECOVERY_REPAIRS'));
+  assert.ok(!JSON.stringify(s).includes('private@example.com'));
+  assert.ok(!JSON.stringify(s).includes('private test text'));
+  assert.ok(!JSON.stringify(s).includes('secret.txt'));
+  assert.deepEqual(validateSnapshot(s), []);
+});

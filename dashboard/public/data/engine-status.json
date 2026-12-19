@@ -1,6 +1,6 @@
 {
  "schemaVersion": 1,
- "generatedAt": "2026-12-19T20:07:52.113Z",
+ "generatedAt": "2026-12-19T20:12:52.304Z",
  "lastLogAt": "2026-12-19T20:05:49.596Z",
  "thresholds": {
   "snapshotStaleMin": 75,
@@ -25,7 +25,7 @@
  "process": null,
  "heartbeats": {
   "exporter": {
-   "lastSuccessAt": "2026-12-19T20:07:52.113Z",
+   "lastSuccessAt": "2026-12-19T20:12:52.304Z",
    "lastError": null,
    "staleAfterMin": 75,
    "note": "Age is judged from this file’s publish time on GitHub Pages"
@@ -369,16 +369,6 @@
    "title": "No preparation report today",
    "evidence": [
     "Expected by 8:40 AM ET; latest report 2026-12-18T22:00:12.044Z"
-   ]
-  },
-  {
-   "id": "SLOW_VS_BASELINE",
-   "rank": 72,
-   "severity": "WARNING",
-   "title": "Step slower than its baseline",
-   "evidence": [
-    "FoundryRefillPlan.js: 1193s vs median 1s (30 samples, threshold 2×)",
-    "FoundryOfficialSiteDiscovery.js: 57s vs median 13s (30 samples, threshold 2×)"
    ]
   },
   {

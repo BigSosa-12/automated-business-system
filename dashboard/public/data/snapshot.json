@@ -1,7 +1,7 @@
 {
  "schemaVersion": 1,
- "generatedAt": "2026-12-19T21:52:52.708Z",
- "sourceAsOf": "2026-12-19T21:00:07.661Z",
+ "generatedAt": "2026-12-19T22:17:51.466Z",
+ "sourceAsOf": "2026-12-19T22:00:16.560Z",
  "timezone": "America/New_York",
  "exporter": {
   "version": "1.0.0",
@@ -64,7 +64,7 @@
     "id": "preparation_fresh",
     "label": "Preparation freshness",
     "state": "OK",
-    "detail": "Last prepared 23.9h ago",
+    "detail": "Last prepared 0.3h ago",
     "blocking": false
    },
    {
@@ -544,7 +544,7 @@
     "errors": null,
     "runId": null,
     "evidence": "NONE",
-    "state": "SCHEDULED"
+    "state": "UNKNOWN"
    }
   ],
   "lastDispatch": {
@@ -554,9 +554,9 @@
    "state": "COMPLETED",
    "blockers": []
   },
-  "nextDispatchAt": "2026-12-19T22:00:00.000Z",
+  "nextDispatchAt": "2026-12-20T14:00:00.000Z",
   "lastPreparation": {
-   "at": "2026-12-18T22:00:12.044Z",
+   "at": "2026-12-19T22:00:14.579Z",
    "rows": 0,
    "state": "COMPLETED"
   }
@@ -676,7 +676,7 @@
   {
    "id": "VALIDATION",
    "label": "Validation",
-   "lastRun": "2026-12-19T19:44:58.619Z",
+   "lastRun": "2026-12-19T22:00:15.405Z",
    "lastSuccess": null,
    "durationSec": null,
    "status": "FAILED",
@@ -698,8 +698,8 @@
   {
    "id": "QUEUE_PREPARATION",
    "label": "Queue Prep",
-   "lastRun": "2026-12-18T22:00:12.044Z",
-   "lastSuccess": "2026-12-18T22:00:12.044Z",
+   "lastRun": "2026-12-19T22:00:14.579Z",
+   "lastSuccess": "2026-12-19T22:00:14.579Z",
    "durationSec": null,
    "status": "OK",
    "items": 0,
@@ -709,8 +709,8 @@
   {
    "id": "DISPATCH",
    "label": "Dispatch",
-   "lastRun": "2026-12-18T22:00:05.530Z",
-   "lastSuccess": "2026-12-18T22:00:05.530Z",
+   "lastRun": "2026-12-19T22:00:04.578Z",
+   "lastSuccess": "2026-12-19T22:00:04.578Z",
    "durationSec": null,
    "status": "OK",
    "items": 0,
@@ -720,7 +720,7 @@
   {
    "id": "REPLY_PROCESSING",
    "label": "Replies",
-   "lastRun": "2026-12-18T22:00:17.269Z",
+   "lastRun": "2026-12-19T22:00:16.560Z",
    "lastSuccess": null,
    "durationSec": null,
    "status": "UNKNOWN",
@@ -1131,7 +1131,7 @@
     "completed": 0,
     "failed": 0,
     "blocked": 0,
-    "unknown": 2
+    "unknown": 3
    }
   ],
   "conversionTrend": []
@@ -1143,7 +1143,7 @@
    "title": "Gmail authorization missing",
    "detail": "Sending is gated until both Gmail accounts are authorized and history is reconciled.",
    "firstDetected": "2026-12-19T19:53:56.857Z",
-   "lastDetected": "2026-12-19T21:52:52.708Z",
+   "lastDetected": "2026-12-19T22:17:51.466Z",
    "state": "ACTIVE"
   },
   {
@@ -1152,7 +1152,7 @@
    "title": "Dispatch history gate blocked",
    "detail": "Reconcile both Gmail histories before any cold outreach. READY routes are candidate routes, not approved recipients.",
    "firstDetected": "2026-12-19T19:53:56.857Z",
-   "lastDetected": "2026-12-19T21:52:52.708Z",
+   "lastDetected": "2026-12-19T22:17:51.466Z",
    "state": "ACTIVE"
   },
   {
@@ -1161,7 +1161,7 @@
    "title": "Zero send-eligible email routes",
    "detail": "10 candidate READY routes; 0 final send-eligible routes in the latest audit.",
    "firstDetected": "2026-12-19T19:53:56.857Z",
-   "lastDetected": "2026-12-19T21:52:52.708Z",
+   "lastDetected": "2026-12-19T22:17:51.466Z",
    "state": "ACTIVE"
   },
   {
@@ -1170,7 +1170,7 @@
    "title": "Daily audit failing",
    "detail": "sent history not reconciled with gmail",
    "firstDetected": "2026-12-19T19:50:15.332Z",
-   "lastDetected": "2026-12-19T21:52:52.708Z",
+   "lastDetected": "2026-12-19T22:17:51.466Z",
    "state": "ACTIVE"
   },
   {
@@ -1179,7 +1179,7 @@
    "title": "EMAIL-ready inventory critical",
    "detail": "5 campaign(s) under 150 EMAIL-ready: Interior detailing, Property services, Website design, Inquiry follow-up, Estimate follow-up.",
    "firstDetected": "2026-11-04T17:56:36.760Z",
-   "lastDetected": "2026-12-19T21:52:52.708Z",
+   "lastDetected": "2026-12-19T22:17:51.466Z",
    "state": "ACTIVE"
   },
   {
@@ -1188,7 +1188,7 @@
    "title": "CRM / handoff mismatch",
    "detail": "READY count differs from the latest handoff export.",
    "firstDetected": "2026-12-19T19:50:15.332Z",
-   "lastDetected": "2026-12-19T21:52:52.708Z",
+   "lastDetected": "2026-12-19T22:17:51.466Z",
    "state": "ACTIVE"
   },
   {
@@ -1197,7 +1197,7 @@
    "title": "Recovery report · 2026-12-19",
    "detail": "0 cold emails accepted; 2 inbound quote replies recorded; 10 prior-contact routes excluded. Separate from routine dispatch.",
    "firstDetected": "2026-12-19T19:53:56.857Z",
-   "lastDetected": "2026-12-19T21:52:52.708Z",
+   "lastDetected": "2026-12-19T22:17:51.466Z",
    "state": "ACTIVE"
   },
   {
@@ -1206,7 +1206,7 @@
    "title": "Recovery repairs verified",
    "detail": "4 engine modules repaired: refill exclusion, website candidate eligibility, audit accuracy, official-site discovery. 34 tests passed, 0 failed. Fixture inventory is not live.",
    "firstDetected": "2026-12-19T19:53:56.857Z",
-   "lastDetected": "2026-12-19T21:52:52.708Z",
+   "lastDetected": "2026-12-19T22:17:51.466Z",
    "state": "ACTIVE"
   }
  ],
@@ -1476,7 +1476,7 @@
      "completed": 0,
      "failed": 0,
      "blocked": 0,
-     "unknown": 2
+     "unknown": 3
     }
    }
   ]
@@ -1548,27 +1548,27 @@
    {
     "name": "foundry_daily_audit",
     "present": true,
-    "asOf": "2026-12-19T19:44:58.619Z"
+    "asOf": "2026-12-19T22:00:15.405Z"
    },
    {
     "name": "foundry_day_review",
     "present": true,
-    "asOf": "2026-12-18T22:00:17.269Z"
+    "asOf": "2026-12-19T22:00:16.560Z"
    },
    {
     "name": "foundry_safety_audit",
     "present": true,
-    "asOf": "2026-12-19T19:44:58.775Z"
+    "asOf": "2026-12-19T22:00:15.834Z"
    },
    {
     "name": "foundry_safe_dispatch_report",
     "present": true,
-    "asOf": "2026-12-18T22:00:05.530Z"
+    "asOf": "2026-12-19T22:00:04.578Z"
    },
    {
     "name": "foundry_final_handoff_report",
     "present": true,
-    "asOf": "2026-12-18T22:00:12.044Z"
+    "asOf": "2026-12-19T22:00:14.579Z"
    },
    {
     "name": "foundry_production_report",

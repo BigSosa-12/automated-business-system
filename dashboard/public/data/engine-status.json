@@ -1,7 +1,7 @@
 {
  "schemaVersion": 1,
- "generatedAt": "2026-12-20T19:03:25.469Z",
- "lastLogAt": "2026-12-20T19:03:44.984Z",
+ "generatedAt": "2026-12-20T19:07:55.609Z",
+ "lastLogAt": "2026-12-20T19:07:11.390Z",
  "thresholds": {
   "snapshotStaleMin": 75,
   "processingTtlMin": 6,
@@ -25,8 +25,8 @@
  "process": null,
  "heartbeats": {
   "exporter": {
-   "lastSuccessAt": "2026-12-20T19:03:25.469Z",
-   "lastError": null,
+   "lastSuccessAt": "2026-12-20T19:07:55.609Z",
+   "lastError": "spawnSync git ETIMEDOUT",
    "staleAfterMin": 75,
    "note": "Age is judged from this file’s publish time on GitHub Pages"
   },
@@ -362,6 +362,16 @@
    ]
   },
   {
+   "id": "PUBLISH_FAILURE",
+   "rank": 85,
+   "severity": "WARNING",
+   "stage": null,
+   "title": "Snapshot publishing failed",
+   "evidence": [
+    "spawnSync git ETIMEDOUT"
+   ]
+  },
+  {
    "id": "MISSED_PREP",
    "rank": 80,
    "severity": "WARNING",
@@ -379,7 +389,8 @@
    "title": "Step slower than its baseline",
    "evidence": [
     "ImportDiscovery.js: 108s vs median 13s (30 samples, threshold 2×)",
-    "CategorizeAllBusinesses.js: 33s vs median 1s (30 samples, threshold 2×)"
+    "CategorizeAllBusinesses.js: 33s vs median 1s (30 samples, threshold 2×)",
+    "FoundryOfficialSiteDiscovery.js: 206s vs median 25s (30 samples, threshold 2×)"
    ]
   },
   {
@@ -1189,7 +1200,6 @@
    5
   ],
   "FoundryOfficialSiteDiscovery.js": [
-   3,
    0,
    4,
    55,
@@ -1218,7 +1228,8 @@
    0,
    46,
    57,
-   27
+   27,
+   206
   ],
   "FoundryVerifyOfficialContacts.js": [
    1,

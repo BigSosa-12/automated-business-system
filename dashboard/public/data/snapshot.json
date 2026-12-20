@@ -1,6 +1,6 @@
 {
  "schemaVersion": 1,
- "generatedAt": "2026-12-20T17:22:54.098Z",
+ "generatedAt": "2026-12-20T17:27:54.503Z",
  "sourceAsOf": "2026-12-20T17:12:15.118Z",
  "timezone": "America/New_York",
  "exporter": {
@@ -15,7 +15,8 @@
    "Gmail authorization: Configuration / authorization incomplete; sender is gated",
    "Daily quality audit: SENT_HISTORY_NOT_RECONCILED_WITH_GMAIL",
    "Gmail ↔ CRM ledger reconciliation: Historical Gmail sends not reconciled; zero local sends is not proof of zero sent",
-   "READY vs handoff export: CRM 10 · exported 0 · confirmed since export 0"
+   "READY vs handoff export: CRM 10 · exported 0 · confirmed since export 0",
+   "Dashboard exporter: Last publish problem: spawnSync git ETIMEDOUT"
   ],
   "checks": [
    {
@@ -64,7 +65,7 @@
     "id": "preparation_fresh",
     "label": "Preparation freshness",
     "state": "OK",
-    "detail": "Last prepared 19.4h ago",
+    "detail": "Last prepared 19.5h ago",
     "blocking": false
    },
    {
@@ -105,8 +106,8 @@
    {
     "id": "exporter_last_run",
     "label": "Dashboard exporter",
-    "state": "OK",
-    "detail": "Last export succeeded",
+    "state": "WARN",
+    "detail": "Last publish problem: spawnSync git ETIMEDOUT",
     "blocking": false
    }
   ],
@@ -1150,7 +1151,7 @@
    "title": "Gmail authorization missing",
    "detail": "Sending is gated until both Gmail accounts are authorized and history is reconciled.",
    "firstDetected": "2026-12-19T19:53:56.857Z",
-   "lastDetected": "2026-12-20T17:22:54.098Z",
+   "lastDetected": "2026-12-20T17:27:54.503Z",
    "state": "ACTIVE"
   },
   {
@@ -1159,7 +1160,7 @@
    "title": "Dispatch history gate blocked",
    "detail": "Reconcile both Gmail histories before any cold outreach. READY routes are candidate routes, not approved recipients.",
    "firstDetected": "2026-12-19T19:53:56.857Z",
-   "lastDetected": "2026-12-20T17:22:54.098Z",
+   "lastDetected": "2026-12-20T17:27:54.503Z",
    "state": "ACTIVE"
   },
   {
@@ -1168,7 +1169,7 @@
    "title": "Zero send-eligible email routes",
    "detail": "10 candidate READY routes; 0 final send-eligible routes in the latest audit.",
    "firstDetected": "2026-12-19T19:53:56.857Z",
-   "lastDetected": "2026-12-20T17:22:54.098Z",
+   "lastDetected": "2026-12-20T17:27:54.503Z",
    "state": "ACTIVE"
   },
   {
@@ -1177,7 +1178,7 @@
    "title": "Daily audit failing",
    "detail": "sent history not reconciled with gmail",
    "firstDetected": "2026-12-19T19:50:15.332Z",
-   "lastDetected": "2026-12-20T17:22:54.098Z",
+   "lastDetected": "2026-12-20T17:27:54.503Z",
    "state": "ACTIVE"
   },
   {
@@ -1186,7 +1187,7 @@
    "title": "EMAIL-ready inventory critical",
    "detail": "5 campaign(s) under 150 EMAIL-ready: Interior detailing, Property services, Website design, Inquiry follow-up, Estimate follow-up.",
    "firstDetected": "2026-11-04T17:56:36.760Z",
-   "lastDetected": "2026-12-20T17:22:54.098Z",
+   "lastDetected": "2026-12-20T17:27:54.503Z",
    "state": "ACTIVE"
   },
   {
@@ -1195,7 +1196,16 @@
    "title": "CRM / handoff mismatch",
    "detail": "READY count differs from the latest handoff export.",
    "firstDetected": "2026-12-19T19:50:15.332Z",
-   "lastDetected": "2026-12-20T17:22:54.098Z",
+   "lastDetected": "2026-12-20T17:27:54.503Z",
+   "state": "ACTIVE"
+  },
+  {
+   "id": "EXPORT_PUBLISH_FAILURE",
+   "severity": "WARNING",
+   "title": "GitHub publish failure",
+   "detail": "spawnSync git ETIMEDOUT",
+   "firstDetected": "2026-12-20T17:27:54.503Z",
+   "lastDetected": "2026-12-20T17:27:54.503Z",
    "state": "ACTIVE"
   },
   {
@@ -1204,7 +1214,7 @@
    "title": "Recovery report · 2026-12-19",
    "detail": "0 cold emails accepted; 2 inbound quote replies recorded; 10 prior-contact routes excluded. Separate from routine dispatch.",
    "firstDetected": "2026-12-19T19:53:56.857Z",
-   "lastDetected": "2026-12-20T17:22:54.098Z",
+   "lastDetected": "2026-12-20T17:27:54.503Z",
    "state": "ACTIVE"
   },
   {
@@ -1213,7 +1223,7 @@
    "title": "Recovery repairs verified",
    "detail": "4 engine modules repaired: refill exclusion, website candidate eligibility, audit accuracy, official-site discovery. 34 tests passed, 0 failed. Fixture inventory is not live.",
    "firstDetected": "2026-12-19T19:53:56.857Z",
-   "lastDetected": "2026-12-20T17:22:54.098Z",
+   "lastDetected": "2026-12-20T17:27:54.503Z",
    "state": "ACTIVE"
   }
  ],

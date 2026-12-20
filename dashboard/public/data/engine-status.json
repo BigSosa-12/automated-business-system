@@ -1,6 +1,6 @@
 {
  "schemaVersion": 1,
- "generatedAt": "2026-12-20T19:17:56.256Z",
+ "generatedAt": "2026-12-20T19:23:31.643Z",
  "lastLogAt": "2026-12-20T19:17:23.011Z",
  "thresholds": {
   "snapshotStaleMin": 75,
@@ -25,8 +25,8 @@
  "process": null,
  "heartbeats": {
   "exporter": {
-   "lastSuccessAt": "2026-12-20T19:17:56.256Z",
-   "lastError": "spawnSync git ETIMEDOUT",
+   "lastSuccessAt": "2026-12-20T19:23:31.643Z",
+   "lastError": null,
    "staleAfterMin": 75,
    "note": "Age is judged from this file’s publish time on GitHub Pages"
   },
@@ -362,16 +362,6 @@
    ]
   },
   {
-   "id": "PUBLISH_FAILURE",
-   "rank": 85,
-   "severity": "WARNING",
-   "stage": null,
-   "title": "Snapshot publishing failed",
-   "evidence": [
-    "spawnSync git ETIMEDOUT"
-   ]
-  },
-  {
    "id": "MISSED_PREP",
    "rank": 80,
    "severity": "WARNING",
@@ -379,18 +369,6 @@
    "title": "No preparation report today",
    "evidence": [
     "Expected by 8:40 AM ET; latest report 2026-12-19T22:00:14.579Z"
-   ]
-  },
-  {
-   "id": "SLOW_VS_BASELINE",
-   "rank": 72,
-   "severity": "WARNING",
-   "stage": "CLASSIFICATION",
-   "title": "Step slower than its baseline",
-   "evidence": [
-    "CategorizeAllBusinesses.js: 77s vs median 1s (30 samples, threshold 2×)",
-    "EnrichPublicContacts.js: 447s vs median 18s (30 samples, threshold 2×)",
-    "LocalDigitalEnrich.js: 55s vs median 0s (30 samples, threshold 2×)"
    ]
   },
   {

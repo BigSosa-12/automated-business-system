@@ -1,6 +1,6 @@
 {
  "schemaVersion": 1,
- "generatedAt": "2026-12-20T19:07:55.609Z",
+ "generatedAt": "2026-12-20T19:13:55.807Z",
  "lastLogAt": "2026-12-20T19:07:11.390Z",
  "thresholds": {
   "snapshotStaleMin": 75,
@@ -25,7 +25,7 @@
  "process": null,
  "heartbeats": {
   "exporter": {
-   "lastSuccessAt": "2026-12-20T19:07:55.609Z",
+   "lastSuccessAt": "2026-12-20T19:13:55.807Z",
    "lastError": "spawnSync git ETIMEDOUT",
    "staleAfterMin": 75,
    "note": "Age is judged from this file’s publish time on GitHub Pages"
@@ -379,18 +379,6 @@
    "title": "No preparation report today",
    "evidence": [
     "Expected by 8:40 AM ET; latest report 2026-12-19T22:00:14.579Z"
-   ]
-  },
-  {
-   "id": "SLOW_VS_BASELINE",
-   "rank": 72,
-   "severity": "WARNING",
-   "stage": "DISCOVERY",
-   "title": "Step slower than its baseline",
-   "evidence": [
-    "ImportDiscovery.js: 108s vs median 13s (30 samples, threshold 2×)",
-    "CategorizeAllBusinesses.js: 33s vs median 1s (30 samples, threshold 2×)",
-    "FoundryOfficialSiteDiscovery.js: 206s vs median 25s (30 samples, threshold 2×)"
    ]
   },
   {

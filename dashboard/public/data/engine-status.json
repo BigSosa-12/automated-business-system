@@ -1,7 +1,7 @@
 {
  "schemaVersion": 1,
- "generatedAt": "2026-12-20T17:11:31.113Z",
- "lastLogAt": "2026-12-20T17:12:10.381Z",
+ "generatedAt": "2026-12-20T17:17:52.201Z",
+ "lastLogAt": "2026-12-20T17:13:54.488Z",
  "thresholds": {
   "snapshotStaleMin": 75,
   "processingTtlMin": 6,
@@ -22,26 +22,18 @@
  "stoppedKind": "BLOCKED",
  "caution": false,
  "headline": "Gmail authorization incomplete",
- "process": {
-  "mode": "Prepare",
-  "jobId": "prepare-2026-12-20-0720",
-  "stage": "VERIFICATION",
-  "startedAtLowerBound": "2026-12-20T17:12:10.381Z",
-  "elapsedSecAtLeast": 0,
-  "items": null,
-  "evidence": "foundry_execution.lock held inside a scheduled window"
- },
+ "process": null,
  "heartbeats": {
   "exporter": {
-   "lastSuccessAt": "2026-12-20T17:11:31.113Z",
+   "lastSuccessAt": "2026-12-20T17:17:52.201Z",
    "lastError": null,
    "staleAfterMin": 75,
    "note": "Age is judged from this file’s publish time on GitHub Pages"
   },
   "pipeline": {
-   "state": "RUNNING",
+   "state": "NO_RUN_EVIDENCE_TODAY",
    "lastPreparationAt": "2026-12-19T22:00:14.579Z",
-   "lock": "HELD"
+   "lock": "FREE"
   },
   "dispatch": {
    "state": "BLOCKED",
@@ -171,9 +163,9 @@
   {
    "id": "VERIFICATION",
    "label": "Verification",
-   "state": "ACTIVE",
+   "state": "FAILED",
    "lastSuccess": "2026-12-20T17:12:10.381Z",
-   "activity": "Preparation run holds the execution lock",
+   "activity": null,
    "errors": 1,
    "reason": "Audit failing: sent history not reconciled with gmail",
    "items": 10,
@@ -212,7 +204,7 @@
     ],
     "durationSec": 1029.641,
     "baselineMedianSec": null,
-    "latestIssue": null
+    "latestIssue": "Audit failing: sent history not reconciled with gmail"
    }
   },
   {
@@ -357,9 +349,7 @@
    }
   }
  ],
- "activePathways": [
-  "VERIFICATION"
- ],
+ "activePathways": [],
  "diagnostics": [
   {
    "id": "GMAIL_AUTH",
@@ -369,6 +359,25 @@
    "title": "Gmail authorization incomplete",
    "evidence": [
     "safety_control:"
+   ]
+  },
+  {
+   "id": "MISSED_PREP",
+   "rank": 80,
+   "severity": "WARNING",
+   "stage": "QUEUE_PREPARATION",
+   "title": "No preparation report today",
+   "evidence": [
+    "Expected by 8:40 AM ET; latest report 2026-12-19T22:00:14.579Z"
+   ]
+  },
+  {
+   "id": "SLOW_VS_BASELINE",
+   "rank": 72,
+   "severity": "WARNING",
+   "title": "Step slower than its baseline",
+   "evidence": [
+    "FoundryGmailReconcile.js: 99s vs median 17s (30 samples, threshold 2×)"
    ]
   },
   {
@@ -487,7 +496,6 @@
    1
   ],
   "FoundryGmailReconcile.js": [
-   17,
    49,
    12,
    24,
@@ -516,7 +524,8 @@
    15,
    12,
    3,
-   4
+   4,
+   99
   ],
   "FoundryRefillPlan.js": [
    1,

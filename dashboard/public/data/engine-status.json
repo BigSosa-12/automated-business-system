@@ -1,7 +1,7 @@
 {
  "schemaVersion": 1,
- "generatedAt": "2026-12-20T08:47:59.422Z",
- "lastLogAt": "2026-12-19T23:01:20.566Z",
+ "generatedAt": "2026-12-20T17:11:31.113Z",
+ "lastLogAt": "2026-12-20T17:12:10.381Z",
  "thresholds": {
   "snapshotStaleMin": 75,
   "processingTtlMin": 6,
@@ -22,18 +22,26 @@
  "stoppedKind": "BLOCKED",
  "caution": false,
  "headline": "Gmail authorization incomplete",
- "process": null,
+ "process": {
+  "mode": "Prepare",
+  "jobId": "prepare-2026-12-20-0720",
+  "stage": "VERIFICATION",
+  "startedAtLowerBound": "2026-12-20T17:12:10.381Z",
+  "elapsedSecAtLeast": 0,
+  "items": null,
+  "evidence": "foundry_execution.lock held inside a scheduled window"
+ },
  "heartbeats": {
   "exporter": {
-   "lastSuccessAt": "2026-12-20T08:47:59.422Z",
+   "lastSuccessAt": "2026-12-20T17:11:31.113Z",
    "lastError": null,
    "staleAfterMin": 75,
    "note": "Age is judged from this file’s publish time on GitHub Pages"
   },
   "pipeline": {
-   "state": "NO_RUN_EVIDENCE_TODAY",
+   "state": "RUNNING",
    "lastPreparationAt": "2026-12-19T22:00:14.579Z",
-   "lock": "FREE"
+   "lock": "HELD"
   },
   "dispatch": {
    "state": "BLOCKED",
@@ -46,7 +54,7 @@
     {
      "id": "MORNING",
      "label": "9:00 AM ET Dispatch",
-     "state": "SCHEDULED"
+     "state": "UNKNOWN"
     },
     {
      "id": "MIDDAY",
@@ -60,8 +68,8 @@
     }
    ],
    "next": {
-    "label": "9:00 AM ET Dispatch",
-    "at": "2026-12-20T14:00:00.000Z"
+    "label": "1:00 PM ET Dispatch",
+    "at": "2026-12-20T18:00:00.000Z"
    }
   }
  },
@@ -163,14 +171,19 @@
   {
    "id": "VERIFICATION",
    "label": "Verification",
-   "state": "FAILED",
-   "lastSuccess": "2026-12-19T21:00:07.247Z",
-   "activity": null,
+   "state": "ACTIVE",
+   "lastSuccess": "2026-12-20T17:12:10.381Z",
+   "activity": "Preparation run holds the execution lock",
    "errors": 1,
    "reason": "Audit failing: sent history not reconciled with gmail",
    "items": 10,
    "detail": {
     "recent": [
+     {
+      "at": "2026-12-20T17:12:10.381Z",
+      "text": "ReconcileSuppression.js completed",
+      "ok": true
+     },
      {
       "at": "2026-12-19T22:00:15.405Z",
       "text": "Report written (failed)",
@@ -195,16 +208,11 @@
       "at": "2026-12-15T21:00:08.866Z",
       "text": "ReconcileSuppression.js completed",
       "ok": true
-     },
-     {
-      "at": "2026-12-15T17:00:08.985Z",
-      "text": "ReconcileSuppression.js completed",
-      "ok": true
      }
     ],
     "durationSec": 1029.641,
     "baselineMedianSec": null,
-    "latestIssue": "Audit failing: sent history not reconciled with gmail"
+    "latestIssue": null
    }
   },
   {
@@ -349,7 +357,9 @@
    }
   }
  ],
- "activePathways": [],
+ "activePathways": [
+  "VERIFICATION"
+ ],
  "diagnostics": [
   {
    "id": "GMAIL_AUTH",

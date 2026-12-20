@@ -1,7 +1,7 @@
 {
  "schemaVersion": 1,
- "generatedAt": "2026-12-20T19:13:55.807Z",
- "lastLogAt": "2026-12-20T19:07:11.390Z",
+ "generatedAt": "2026-12-20T19:17:56.256Z",
+ "lastLogAt": "2026-12-20T19:17:23.011Z",
  "thresholds": {
   "snapshotStaleMin": 75,
   "processingTtlMin": 6,
@@ -25,15 +25,15 @@
  "process": null,
  "heartbeats": {
   "exporter": {
-   "lastSuccessAt": "2026-12-20T19:13:55.807Z",
+   "lastSuccessAt": "2026-12-20T19:17:56.256Z",
    "lastError": "spawnSync git ETIMEDOUT",
    "staleAfterMin": 75,
    "note": "Age is judged from this file’s publish time on GitHub Pages"
   },
   "pipeline": {
-   "state": "LOCK_ANOMALY",
+   "state": "NO_RUN_EVIDENCE_TODAY",
    "lastPreparationAt": "2026-12-19T22:00:14.579Z",
-   "lock": "HELD"
+   "lock": "FREE"
   },
   "dispatch": {
    "state": "BLOCKED",
@@ -117,13 +117,28 @@
    "id": "CLASSIFICATION",
    "label": "Classification",
    "state": "OK",
-   "lastSuccess": "2026-12-20T19:03:40.259Z",
+   "lastSuccess": "2026-12-20T19:17:07.151Z",
    "activity": null,
    "errors": 0,
    "reason": "Last run completed",
    "items": 5888,
    "detail": {
     "recent": [
+     {
+      "at": "2026-12-20T19:17:07.151Z",
+      "text": "ApplyCampaignTargets.js completed",
+      "ok": true
+     },
+     {
+      "at": "2026-12-20T19:16:49.799Z",
+      "text": "CategorizeAllBusinesses.js completed",
+      "ok": true
+     },
+     {
+      "at": "2026-12-20T19:16:49.294Z",
+      "text": "Report written (ok)",
+      "ok": true
+     },
      {
       "at": "2026-12-20T19:03:40.259Z",
       "text": "ApplyCampaignTargets.js completed",
@@ -135,27 +150,12 @@
       "ok": true
      },
      {
-      "at": "2026-12-20T19:03:29.019Z",
-      "text": "Report written (ok)",
-      "ok": true
-     },
-     {
       "at": "2026-12-20T19:02:56.594Z",
       "text": "ApplyLocalTargetLocations.js completed",
       "ok": true
-     },
-     {
-      "at": "2026-12-19T23:01:18.568Z",
-      "text": "ApplyCampaignTargets.js completed",
-      "ok": true
-     },
-     {
-      "at": "2026-12-19T23:01:13.395Z",
-      "text": "CategorizeAllBusinesses.js completed",
-      "ok": true
      }
     ],
-    "durationSec": 10.892,
+    "durationSec": 17.352,
     "baselineMedianSec": 5,
     "latestIssue": null
    }
@@ -382,13 +382,15 @@
    ]
   },
   {
-   "id": "STALE_LOCK",
-   "rank": 70,
+   "id": "SLOW_VS_BASELINE",
+   "rank": 72,
    "severity": "WARNING",
-   "stage": null,
-   "title": "Execution lock held outside any scheduled window",
+   "stage": "CLASSIFICATION",
+   "title": "Step slower than its baseline",
    "evidence": [
-    "foundry_execution.lock is held with no preparation or dispatch window active. Not cleared automatically."
+    "CategorizeAllBusinesses.js: 77s vs median 1s (30 samples, threshold 2×)",
+    "EnrichPublicContacts.js: 447s vs median 18s (30 samples, threshold 2×)",
+    "LocalDigitalEnrich.js: 55s vs median 0s (30 samples, threshold 2×)"
    ]
   },
   {
@@ -703,7 +705,6 @@
    1,
    1,
    1,
-   1,
    2,
    3,
    2,
@@ -728,10 +729,10 @@
    0,
    3,
    1,
-   33
+   33,
+   77
   ],
   "ApplyCampaignTargets.js": [
-   16,
    2,
    2,
    8,
@@ -760,7 +761,8 @@
    2,
    5,
    5,
-   11
+   11,
+   17
   ],
   "AuditWebsiteOpportunities.js": [
    0,
@@ -827,7 +829,6 @@
    3
   ],
   "EnrichPublicContacts.js": [
-   2,
    0,
    2,
    66,
@@ -856,10 +857,10 @@
    0,
    0,
    0,
-   1
+   1,
+   447
   ],
   "LocalDigitalEnrich.js": [
-   1,
    0,
    2,
    1,
@@ -888,10 +889,10 @@
    0,
    0,
    0,
-   0
+   0,
+   55
   ],
   "PromoteWebsiteOpportunities.js": [
-   2,
    2,
    5,
    1,
@@ -920,7 +921,8 @@
    1,
    1,
    1,
-   1
+   1,
+   11
   ],
   "FoundryProductionPipeline.js": [
    22,
@@ -1222,7 +1224,6 @@
   "FoundryVerifyOfficialContacts.js": [
    1,
    1,
-   1,
    0,
    1,
    0,
@@ -1249,10 +1250,10 @@
    1,
    0,
    0,
-   0
+   0,
+   4
   ],
   "FoundryArchivePlaceholders.js": [
-   1,
    0,
    1,
    0,
@@ -1281,7 +1282,8 @@
    1,
    0,
    0,
-   0
+   0,
+   1
   ],
   "FoundryLeadReconciliation.js": [
    1,

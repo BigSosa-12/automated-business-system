@@ -1,6 +1,6 @@
 {
  "schemaVersion": 1,
- "generatedAt": "2026-12-20T00:11:44.016Z",
+ "generatedAt": "2026-12-20T04:44:28.590Z",
  "sourceAsOf": "2026-12-19T23:01:13.334Z",
  "timezone": "America/New_York",
  "exporter": {
@@ -64,7 +64,7 @@
     "id": "preparation_fresh",
     "label": "Preparation freshness",
     "state": "OK",
-    "detail": "Last prepared 2.2h ago",
+    "detail": "Last prepared 6.7h ago",
     "blocking": false
    },
    {
@@ -632,8 +632,8 @@
   }
  ],
  "schedulerEvidence": {
-  "available": true,
-  "reason": null
+  "available": false,
+  "reason": "ETIMEDOUT"
  },
  "locks": {
   "production": "FREE",
@@ -1143,7 +1143,7 @@
    "title": "Gmail authorization missing",
    "detail": "Sending is gated until both Gmail accounts are authorized and history is reconciled.",
    "firstDetected": "2026-12-19T19:53:56.857Z",
-   "lastDetected": "2026-12-20T00:11:44.016Z",
+   "lastDetected": "2026-12-20T04:44:28.590Z",
    "state": "ACTIVE"
   },
   {
@@ -1152,7 +1152,7 @@
    "title": "Dispatch history gate blocked",
    "detail": "Reconcile both Gmail histories before any cold outreach. READY routes are candidate routes, not approved recipients.",
    "firstDetected": "2026-12-19T19:53:56.857Z",
-   "lastDetected": "2026-12-20T00:11:44.016Z",
+   "lastDetected": "2026-12-20T04:44:28.590Z",
    "state": "ACTIVE"
   },
   {
@@ -1161,7 +1161,7 @@
    "title": "Zero send-eligible email routes",
    "detail": "10 candidate READY routes; 0 final send-eligible routes in the latest audit.",
    "firstDetected": "2026-12-19T19:53:56.857Z",
-   "lastDetected": "2026-12-20T00:11:44.016Z",
+   "lastDetected": "2026-12-20T04:44:28.590Z",
    "state": "ACTIVE"
   },
   {
@@ -1170,7 +1170,7 @@
    "title": "Daily audit failing",
    "detail": "sent history not reconciled with gmail",
    "firstDetected": "2026-12-19T19:50:15.332Z",
-   "lastDetected": "2026-12-20T00:11:44.016Z",
+   "lastDetected": "2026-12-20T04:44:28.590Z",
    "state": "ACTIVE"
   },
   {
@@ -1179,7 +1179,7 @@
    "title": "EMAIL-ready inventory critical",
    "detail": "5 campaign(s) under 150 EMAIL-ready: Interior detailing, Property services, Website design, Inquiry follow-up, Estimate follow-up.",
    "firstDetected": "2026-11-04T17:56:36.760Z",
-   "lastDetected": "2026-12-20T00:11:44.016Z",
+   "lastDetected": "2026-12-20T04:44:28.590Z",
    "state": "ACTIVE"
   },
   {
@@ -1188,7 +1188,7 @@
    "title": "CRM / handoff mismatch",
    "detail": "READY count differs from the latest handoff export.",
    "firstDetected": "2026-12-19T19:50:15.332Z",
-   "lastDetected": "2026-12-20T00:11:44.016Z",
+   "lastDetected": "2026-12-20T04:44:28.590Z",
    "state": "ACTIVE"
   },
   {
@@ -1197,7 +1197,7 @@
    "title": "Recovery report · 2026-12-19",
    "detail": "0 cold emails accepted; 2 inbound quote replies recorded; 10 prior-contact routes excluded. Separate from routine dispatch.",
    "firstDetected": "2026-12-19T19:53:56.857Z",
-   "lastDetected": "2026-12-20T00:11:44.016Z",
+   "lastDetected": "2026-12-20T04:44:28.590Z",
    "state": "ACTIVE"
   },
   {
@@ -1206,7 +1206,7 @@
    "title": "Recovery repairs verified",
    "detail": "4 engine modules repaired: refill exclusion, website candidate eligibility, audit accuracy, official-site discovery. 34 tests passed, 0 failed. Fixture inventory is not live.",
    "firstDetected": "2026-12-19T19:53:56.857Z",
-   "lastDetected": "2026-12-20T00:11:44.016Z",
+   "lastDetected": "2026-12-20T04:44:28.590Z",
    "state": "ACTIVE"
   }
  ],
@@ -1508,8 +1508,8 @@
     "note": "Sales/revenue not recorded"
    },
    "taskScheduler": {
-    "state": "AVAILABLE",
-    "note": "schtasks query"
+    "state": "UNAVAILABLE",
+    "note": "Task definitions only (no run results)"
    }
   },
   "crossChecks": [

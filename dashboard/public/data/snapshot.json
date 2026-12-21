@@ -1,7 +1,7 @@
 {
  "schemaVersion": 1,
- "generatedAt": "2026-12-21T23:07:53.993Z",
- "sourceAsOf": "2026-12-21T23:06:22.657Z",
+ "generatedAt": "2026-12-21T23:12:52.621Z",
+ "sourceAsOf": "2026-12-21T23:09:53.010Z",
  "timezone": "America/New_York",
  "exporter": {
   "version": "1.0.0",
@@ -15,9 +15,7 @@
    "Gmail authorization: Configuration / authorization incomplete; sender is gated",
    "Daily quality audit: SENT_HISTORY_NOT_RECONCILED_WITH_GMAIL",
    "Gmail ↔ CRM ledger reconciliation: Historical Gmail sends not reconciled; zero local sends is not proof of zero sent",
-   "Execution lock: Held outside a scheduled window; possible overlap or stuck run",
-   "READY vs handoff export: CRM 10 · exported 0 · confirmed since export 0",
-   "Dashboard exporter: Last publish problem: spawnSync git ETIMEDOUT"
+   "READY vs handoff export: CRM 10 · exported 0 · confirmed since export 0"
   ],
   "checks": [
    {
@@ -66,7 +64,7 @@
     "id": "preparation_fresh",
     "label": "Preparation freshness",
     "state": "OK",
-    "detail": "Last prepared 1.1h ago",
+    "detail": "Last prepared 1.2h ago",
     "blocking": false
    },
    {
@@ -79,8 +77,8 @@
    {
     "id": "production_lock",
     "label": "Execution lock",
-    "state": "WARN",
-    "detail": "Held outside a scheduled window; possible overlap or stuck run",
+    "state": "OK",
+    "detail": "Lock free",
     "blocking": false
    },
    {
@@ -107,8 +105,8 @@
    {
     "id": "exporter_last_run",
     "label": "Dashboard exporter",
-    "state": "WARN",
-    "detail": "Last publish problem: spawnSync git ETIMEDOUT",
+    "state": "OK",
+    "detail": "Last export succeeded",
     "blocking": false
    }
   ],
@@ -118,9 +116,9 @@
   "total": 5888,
   "classified": 5888,
   "byQualification": {
-   "QUALIFIED": 2980,
+   "QUALIFIED": 2992,
    "READY": 10,
-   "UNRESOLVED": 2799,
+   "UNRESOLVED": 2787,
    "SUPPRESSED": 109
   },
   "readyByRoute": {
@@ -146,7 +144,7 @@
    {
     "channel": "PHONE",
     "verification": "PUBLIC_OFFICIAL_SITE",
-    "n": 624
+    "n": 625
    },
    {
     "channel": "PHONE",
@@ -155,7 +153,7 @@
    }
   ],
   "potentialDuplicates": 29,
-  "unassigned": 2706,
+  "unassigned": 2694,
   "routeQueue": {
    "ready": 10,
    "blocked": 3498
@@ -232,13 +230,13 @@
     "short": "Website design",
     "territory": "WORLDWIDE",
     "target": 300,
-    "total": 1100,
-    "qualified": 1040,
+    "total": 1177,
+    "qualified": 1107,
     "ready": 4,
     "readyEmail": 4,
     "readyForm": 0,
     "unresolved": 25,
-    "suppressed": 35,
+    "suppressed": 45,
     "inventoryState": "CRITICAL"
    },
    {
@@ -247,13 +245,13 @@
     "short": "Inquiry follow-up",
     "territory": "APPROVED_REMOTE",
     "target": 300,
-    "total": 1279,
-    "qualified": 1220,
+    "total": 1239,
+    "qualified": 1183,
     "ready": 2,
     "readyEmail": 2,
     "readyForm": 0,
     "unresolved": 36,
-    "suppressed": 23,
+    "suppressed": 20,
     "inventoryState": "CRITICAL"
    },
    {
@@ -262,13 +260,13 @@
     "short": "Estimate follow-up",
     "territory": "APPROVED_REMOTE",
     "target": 300,
-    "total": 732,
-    "qualified": 659,
+    "total": 707,
+    "qualified": 641,
     "ready": 1,
     "readyEmail": 1,
     "readyForm": 0,
     "unresolved": 28,
-    "suppressed": 45,
+    "suppressed": 38,
     "inventoryState": "CRITICAL"
    },
    {
@@ -277,12 +275,12 @@
     "short": "Needs evidence",
     "territory": null,
     "target": null,
-    "total": 2706,
+    "total": 2694,
     "qualified": 0,
     "ready": 0,
     "readyEmail": 0,
     "readyForm": 0,
-    "unresolved": 2706,
+    "unresolved": 2694,
     "suppressed": 0,
     "inventoryState": null
    }
@@ -297,7 +295,7 @@
    {
     "id": "QUALIFIED",
     "label": "Qualified",
-    "count": 2980,
+    "count": 2992,
     "note": "QUALIFIED + READY classification"
    },
    {
@@ -634,11 +632,11 @@
   }
  ],
  "schedulerEvidence": {
-  "available": false,
-  "reason": "ETIMEDOUT"
+  "available": true,
+  "reason": null
  },
  "locks": {
-  "production": "HELD",
+  "production": "FREE",
   "protectedWindowNow": false
  },
  "pipeline": [
@@ -656,8 +654,8 @@
   {
    "id": "ENRICHMENT",
    "label": "Enrichment",
-   "lastRun": "2026-12-21T19:14:58.268Z",
-   "lastSuccess": "2026-12-21T19:14:58.268Z",
+   "lastRun": "2026-12-21T23:09:30.390Z",
+   "lastSuccess": "2026-12-21T23:09:30.390Z",
    "durationSec": null,
    "status": "OK",
    "items": 0,
@@ -667,8 +665,8 @@
   {
    "id": "CLASSIFICATION",
    "label": "Classification",
-   "lastRun": "2026-12-21T23:06:22.657Z",
-   "lastSuccess": "2026-12-21T23:06:22.657Z",
+   "lastRun": "2026-12-21T23:09:53.010Z",
+   "lastSuccess": "2026-12-21T23:09:53.010Z",
    "durationSec": null,
    "status": "OK",
    "items": 5888,
@@ -1159,7 +1157,7 @@
    "title": "Gmail authorization missing",
    "detail": "Sending is gated until both Gmail accounts are authorized and history is reconciled.",
    "firstDetected": "2026-12-19T19:53:56.857Z",
-   "lastDetected": "2026-12-21T23:07:53.993Z",
+   "lastDetected": "2026-12-21T23:12:52.621Z",
    "state": "ACTIVE"
   },
   {
@@ -1168,7 +1166,7 @@
    "title": "Dispatch history gate blocked",
    "detail": "Reconcile both Gmail histories before any cold outreach. READY routes are candidate routes, not approved recipients.",
    "firstDetected": "2026-12-19T19:53:56.857Z",
-   "lastDetected": "2026-12-21T23:07:53.993Z",
+   "lastDetected": "2026-12-21T23:12:52.621Z",
    "state": "ACTIVE"
   },
   {
@@ -1177,7 +1175,7 @@
    "title": "Dispatch blocked · 5:00 PM ET Dispatch",
    "detail": "0 sent, 1 blocker(s). Evidence: GMAIL_API_AND_CRM_PARTIAL.",
    "firstDetected": "2026-12-21T22:17:51.766Z",
-   "lastDetected": "2026-12-21T23:07:53.993Z",
+   "lastDetected": "2026-12-21T23:12:52.621Z",
    "state": "ACTIVE"
   },
   {
@@ -1186,7 +1184,7 @@
    "title": "Zero send-eligible email routes",
    "detail": "10 candidate READY routes; 0 final send-eligible routes in the latest audit.",
    "firstDetected": "2026-12-19T19:53:56.857Z",
-   "lastDetected": "2026-12-21T23:07:53.993Z",
+   "lastDetected": "2026-12-21T23:12:52.621Z",
    "state": "ACTIVE"
   },
   {
@@ -1195,7 +1193,7 @@
    "title": "Daily audit failing",
    "detail": "sent history not reconciled with gmail",
    "firstDetected": "2026-12-19T19:50:15.332Z",
-   "lastDetected": "2026-12-21T23:07:53.993Z",
+   "lastDetected": "2026-12-21T23:12:52.621Z",
    "state": "ACTIVE"
   },
   {
@@ -1204,16 +1202,7 @@
    "title": "EMAIL-ready inventory critical",
    "detail": "5 campaign(s) under 150 EMAIL-ready: Interior detailing, Property services, Website design, Inquiry follow-up, Estimate follow-up.",
    "firstDetected": "2026-11-04T17:56:36.760Z",
-   "lastDetected": "2026-12-21T23:07:53.993Z",
-   "state": "ACTIVE"
-  },
-  {
-   "id": "LOCK_OUTSIDE_WINDOW",
-   "severity": "WARNING",
-   "title": "Execution lock held outside a window",
-   "detail": "Possible overlap or a stuck run. Not cleared automatically.",
-   "firstDetected": "2026-12-21T23:03:43.812Z",
-   "lastDetected": "2026-12-21T23:07:53.993Z",
+   "lastDetected": "2026-12-21T23:12:52.621Z",
    "state": "ACTIVE"
   },
   {
@@ -1222,16 +1211,7 @@
    "title": "CRM / handoff mismatch",
    "detail": "READY count differs from the latest handoff export.",
    "firstDetected": "2026-12-19T19:50:15.332Z",
-   "lastDetected": "2026-12-21T23:07:53.993Z",
-   "state": "ACTIVE"
-  },
-  {
-   "id": "EXPORT_PUBLISH_FAILURE",
-   "severity": "WARNING",
-   "title": "GitHub publish failure",
-   "detail": "spawnSync git ETIMEDOUT",
-   "firstDetected": "2026-12-21T23:07:53.993Z",
-   "lastDetected": "2026-12-21T23:07:53.993Z",
+   "lastDetected": "2026-12-21T23:12:52.621Z",
    "state": "ACTIVE"
   },
   {
@@ -1240,7 +1220,7 @@
    "title": "Recovery report · 2026-12-19",
    "detail": "0 cold emails accepted; 2 inbound quote replies recorded; 10 prior-contact routes excluded. Separate from routine dispatch.",
    "firstDetected": "2026-12-19T19:53:56.857Z",
-   "lastDetected": "2026-12-21T23:07:53.993Z",
+   "lastDetected": "2026-12-21T23:12:52.621Z",
    "state": "ACTIVE"
   },
   {
@@ -1249,7 +1229,7 @@
    "title": "Recovery repairs verified",
    "detail": "4 engine modules repaired: refill exclusion, website candidate eligibility, audit accuracy, official-site discovery. 34 tests passed, 0 failed. Fixture inventory is not live.",
    "firstDetected": "2026-12-19T19:53:56.857Z",
-   "lastDetected": "2026-12-21T23:07:53.993Z",
+   "lastDetected": "2026-12-21T23:12:52.621Z",
    "state": "ACTIVE"
   }
  ],
@@ -1539,7 +1519,7 @@
    {
     "day": "2026-12-21",
     "total": 5888,
-    "qualified": 2980,
+    "qualified": 2992,
     "ready": 10,
     "sent": 0,
     "health": "BLOCKED",
@@ -1579,8 +1559,8 @@
     "note": "Sales/revenue not recorded"
    },
    "taskScheduler": {
-    "state": "UNAVAILABLE",
-    "note": "Task definitions only (no run results)"
+    "state": "AVAILABLE",
+    "note": "schtasks query"
    }
   },
   "crossChecks": [
@@ -1659,17 +1639,17 @@
    {
     "name": "foundry_contact_enrichment_report",
     "present": true,
-    "asOf": "2026-12-21T19:14:55.055Z"
+    "asOf": "2026-12-21T23:09:26.897Z"
    },
    {
     "name": "foundry_local_digital_enrichment_report",
     "present": true,
-    "asOf": "2026-12-21T19:14:58.268Z"
+    "asOf": "2026-12-21T23:09:30.390Z"
    },
    {
     "name": "foundry_full_classification_report",
     "present": true,
-    "asOf": "2026-12-21T23:06:22.657Z"
+    "asOf": "2026-12-21T23:09:53.010Z"
    },
    {
     "name": "suppression_reconcile_report",

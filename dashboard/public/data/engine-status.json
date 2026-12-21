@@ -1,7 +1,7 @@
 {
  "schemaVersion": 1,
- "generatedAt": "2026-12-21T23:07:53.993Z",
- "lastLogAt": "2026-12-21T23:08:04.417Z",
+ "generatedAt": "2026-12-21T23:12:52.621Z",
+ "lastLogAt": "2026-12-21T23:10:04.618Z",
  "thresholds": {
   "snapshotStaleMin": 75,
   "processingTtlMin": 6,
@@ -25,15 +25,15 @@
  "process": null,
  "heartbeats": {
   "exporter": {
-   "lastSuccessAt": "2026-12-21T23:07:53.993Z",
-   "lastError": "spawnSync git ETIMEDOUT",
+   "lastSuccessAt": "2026-12-21T23:12:52.621Z",
+   "lastError": null,
    "staleAfterMin": 75,
    "note": "Age is judged from this file’s publish time on GitHub Pages"
   },
   "pipeline": {
-   "state": "LOCK_ANOMALY",
+   "state": "COMPLETED_TODAY",
    "lastPreparationAt": "2026-12-21T22:00:10.553Z",
-   "lock": "HELD"
+   "lock": "FREE"
   },
   "dispatch": {
    "state": "BLOCKED",
@@ -114,13 +114,28 @@
    "id": "CLASSIFICATION",
    "label": "Classification",
    "state": "OK",
-   "lastSuccess": "2026-12-21T23:06:49.217Z",
+   "lastSuccess": "2026-12-21T23:10:03.418Z",
    "activity": null,
    "errors": 0,
    "reason": "Last run completed",
    "items": 5888,
    "detail": {
     "recent": [
+     {
+      "at": "2026-12-21T23:10:03.418Z",
+      "text": "ApplyCampaignTargets.js completed",
+      "ok": true
+     },
+     {
+      "at": "2026-12-21T23:09:53.242Z",
+      "text": "CategorizeAllBusinesses.js completed",
+      "ok": true
+     },
+     {
+      "at": "2026-12-21T23:09:53.010Z",
+      "text": "Report written (ok)",
+      "ok": true
+     },
      {
       "at": "2026-12-21T23:06:49.217Z",
       "text": "ApplyCampaignTargets.js completed",
@@ -132,27 +147,12 @@
       "ok": true
      },
      {
-      "at": "2026-12-21T23:06:22.657Z",
-      "text": "Report written (ok)",
-      "ok": true
-     },
-     {
       "at": "2026-12-21T23:05:33.776Z",
       "text": "ApplyLocalTargetLocations.js completed",
       "ok": true
-     },
-     {
-      "at": "2026-12-21T19:15:17.377Z",
-      "text": "ApplyCampaignTargets.js completed",
-      "ok": true
-     },
-     {
-      "at": "2026-12-21T19:15:12.952Z",
-      "text": "CategorizeAllBusinesses.js completed",
-      "ok": true
      }
     ],
-    "durationSec": 24.175,
+    "durationSec": 10.176,
     "baselineMedianSec": 5.5,
     "latestIssue": null
    }
@@ -369,35 +369,12 @@
    ]
   },
   {
-   "id": "PUBLISH_FAILURE",
-   "rank": 85,
-   "severity": "WARNING",
-   "stage": null,
-   "title": "Snapshot publishing failed",
-   "evidence": [
-    "spawnSync git ETIMEDOUT"
-   ]
-  },
-  {
    "id": "SLOW_VS_BASELINE",
    "rank": 72,
    "severity": "WARNING",
-   "stage": "DISCOVERY",
    "title": "Step slower than its baseline",
    "evidence": [
-    "ImportDiscovery.js: 107s vs median 20s (30 samples, threshold 2×)",
-    "CategorizeAllBusinesses.js: 51s vs median 2s (30 samples, threshold 2×)",
-    "FoundryValidateDiscovery.js: 65s vs median 17s (30 samples, threshold 2×)"
-   ]
-  },
-  {
-   "id": "STALE_LOCK",
-   "rank": 70,
-   "severity": "WARNING",
-   "stage": null,
-   "title": "Execution lock held outside any scheduled window",
-   "evidence": [
-    "foundry_execution.lock is held with no preparation or dispatch window active. Not cleared automatically."
+    "EnrichPublicContacts.js: 83s vs median 36s (30 samples, threshold 2×)"
    ]
   },
   {
@@ -709,7 +686,6 @@
   ],
   "CategorizeAllBusinesses.js": [
    2,
-   2,
    14,
    14,
    1,
@@ -737,10 +713,10 @@
    3,
    3,
    10,
-   51
+   51,
+   22
   ],
   "ApplyCampaignTargets.js": [
-   12,
    12,
    15,
    11,
@@ -769,7 +745,8 @@
    6,
    14,
    4,
-   24
+   24,
+   10
   ],
   "AuditWebsiteOpportunities.js": [
    0,
@@ -836,7 +813,6 @@
    2
   ],
   "EnrichPublicContacts.js": [
-   66,
    34,
    37,
    0,
@@ -865,10 +841,10 @@
    1,
    447,
    88,
-   48
+   48,
+   83
   ],
   "LocalDigitalEnrich.js": [
-   1,
    0,
    1,
    0,
@@ -897,10 +873,10 @@
    0,
    55,
    19,
-   7
+   7,
+   3
   ],
   "PromoteWebsiteOpportunities.js": [
-   1,
    1,
    1,
    1,
@@ -929,7 +905,8 @@
    1,
    11,
    2,
-   2
+   2,
+   1
   ],
   "FoundryProductionPipeline.js": [
    22,
@@ -1229,7 +1206,6 @@
    48
   ],
   "FoundryVerifyOfficialContacts.js": [
-   0,
    1,
    0,
    0,
@@ -1258,10 +1234,10 @@
    0,
    4,
    6,
-   2
+   2,
+   0
   ],
   "FoundryArchivePlaceholders.js": [
-   0,
    0,
    0,
    0,
@@ -1290,6 +1266,7 @@
    0,
    1,
    1,
+   0,
    0
   ],
   "FoundryLeadReconciliation.js": [

@@ -1,6 +1,6 @@
 {
  "schemaVersion": 1,
- "generatedAt": "2026-12-21T22:48:23.824Z",
+ "generatedAt": "2026-12-21T22:53:05.687Z",
  "lastLogAt": "2026-12-21T22:00:12.029Z",
  "thresholds": {
   "snapshotStaleMin": 75,
@@ -25,8 +25,8 @@
  "process": null,
  "heartbeats": {
   "exporter": {
-   "lastSuccessAt": "2026-12-21T22:48:23.824Z",
-   "lastError": "spawnSync git ETIMEDOUT",
+   "lastSuccessAt": "2026-12-21T22:53:05.687Z",
+   "lastError": null,
    "staleAfterMin": 75,
    "note": "Age is judged from this file’s publish time on GitHub Pages"
   },
@@ -366,16 +366,6 @@
    "title": "Dispatch window did not complete cleanly",
    "evidence": [
     "5:00 PM ET Dispatch: BLOCKED (0 sent, 1 blocker(s); gmail api and crm partial)"
-   ]
-  },
-  {
-   "id": "PUBLISH_FAILURE",
-   "rank": 85,
-   "severity": "WARNING",
-   "stage": null,
-   "title": "Snapshot publishing failed",
-   "evidence": [
-    "spawnSync git ETIMEDOUT"
    ]
   },
   {

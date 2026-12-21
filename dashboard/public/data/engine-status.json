@@ -1,7 +1,7 @@
 {
  "schemaVersion": 1,
- "generatedAt": "2026-12-21T22:57:54.058Z",
- "lastLogAt": "2026-12-21T22:00:12.029Z",
+ "generatedAt": "2026-12-21T23:03:43.812Z",
+ "lastLogAt": "2026-12-21T23:03:42.822Z",
  "thresholds": {
   "snapshotStaleMin": 75,
   "processingTtlMin": 6,
@@ -25,15 +25,15 @@
  "process": null,
  "heartbeats": {
   "exporter": {
-   "lastSuccessAt": "2026-12-21T22:57:54.058Z",
+   "lastSuccessAt": "2026-12-21T23:03:43.812Z",
    "lastError": null,
    "staleAfterMin": 75,
    "note": "Age is judged from this file’s publish time on GitHub Pages"
   },
   "pipeline": {
-   "state": "COMPLETED_TODAY",
+   "state": "LOCK_ANOMALY",
    "lastPreparationAt": "2026-12-21T22:00:10.553Z",
-   "lock": "FREE"
+   "lock": "HELD"
   },
   "dispatch": {
    "state": "BLOCKED",
@@ -67,13 +67,28 @@
    "id": "DISCOVERY",
    "label": "Discovery",
    "state": "WARN",
-   "lastSuccess": "2026-12-21T19:12:54.542Z",
+   "lastSuccess": "2026-12-21T23:02:37.546Z",
    "activity": null,
    "errors": 1,
    "reason": "1 source job(s) unavailable",
-   "items": 4282,
+   "items": 4295,
    "detail": {
     "recent": [
+     {
+      "at": "2026-12-21T23:02:37.546Z",
+      "text": "DiscoverNationwide.ps1 completed",
+      "ok": true
+     },
+     {
+      "at": "2026-12-21T23:02:09.548Z",
+      "text": "FastTargetedDiscovery.js completed",
+      "ok": true
+     },
+     {
+      "at": "2026-12-21T23:02:08.742Z",
+      "text": "Report written (degraded)",
+      "ok": false
+     },
      {
       "at": "2026-12-21T19:12:54.542Z",
       "text": "ImportDiscovery.js completed",
@@ -88,25 +103,10 @@
       "at": "2026-12-21T19:11:06.969Z",
       "text": "FastTargetedDiscovery.js completed",
       "ok": true
-     },
-     {
-      "at": "2026-12-21T19:11:03.695Z",
-      "text": "Report written (degraded)",
-      "ok": false
-     },
-     {
-      "at": "2026-12-21T15:00:32.273Z",
-      "text": "ImportDiscovery.js completed",
-      "ok": true
-     },
-     {
-      "at": "2026-12-21T15:00:08.061Z",
-      "text": "DiscoverNationwide.ps1 completed",
-      "ok": true
      }
     ],
-    "durationSec": 47.043,
-    "baselineMedianSec": 19.5,
+    "durationSec": 27.998,
+    "baselineMedianSec": 5,
     "latestIssue": "1 source job(s) unavailable"
    }
   },
@@ -369,6 +369,25 @@
    ]
   },
   {
+   "id": "SLOW_VS_BASELINE",
+   "rank": 72,
+   "severity": "WARNING",
+   "title": "Step slower than its baseline",
+   "evidence": [
+    "FoundryValidateDiscovery.js: 65s vs median 17s (30 samples, threshold 2×)"
+   ]
+  },
+  {
+   "id": "STALE_LOCK",
+   "rank": 70,
+   "severity": "WARNING",
+   "stage": null,
+   "title": "Execution lock held outside any scheduled window",
+   "evidence": [
+    "foundry_execution.lock is held with no preparation or dispatch window active. Not cleared automatically."
+   ]
+  },
+  {
    "id": "VALIDATION_FAILED",
    "rank": 65,
    "severity": "WARNING",
@@ -548,7 +567,6 @@
    148
   ],
   "FastTargetedDiscovery.js": [
-   3,
    9,
    3,
    19,
@@ -577,10 +595,10 @@
    13,
    4,
    3,
-   20
+   20,
+   14
   ],
   "DiscoverNationwide.ps1": [
-   2,
    8,
    2,
    17,
@@ -609,7 +627,8 @@
    8,
    3,
    2,
-   31
+   31,
+   28
   ],
   "ImportDiscovery.js": [
    5,
@@ -1290,7 +1309,6 @@
    1
   ],
   "FoundryValidateDiscovery.js": [
-   8,
    17,
    17,
    26,
@@ -1319,7 +1337,8 @@
    23,
    17,
    4,
-   29
+   29,
+   65
   ],
   "FoundryRepairFalseLocal.js": [
    0,

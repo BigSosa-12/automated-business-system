@@ -1,6 +1,6 @@
 {
  "schemaVersion": 1,
- "generatedAt": "2026-12-21T06:54:22.453Z",
+ "generatedAt": "2026-12-21T06:57:59.117Z",
  "lastLogAt": "2026-12-20T23:05:33.766Z",
  "thresholds": {
   "snapshotStaleMin": 75,
@@ -25,8 +25,8 @@
  "process": null,
  "heartbeats": {
   "exporter": {
-   "lastSuccessAt": "2026-12-21T06:54:22.453Z",
-   "lastError": "warning: in the working copy of 'dashboard/public/data/engine-status.json', LF will be replaced by CRLF the next time Git touches it warning: in the working co…",
+   "lastSuccessAt": "2026-12-21T06:57:59.117Z",
+   "lastError": "spawnSync git ETIMEDOUT",
    "staleAfterMin": 75,
    "note": "Age is judged from this file’s publish time on GitHub Pages"
   },
@@ -368,7 +368,7 @@
    "stage": null,
    "title": "Snapshot publishing failed",
    "evidence": [
-    "warning: in the working copy of 'dashboard/public/data/engine-status.json', LF will be replaced by CRLF the next time Git touches it warning: in the working copy of 'dashboard/public/data/snapshot.js…"
+    "spawnSync git ETIMEDOUT"
    ]
   },
   {

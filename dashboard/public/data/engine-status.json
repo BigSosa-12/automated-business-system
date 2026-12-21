@@ -1,7 +1,7 @@
 {
  "schemaVersion": 1,
- "generatedAt": "2026-12-20T23:03:29.575Z",
- "lastLogAt": "2026-12-20T23:03:25.628Z",
+ "generatedAt": "2026-12-21T06:54:22.453Z",
+ "lastLogAt": "2026-12-20T23:05:33.766Z",
  "thresholds": {
   "snapshotStaleMin": 75,
   "processingTtlMin": 6,
@@ -25,15 +25,15 @@
  "process": null,
  "heartbeats": {
   "exporter": {
-   "lastSuccessAt": "2026-12-20T23:03:29.575Z",
-   "lastError": null,
+   "lastSuccessAt": "2026-12-21T06:54:22.453Z",
+   "lastError": "warning: in the working copy of 'dashboard/public/data/engine-status.json', LF will be replaced by CRLF the next time Git touches it warning: in the working co…",
    "staleAfterMin": 75,
    "note": "Age is judged from this file’s publish time on GitHub Pages"
   },
   "pipeline": {
-   "state": "LOCK_ANOMALY",
+   "state": "NO_RUN_EVIDENCE_TODAY",
    "lastPreparationAt": "2026-12-20T22:00:10.522Z",
-   "lock": "HELD"
+   "lock": "FREE"
   },
   "dispatch": {
    "state": "BLOCKED",
@@ -46,20 +46,23 @@
     {
      "id": "MORNING",
      "label": "9:00 AM ET Dispatch",
-     "state": "UNKNOWN"
+     "state": "SCHEDULED"
     },
     {
      "id": "MIDDAY",
      "label": "1:00 PM ET Dispatch",
-     "state": "UNKNOWN"
+     "state": "SCHEDULED"
     },
     {
      "id": "AFTERNOON",
      "label": "5:00 PM ET Dispatch",
-     "state": "UNKNOWN"
+     "state": "SCHEDULED"
     }
    ],
-   "next": null
+   "next": {
+    "label": "9:00 AM ET Dispatch",
+    "at": "2026-12-21T14:00:00.000Z"
+   }
   }
  },
  "indicators": [
@@ -114,13 +117,28 @@
    "id": "CLASSIFICATION",
    "label": "Classification",
    "state": "OK",
-   "lastSuccess": "2026-12-20T23:01:50.791Z",
+   "lastSuccess": "2026-12-20T23:05:24.169Z",
    "activity": null,
    "errors": 0,
    "reason": "Last run completed",
    "items": 5888,
    "detail": {
     "recent": [
+     {
+      "at": "2026-12-20T23:05:24.169Z",
+      "text": "ApplyCampaignTargets.js completed",
+      "ok": true
+     },
+     {
+      "at": "2026-12-20T23:05:18.323Z",
+      "text": "CategorizeAllBusinesses.js completed",
+      "ok": true
+     },
+     {
+      "at": "2026-12-20T23:05:17.898Z",
+      "text": "Report written (ok)",
+      "ok": true
+     },
      {
       "at": "2026-12-20T23:01:50.791Z",
       "text": "ApplyCampaignTargets.js completed",
@@ -132,28 +150,13 @@
       "ok": true
      },
      {
-      "at": "2026-12-20T23:00:59.285Z",
-      "text": "Report written (ok)",
-      "ok": true
-     },
-     {
       "at": "2026-12-20T23:00:56.486Z",
       "text": "ApplyLocalTargetLocations.js completed",
       "ok": true
-     },
-     {
-      "at": "2026-12-20T19:17:07.151Z",
-      "text": "ApplyCampaignTargets.js completed",
-      "ok": true
-     },
-     {
-      "at": "2026-12-20T19:16:49.799Z",
-      "text": "CategorizeAllBusinesses.js completed",
-      "ok": true
      }
     ],
-    "durationSec": 51.033,
-    "baselineMedianSec": 5.5,
+    "durationSec": 5.846,
+    "baselineMedianSec": 6,
     "latestIssue": null
    }
   },
@@ -359,24 +362,13 @@
    ]
   },
   {
-   "id": "SLOW_VS_BASELINE",
-   "rank": 72,
-   "severity": "WARNING",
-   "stage": "CLASSIFICATION",
-   "title": "Step slower than its baseline",
-   "evidence": [
-    "ApplyCampaignTargets.js: 51s vs median 6s (30 samples, threshold 2×)",
-    "FoundryOfficialSiteDiscovery.js: 90s vs median 31s (30 samples, threshold 2×)"
-   ]
-  },
-  {
-   "id": "STALE_LOCK",
-   "rank": 70,
+   "id": "PUBLISH_FAILURE",
+   "rank": 85,
    "severity": "WARNING",
    "stage": null,
-   "title": "Execution lock held outside any scheduled window",
+   "title": "Snapshot publishing failed",
    "evidence": [
-    "foundry_execution.lock is held with no preparation or dispatch window active. Not cleared automatically."
+    "warning: in the working copy of 'dashboard/public/data/engine-status.json', LF will be replaced by CRLF the next time Git touches it warning: in the working copy of 'dashboard/public/data/snapshot.js…"
    ]
   },
   {
@@ -689,7 +681,6 @@
   "CategorizeAllBusinesses.js": [
    1,
    1,
-   1,
    2,
    3,
    2,
@@ -716,10 +707,10 @@
    1,
    33,
    77,
-   3
+   3,
+   6
   ],
   "ApplyCampaignTargets.js": [
-   2,
    8,
    14,
    13,
@@ -748,7 +739,8 @@
    5,
    11,
    17,
-   51
+   51,
+   6
   ],
   "AuditWebsiteOpportunities.js": [
    1,
@@ -815,7 +807,6 @@
    1
   ],
   "EnrichPublicContacts.js": [
-   0,
    2,
    66,
    34,
@@ -844,10 +835,10 @@
    0,
    0,
    1,
-   447
+   447,
+   88
   ],
   "LocalDigitalEnrich.js": [
-   0,
    2,
    1,
    0,
@@ -876,10 +867,10 @@
    0,
    0,
    0,
-   55
+   55,
+   19
   ],
   "PromoteWebsiteOpportunities.js": [
-   2,
    5,
    1,
    1,
@@ -908,7 +899,8 @@
    1,
    1,
    1,
-   11
+   11,
+   2
   ],
   "FoundryProductionPipeline.js": [
    22,
@@ -1209,7 +1201,6 @@
   ],
   "FoundryVerifyOfficialContacts.js": [
    1,
-   1,
    0,
    1,
    0,
@@ -1237,10 +1228,10 @@
    0,
    0,
    0,
-   4
+   4,
+   6
   ],
   "FoundryArchivePlaceholders.js": [
-   0,
    1,
    0,
    0,
@@ -1269,6 +1260,7 @@
    0,
    0,
    0,
+   1,
    1
   ],
   "FoundryLeadReconciliation.js": [

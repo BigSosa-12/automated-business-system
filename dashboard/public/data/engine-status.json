@@ -1,7 +1,7 @@
 {
  "schemaVersion": 1,
- "generatedAt": "2026-12-21T20:57:52.353Z",
- "lastLogAt": "2026-12-21T19:15:21.555Z",
+ "generatedAt": "2026-12-21T21:02:52.276Z",
+ "lastLogAt": "2026-12-21T21:00:16.014Z",
  "thresholds": {
   "snapshotStaleMin": 75,
   "processingTtlMin": 6,
@@ -25,7 +25,7 @@
  "process": null,
  "heartbeats": {
   "exporter": {
-   "lastSuccessAt": "2026-12-21T20:57:52.353Z",
+   "lastSuccessAt": "2026-12-21T21:02:52.276Z",
    "lastError": null,
    "staleAfterMin": 75,
    "note": "Age is judged from this file’s publish time on GitHub Pages"
@@ -164,13 +164,18 @@
    "id": "VERIFICATION",
    "label": "Verification",
    "state": "FAILED",
-   "lastSuccess": "2026-12-20T21:04:29.711Z",
+   "lastSuccess": "2026-12-21T21:00:11.056Z",
    "activity": null,
    "errors": 1,
    "reason": "Audit failing: sent history not reconciled with gmail",
    "items": 10,
    "detail": {
     "recent": [
+     {
+      "at": "2026-12-21T21:00:11.056Z",
+      "text": "ReconcileSuppression.js completed",
+      "ok": true
+     },
      {
       "at": "2026-12-21T14:37:17.642Z",
       "text": "Report written (failed)",
@@ -193,11 +198,6 @@
      },
      {
       "at": "2026-12-19T17:00:05.203Z",
-      "text": "ReconcileSuppression.js completed",
-      "ok": true
-     },
-     {
-      "at": "2026-12-18T21:00:09.014Z",
       "text": "ReconcileSuppression.js completed",
       "ok": true
      }
@@ -487,7 +487,6 @@
    1
   ],
   "FoundryGmailReconcile.js": [
-   12,
    24,
    17,
    29,
@@ -516,7 +515,8 @@
    3,
    4,
    99,
-   34
+   34,
+   5
   ],
   "FoundryRefillPlan.js": [
    2,

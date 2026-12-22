@@ -1,6 +1,6 @@
 {
  "schemaVersion": 1,
- "generatedAt": "2026-12-22T01:52:54.748Z",
+ "generatedAt": "2026-12-22T16:22:53.421Z",
  "lastLogAt": "2026-12-21T23:10:04.618Z",
  "thresholds": {
   "snapshotStaleMin": 75,
@@ -25,13 +25,13 @@
  "process": null,
  "heartbeats": {
   "exporter": {
-   "lastSuccessAt": "2026-12-22T01:52:54.748Z",
+   "lastSuccessAt": "2026-12-22T16:22:53.421Z",
    "lastError": null,
    "staleAfterMin": 75,
    "note": "Age is judged from this file’s publish time on GitHub Pages"
   },
   "pipeline": {
-   "state": "COMPLETED_TODAY",
+   "state": "NO_RUN_EVIDENCE_TODAY",
    "lastPreparationAt": "2026-12-21T22:00:10.553Z",
    "lock": "FREE"
   },
@@ -51,15 +51,18 @@
     {
      "id": "MIDDAY",
      "label": "1:00 PM ET Dispatch",
-     "state": "UNKNOWN"
+     "state": "SCHEDULED"
     },
     {
      "id": "AFTERNOON",
      "label": "5:00 PM ET Dispatch",
-     "state": "BLOCKED"
+     "state": "SCHEDULED"
     }
    ],
-   "next": null
+   "next": {
+    "label": "1:00 PM ET Dispatch",
+    "at": "2026-12-22T18:00:00.000Z"
+   }
   }
  },
  "indicators": [
@@ -359,13 +362,13 @@
    ]
   },
   {
-   "id": "DISPATCH_ERRORS",
-   "rank": 90,
-   "severity": "CRITICAL",
-   "stage": "GMAIL_DISPATCH",
-   "title": "Dispatch window did not complete cleanly",
+   "id": "MISSED_PREP",
+   "rank": 80,
+   "severity": "WARNING",
+   "stage": "QUEUE_PREPARATION",
+   "title": "No preparation report today",
    "evidence": [
-    "5:00 PM ET Dispatch: BLOCKED (0 sent, 1 blocker(s); gmail api and crm partial)"
+    "Expected by 8:40 AM ET; latest report 2026-12-21T22:00:10.553Z"
    ]
   },
   {

@@ -1,6 +1,6 @@
 {
  "schemaVersion": 1,
- "generatedAt": "2026-12-22T23:07:54.663Z",
+ "generatedAt": "2026-12-22T23:12:52.597Z",
  "lastLogAt": "2026-12-22T23:07:06.988Z",
  "thresholds": {
   "snapshotStaleMin": 75,
@@ -25,7 +25,7 @@
  "process": null,
  "heartbeats": {
   "exporter": {
-   "lastSuccessAt": "2026-12-22T23:07:54.663Z",
+   "lastSuccessAt": "2026-12-22T23:12:52.597Z",
    "lastError": null,
    "staleAfterMin": 75,
    "note": "Age is judged from this file’s publish time on GitHub Pages"
@@ -375,8 +375,6 @@
    "severity": "WARNING",
    "title": "Step slower than its baseline",
    "evidence": [
-    "EnrichPublicContacts.js: 88s vs median 38s (30 samples, threshold 2×)",
-    "FoundryOfficialSiteDiscovery.js: 77s vs median 36s (30 samples, threshold 2×)",
     "FoundryVerifyOfficialContacts.js: 70s vs median 0s (30 samples, threshold 2×)"
    ]
   },

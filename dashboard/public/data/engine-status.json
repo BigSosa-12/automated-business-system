@@ -1,7 +1,7 @@
 {
  "schemaVersion": 1,
- "generatedAt": "2026-12-22T21:52:52.460Z",
- "lastLogAt": "2026-12-22T21:00:18.283Z",
+ "generatedAt": "2026-12-22T22:17:52.496Z",
+ "lastLogAt": "2026-12-22T22:00:14.494Z",
  "thresholds": {
   "snapshotStaleMin": 75,
   "processingTtlMin": 6,
@@ -25,14 +25,14 @@
  "process": null,
  "heartbeats": {
   "exporter": {
-   "lastSuccessAt": "2026-12-22T21:52:52.460Z",
+   "lastSuccessAt": "2026-12-22T22:17:52.496Z",
    "lastError": null,
    "staleAfterMin": 75,
    "note": "Age is judged from this file’s publish time on GitHub Pages"
   },
   "pipeline": {
-   "state": "NO_RUN_EVIDENCE_TODAY",
-   "lastPreparationAt": "2026-12-21T22:00:10.553Z",
+   "state": "COMPLETED_TODAY",
+   "lastPreparationAt": "2026-12-22T22:00:12.298Z",
    "lock": "FREE"
   },
   "dispatch": {
@@ -56,13 +56,10 @@
     {
      "id": "AFTERNOON",
      "label": "5:00 PM ET Dispatch",
-     "state": "SCHEDULED"
+     "state": "BLOCKED"
     }
    ],
-   "next": {
-    "label": "5:00 PM ET Dispatch",
-    "at": "2026-12-22T22:00:00.000Z"
-   }
+   "next": null
   }
  },
  "indicators": [
@@ -172,6 +169,11 @@
    "detail": {
     "recent": [
      {
+      "at": "2026-12-22T22:00:12.929Z",
+      "text": "Report written (failed)",
+      "ok": false
+     },
+     {
       "at": "2026-12-22T21:00:13.998Z",
       "text": "ReconcileSuppression.js completed",
       "ok": true
@@ -180,11 +182,6 @@
       "at": "2026-12-22T17:00:13.232Z",
       "text": "ReconcileSuppression.js completed",
       "ok": true
-     },
-     {
-      "at": "2026-12-21T22:00:11.284Z",
-      "text": "Report written (failed)",
-      "ok": false
      },
      {
       "at": "2026-12-21T21:00:11.056Z",
@@ -211,7 +208,7 @@
    "id": "QUEUE_PREPARATION",
    "label": "Queue Prep",
    "state": "OK",
-   "lastSuccess": "2026-12-21T22:00:10.553Z",
+   "lastSuccess": "2026-12-22T22:00:12.298Z",
    "activity": null,
    "errors": 0,
    "reason": "Last run completed",
@@ -219,7 +216,7 @@
    "detail": {
     "recent": [
      {
-      "at": "2026-12-21T22:00:10.553Z",
+      "at": "2026-12-22T22:00:12.298Z",
       "text": "Report written (ok)",
       "ok": true
      },
@@ -258,7 +255,7 @@
    "id": "GMAIL_DISPATCH",
    "label": "Gmail Dispatch",
    "state": "BLOCKED",
-   "lastSuccess": "2026-12-22T18:00:06.673Z",
+   "lastSuccess": "2026-12-22T22:00:04.172Z",
    "activity": null,
    "errors": 2,
    "reason": "Gmail authorization incomplete. Sender is gated.",
@@ -266,14 +263,19 @@
    "detail": {
     "recent": [
      {
-      "at": "2026-12-22T18:00:09.706Z",
+      "at": "2026-12-22T22:00:05.851Z",
       "text": "FoundrySend.js exit 1",
       "ok": false
      },
      {
-      "at": "2026-12-22T18:00:06.673Z",
+      "at": "2026-12-22T22:00:04.172Z",
       "text": "Report written (ok)",
       "ok": true
+     },
+     {
+      "at": "2026-12-22T18:00:09.706Z",
+      "text": "FoundrySend.js exit 1",
+      "ok": false
      },
      {
       "at": "2026-12-21T22:00:06.400Z",
@@ -287,11 +289,6 @@
      },
      {
       "at": "2026-12-20T18:00:07.720Z",
-      "text": "FoundrySend.js exit 1",
-      "ok": false
-     },
-     {
-      "at": "2026-12-19T22:00:04.969Z",
       "text": "FoundrySend.js exit 1",
       "ok": false
      }
@@ -313,13 +310,18 @@
    "detail": {
     "recent": [
      {
-      "at": "2026-12-21T22:00:12.009Z",
+      "at": "2026-12-22T22:00:14.459Z",
       "text": "FoundryDayReview.js exit 1",
       "ok": false
      },
      {
-      "at": "2026-12-21T22:00:11.950Z",
+      "at": "2026-12-22T22:00:14.005Z",
       "text": "Report written (unknown)",
+      "ok": false
+     },
+     {
+      "at": "2026-12-21T22:00:12.009Z",
+      "text": "FoundryDayReview.js exit 1",
       "ok": false
      },
      {
@@ -336,15 +338,10 @@
       "at": "2026-12-18T22:00:17.346Z",
       "text": "FoundryDayReview.js exit 1",
       "ok": false
-     },
-     {
-      "at": "2026-12-16T22:02:50.680Z",
-      "text": "FoundryDayReview.js exit 1",
-      "ok": false
      }
     ],
-    "durationSec": 5.609,
-    "baselineMedianSec": 12.5,
+    "durationSec": 8.608,
+    "baselineMedianSec": 12,
     "latestIssue": "Reply coverage unknown"
    }
   }
@@ -368,17 +365,8 @@
    "stage": "GMAIL_DISPATCH",
    "title": "Dispatch window did not complete cleanly",
    "evidence": [
+    "5:00 PM ET Dispatch: BLOCKED (0 sent, 1 blocker(s); gmail api and crm partial)",
     "1:00 PM ET Dispatch: BLOCKED (0 sent, 1 blocker(s); gmail api and crm partial)"
-   ]
-  },
-  {
-   "id": "MISSED_PREP",
-   "rank": 80,
-   "severity": "WARNING",
-   "stage": "QUEUE_PREPARATION",
-   "title": "No preparation report today",
-   "evidence": [
-    "Expected by 8:40 AM ET; latest report 2026-12-21T22:00:10.553Z"
    ]
   },
   {
@@ -1417,7 +1405,8 @@
    9,
    12,
    7,
-   6
+   6,
+   9
   ]
  }
 }

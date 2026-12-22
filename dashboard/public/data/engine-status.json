@@ -1,7 +1,7 @@
 {
  "schemaVersion": 1,
- "generatedAt": "2026-12-22T17:52:52.708Z",
- "lastLogAt": "2026-12-22T17:00:20.229Z",
+ "generatedAt": "2026-12-22T18:17:53.039Z",
+ "lastLogAt": "2026-12-22T18:00:09.891Z",
  "thresholds": {
   "snapshotStaleMin": 75,
   "processingTtlMin": 6,
@@ -25,7 +25,7 @@
  "process": null,
  "heartbeats": {
   "exporter": {
-   "lastSuccessAt": "2026-12-22T17:52:52.708Z",
+   "lastSuccessAt": "2026-12-22T18:17:53.039Z",
    "lastError": null,
    "staleAfterMin": 75,
    "note": "Age is judged from this file’s publish time on GitHub Pages"
@@ -51,7 +51,7 @@
     {
      "id": "MIDDAY",
      "label": "1:00 PM ET Dispatch",
-     "state": "SCHEDULED"
+     "state": "BLOCKED"
     },
     {
      "id": "AFTERNOON",
@@ -60,8 +60,8 @@
     }
    ],
    "next": {
-    "label": "1:00 PM ET Dispatch",
-    "at": "2026-12-22T18:00:00.000Z"
+    "label": "5:00 PM ET Dispatch",
+    "at": "2026-12-22T22:00:00.000Z"
    }
   }
  },
@@ -258,22 +258,27 @@
    "id": "GMAIL_DISPATCH",
    "label": "Gmail Dispatch",
    "state": "BLOCKED",
-   "lastSuccess": "2026-12-21T22:00:04.857Z",
+   "lastSuccess": "2026-12-22T18:00:06.673Z",
    "activity": null,
-   "errors": 1,
+   "errors": 2,
    "reason": "Gmail authorization incomplete. Sender is gated.",
    "items": 0,
    "detail": {
     "recent": [
      {
-      "at": "2026-12-21T22:00:06.400Z",
+      "at": "2026-12-22T18:00:09.706Z",
       "text": "FoundrySend.js exit 1",
       "ok": false
      },
      {
-      "at": "2026-12-21T22:00:04.857Z",
+      "at": "2026-12-22T18:00:06.673Z",
       "text": "Report written (ok)",
       "ok": true
+     },
+     {
+      "at": "2026-12-21T22:00:06.400Z",
+      "text": "FoundrySend.js exit 1",
+      "ok": false
      },
      {
       "at": "2026-12-20T22:00:06.243Z",
@@ -287,11 +292,6 @@
      },
      {
       "at": "2026-12-19T22:00:04.969Z",
-      "text": "FoundrySend.js exit 1",
-      "ok": false
-     },
-     {
-      "at": "2026-12-18T22:00:08.690Z",
       "text": "FoundrySend.js exit 1",
       "ok": false
      }
@@ -359,6 +359,16 @@
    "title": "Gmail authorization incomplete",
    "evidence": [
     "safety_control:"
+   ]
+  },
+  {
+   "id": "DISPATCH_ERRORS",
+   "rank": 90,
+   "severity": "CRITICAL",
+   "stage": "GMAIL_DISPATCH",
+   "title": "Dispatch window did not complete cleanly",
+   "evidence": [
+    "1:00 PM ET Dispatch: BLOCKED (0 sent, 1 blocker(s); gmail api and crm partial)"
    ]
   },
   {

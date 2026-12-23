@@ -1,7 +1,7 @@
 {
  "schemaVersion": 1,
- "generatedAt": "2026-12-23T14:47:52.084Z",
- "lastLogAt": "2026-12-23T14:00:10.065Z",
+ "generatedAt": "2026-12-23T14:53:00.148Z",
+ "lastLogAt": "2026-12-23T14:53:33.345Z",
  "thresholds": {
   "snapshotStaleMin": 75,
   "processingTtlMin": 6,
@@ -25,15 +25,15 @@
  "process": null,
  "heartbeats": {
   "exporter": {
-   "lastSuccessAt": "2026-12-23T14:47:52.084Z",
+   "lastSuccessAt": "2026-12-23T14:53:00.148Z",
    "lastError": null,
    "staleAfterMin": 75,
    "note": "Age is judged from this file’s publish time on GitHub Pages"
   },
   "pipeline": {
-   "state": "NO_RUN_EVIDENCE_TODAY",
+   "state": "LOCK_ANOMALY",
    "lastPreparationAt": "2026-12-22T22:00:12.298Z",
-   "lock": "FREE"
+   "lock": "HELD"
   },
   "dispatch": {
    "state": "BLOCKED",
@@ -70,13 +70,23 @@
    "id": "DISCOVERY",
    "label": "Discovery",
    "state": "WARN",
-   "lastSuccess": "2026-12-22T23:00:51.150Z",
+   "lastSuccess": "2026-12-23T14:53:33.345Z",
    "activity": null,
    "errors": 1,
    "reason": "1 source job(s) unavailable",
    "items": 4310,
    "detail": {
     "recent": [
+     {
+      "at": "2026-12-23T14:53:33.345Z",
+      "text": "DiscoverNationwide.ps1 completed",
+      "ok": true
+     },
+     {
+      "at": "2026-12-23T14:53:31.315Z",
+      "text": "FastTargetedDiscovery.js completed",
+      "ok": true
+     },
      {
       "at": "2026-12-22T23:00:51.150Z",
       "text": "ImportDiscovery.js completed",
@@ -96,20 +106,10 @@
       "at": "2026-12-22T23:00:09.713Z",
       "text": "Report written (degraded)",
       "ok": false
-     },
-     {
-      "at": "2026-12-21T23:05:29.529Z",
-      "text": "ImportDiscovery.js completed",
-      "ok": true
-     },
-     {
-      "at": "2026-12-21T23:02:37.546Z",
-      "text": "DiscoverNationwide.ps1 completed",
-      "ok": true
      }
     ],
-    "durationSec": 21.499,
-    "baselineMedianSec": 20,
+    "durationSec": 2.03,
+    "baselineMedianSec": 5,
     "latestIssue": "1 source job(s) unavailable"
    }
   },
@@ -172,7 +172,7 @@
    "detail": {
     "recent": [
      {
-      "at": "2026-12-23T14:33:42.965Z",
+      "at": "2026-12-23T14:52:20.297Z",
       "text": "Report written (failed)",
       "ok": false
      },
@@ -382,6 +382,16 @@
    ]
   },
   {
+   "id": "STALE_LOCK",
+   "rank": 70,
+   "severity": "WARNING",
+   "stage": null,
+   "title": "Execution lock held outside any scheduled window",
+   "evidence": [
+    "foundry_execution.lock is held with no preparation or dispatch window active. Not cleared automatically."
+   ]
+  },
+  {
    "id": "VALIDATION_FAILED",
    "rank": 65,
    "severity": "WARNING",
@@ -561,7 +571,6 @@
    148
   ],
   "FastTargetedDiscovery.js": [
-   3,
    19,
    16,
    37,
@@ -590,10 +599,10 @@
    3,
    20,
    14,
+   3,
    3
   ],
   "DiscoverNationwide.ps1": [
-   2,
    17,
    43,
    9,
@@ -622,7 +631,8 @@
    2,
    31,
    28,
-   4
+   4,
+   2
   ],
   "ImportDiscovery.js": [
    7,

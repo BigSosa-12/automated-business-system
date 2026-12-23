@@ -11,7 +11,7 @@ import { buildEngine } from './lib/engine.mjs';
 import { scrub, assertPublicSafe } from './lib/sanitize.mjs';
 import { validateSnapshot, validateEngine } from './lib/validate.mjs';
 import { inProtectedWindow } from './lib/time.mjs';
-import { queryScheduler } from './lib/sources.mjs';
+import { queryScheduler, readTaskDefinitions } from './lib/sources.mjs';
 import { acquire } from './lib/lock.mjs';
 import { publish } from './lib/publish.mjs';
 
@@ -37,7 +37,7 @@ const stable = (s) => crypto.createHash('sha256').update(JSON.stringify(s, (k, v
 
 async function main() {
   const now = new Date();
-  if (!flag('force') && inProtectedWindow(now)) { log('DEFERRED protected dispatch window'); return 0; }
+  const cycle=readTaskDefinitions(srcDir).find(d=>d.mode==='Cycle'&&d.enabled); if (!flag('force') && inProtectedWindow(now,cycle?.minutes,cycle?50:15)) { log('DEFERRED protected dispatch window'); return 0; }
   const release = acquire(path.join(stateDir, 'exporter.lock'));
   if (!release) { log('SKIPPED another exporter run is active'); return 0; }
   const prevRun = readLast();

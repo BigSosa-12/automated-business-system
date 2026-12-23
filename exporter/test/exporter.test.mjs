@@ -351,3 +351,20 @@ test('verified new Gmail credentials clear old auth error but history remains bl
   const expired=build(fixture({gmailBlocked:false,reports:{...reports,'foundry_gmail_authorization_status.json':{...reports['foundry_gmail_authorization_status.json'],at:'2026-11-03T16:59:00Z'}}}));
   assert.equal(expired.health.checks.find(c=>c.id==='gmail_authorization').state,'FAIL');
 });
+
+test('unified schedule displays full cycles, records failed preflight and avoids false send completion', () => {
+ const taskXml='<Task><Triggers><CalendarTrigger><StartBoundary>2026-11-04T09:00:00</StartBoundary></CalendarTrigger><CalendarTrigger><StartBoundary>2026-11-04T13:00:00</StartBoundary></CalendarTrigger><CalendarTrigger><StartBoundary>2026-11-04T17:00:00</StartBoundary></CalendarTrigger></Triggers><Actions><Exec><Arguments>-File x.ps1 -Mode Cycle</Arguments></Exec></Actions></Task>';
+ const dir=fixture({gmailBlocked:false,taskXml,reports:{'foundry_cycle_202611040900.json':{slot:'2026-11-04T09:00',status:'BLOCKED',started_at:'2026-11-04T14:00:00Z',completed_at:'2026-11-04T14:03:00Z',confirmed:0}}});
+ const s=build(dir);
+ assert.deepEqual(validateSnapshot(s),[]);
+ assert.match(s.outreach.windows[0].label,/Full cycle/);
+ assert.equal(s.outreach.windows[0].state,'BLOCKED');
+ assert.equal(s.outreach.windows[0].sent,0);
+ assert.equal(s.outreach.windows[1].state,'SCHEDULED');
+ assert.ok(s.health.checks.some(c=>c.id==='dispatch_controls'&&c.state==='OK'));
+});
+test('unified cycle protected range lasts until fifty minutes after start',()=>{
+ const at=(h,m)=>new Date(Date.UTC(2026,10,4,h+5,m));
+ assert.equal(inProtectedWindow(at(9,49),undefined,50),true);
+ assert.equal(inProtectedWindow(at(9,50),undefined,50),false);
+});

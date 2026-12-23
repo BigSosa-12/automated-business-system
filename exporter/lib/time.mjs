@@ -28,9 +28,9 @@ export function etWallToUtc(day, minutes) {
 // Dispatch slots mirror FoundryRun.ps1 (540/780/1020) and are re-derived from the task XML when available.
 export const DEFAULT_DISPATCH_MINUTES = [540, 780, 1020];
 // FoundryRun.ps1 treats [slot-5, slot+15) as protected. The exporter does no DB work inside it.
-export function inProtectedWindow(date, slots = DEFAULT_DISPATCH_MINUTES) {
+export function inProtectedWindow(date, slots = DEFAULT_DISPATCH_MINUTES, duration=15) {
   const m = etMinutes(date);
-  return slots.some((s) => m >= s - 5 && m < s + 15);
+  return slots.some((s) => m >= s - 5 && m < s + duration);
 }
 export function parseTime(v) {
   if (!v) return null;

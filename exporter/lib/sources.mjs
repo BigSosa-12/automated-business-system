@@ -76,7 +76,7 @@ export function readTaskDefinitions(dir) {
   for (const f of listFiles(dir, /\.installed\.xml$/i)) {
     let xml = '';
     try { xml = fs.readFileSync(path.join(dir, f), 'utf8').replace(/\u0000/g, ''); } catch { continue; }
-    const mode = /-Mode\s+(Prepare|Dispatch|Audit)/i.exec(xml)?.[1] ?? null;
+    const mode = /-Mode\s+(Prepare|Dispatch|Audit|Cycle)/i.exec(xml)?.[1] ?? null;
     const times = [...xml.matchAll(/<StartBoundary>[^T<]*T(\d{2}):(\d{2})/g)].map((m) => +m[1] * 60 + +m[2]);
     const enabled = !/<Enabled>false<\/Enabled>/i.test(xml.split('<Actions')[0] || '');
     out.push({ name: f.replace(/\.installed\.xml$/i, ''), mode, minutes: times, enabled });
@@ -90,7 +90,7 @@ export async function queryScheduler(execFileSync, platform = process.platform) 
   try {
     const raw = execFileSync('schtasks.exe', ['/Query', '/FO', 'CSV', '/V'], { encoding: 'utf8', timeout: 15000, windowsHide: true });
     const rows = parseCsv(raw);
-    const tasks = rows.filter((r) => /Prospect_Foundry/i.test(r.TaskName || '')).map((r) => ({
+    const tasks = rows.filter((r) => /Prospect[ _]Foundry/i.test(r.TaskName || '')).map((r) => ({
       name: (r.TaskName || '').split('\\').pop(), status: r.Status || null, lastRun: r['Last Run Time'] || null,
       lastResult: r['Last Result'] ?? null, nextRun: r['Next Run Time'] || null,
     }));

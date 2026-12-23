@@ -103,7 +103,7 @@ export function buildSnapshot(ctx) {
 
   // ---- dispatch windows ------------------------------------------------------------------------
   const defs = readTaskDefinitions(dir);
-  const dispatchMinutes = defs.find((d) => d.mode === 'Dispatch')?.minutes?.slice().sort((a, b) => a - b);
+  const unified = defs.some(d=>d.mode==='Cycle'&&d.enabled); const scheduleMode=unified?'Cycle':'Dispatch'; const windowMinutes=unified?50:15; const dispatchMinutes = defs.find((d) => d.mode === scheduleMode)?.minutes?.slice().sort((a, b) => a - b);
   const slots = dispatchMinutes?.length === 3 ? dispatchMinutes : DEFAULT_DISPATCH_MINUTES;
   const runReports = listFiles(dir, /^outreach_run_report_(\d{4}-\d{2}-\d{2})_(\d{4})\.json$/).map((f) => {
     const [, d, hm] = /_(\d{4}-\d{2}-\d{2})_(\d{4})\.json$/.exec(f); const r = readJson(dir, f);
@@ -119,26 +119,30 @@ export function buildSnapshot(ctx) {
   const crmSendsToday = new Set((db?.outreachSends ?? []).filter((e) => { const at = parseDbTime(e.at); return at && etDay(at) === today; }).map((e) => e.id).filter(Boolean)).size;
   const safeConfirmed = safeReport?.status === 'COMPLETE' && Number.isInteger(safeReport.confirmed) && safeReport.confirmed > 0 && safeAt && etDay(safeAt) === today && crmSendsToday >= safeReport.confirmed;
   const safePartial = safeReport?.status === 'BLOCKED' && Number.isInteger(safeReport.confirmed) && safeReport.confirmed > 0 && safeAt && etDay(safeAt) === today && crmSendsToday >= safeReport.confirmed;
-  const taskFor = (mode, min) => scheduler?.tasks?.find((tk) => tk.name === defs.find((d) => d.mode === mode && d.minutes.includes(min))?.name);
+  const taskFor = (mode, min) => scheduler?.tasks?.find((tk) => tk.name.replaceAll('_',' ') === defs.find((d) => d.mode === mode && d.minutes.includes(min))?.name?.replaceAll('_',' '));
   const windows = slots.map((slot) => {
     const sched = etWallToUtc(today, slot);
     const rep = runReports.find((x) => x.day === today && x.minutes >= slot && x.minutes < slot + 30);
-    const base = { id: slotId(slot), label: `${fmtHm(slot)} Dispatch`, scheduledAt: toIso(sched), startedAt: null, finishedAt: null, sent: null, errors: null, runId: null, evidence: 'NONE' };
+    const base = { id: slotId(slot), label: `${fmtHm(slot)} ${unified?"Full cycle":"Dispatch"}`, scheduledAt: toIso(sched), startedAt: null, finishedAt: null, sent: null, errors: null, runId: null, evidence: 'NONE' };
     const slotKey = `${today}T${String(Math.floor(slot / 60)).padStart(2, '0')}:${String(slot % 60).padStart(2, '0')}`;
     const archived = safeArchives.find(r => r.slot === slotKey);
-    if (archived) return { ...base, state: archived.status === 'COMPLETE' ? 'COMPLETED' : archived.status === 'SKIPPED_DAILY_CAP' ? 'SKIPPED' : archived.confirmed > 0 ? 'FAILED' : 'BLOCKED', finishedAt: archived.at, sent: archived.confirmed ?? 0, errors: archived.status === 'BLOCKED' ? 1 : 0, runId: 'foundry_safe_dispatch', evidence: archived.status === 'SKIPPED_DAILY_CAP' ? 'DAILY_CAP_REACHED' : archived.status === 'COMPLETE' ? 'GMAIL_API_AND_CRM' : 'GMAIL_API_AND_CRM_PARTIAL' };
-    if (safeConfirmed && etMinutes(safeAt) >= slot && etMinutes(safeAt) < slot + 15) return { ...base, state: 'COMPLETED', finishedAt: toIso(safeAt), sent: safeReport.confirmed, errors: 0, runId: 'foundry_safe_dispatch', evidence: 'GMAIL_API_AND_CRM' };
-    if (safePartial && etMinutes(safeAt) >= slot && etMinutes(safeAt) < slot + 15) return { ...base, state: 'FAILED', startedAt: toIso(safeAt), sent: safeReport.confirmed, errors: 1, runId: 'foundry_safe_dispatch', evidence: 'GMAIL_API_AND_CRM_PARTIAL' };
-    if (safeReport?.status === 'SKIPPED_DAILY_CAP' && safeAt && etDay(safeAt) === today && etMinutes(safeAt) >= slot && etMinutes(safeAt) < slot + 15) return { ...base, state: 'SKIPPED', finishedAt: toIso(safeAt), sent: 0, errors: 0, runId: 'foundry_safe_dispatch', evidence: 'DAILY_CAP_REACHED' };
+    const cycleFile = readJson(dir, 'foundry_cycle_' + slotKey.replace(/[^0-9]/g,'') + '.json');
+    const cycle=cycleFile.ok&&cycleFile.data?.slot===slotKey?cycleFile.data:null;
+    if(unified&&cycle?.status==='RUNNING'&&nowMin<slot+windowMinutes&&lock.state==='HELD')return {...base,state:'RUNNING',startedAt:cycle.started_at,runId:'foundry_cycle',evidence:'LOCK_HELD'};
+    if(unified&&cycle?.status==='BLOCKED'&&!archived)return {...base,state:'BLOCKED',startedAt:cycle.started_at,finishedAt:cycle.completed_at??cycle.updated_at,sent:0,errors:1,runId:'foundry_cycle',evidence:'CYCLE_PREFLIGHT'};
+    if (archived) return { ...base, state: archived.status === 'COMPLETE' ? 'COMPLETED' : ['SKIPPED_DAILY_CAP','SKIPPED_SLOT_CAP'].includes(archived.status) ? 'SKIPPED' : archived.confirmed > 0 ? 'FAILED' : 'BLOCKED', finishedAt: archived.at, sent: archived.confirmed ?? 0, errors: ['BLOCKED','NO_ELIGIBLE_RECIPIENTS'].includes(archived.status) ? 1 : 0, runId: 'foundry_safe_dispatch', evidence: ['SKIPPED_DAILY_CAP','SKIPPED_SLOT_CAP'].includes(archived.status) ? 'DAILY_CAP_REACHED' : archived.status === 'COMPLETE' ? 'GMAIL_API_AND_CRM' : 'GMAIL_API_AND_CRM_PARTIAL' };
+    if (safeConfirmed && etMinutes(safeAt) >= slot && etMinutes(safeAt) < slot + windowMinutes) return { ...base, state: 'COMPLETED', finishedAt: toIso(safeAt), sent: safeReport.confirmed, errors: 0, runId: 'foundry_safe_dispatch', evidence: 'GMAIL_API_AND_CRM' };
+    if (safePartial && etMinutes(safeAt) >= slot && etMinutes(safeAt) < slot + windowMinutes) return { ...base, state: 'FAILED', startedAt: toIso(safeAt), sent: safeReport.confirmed, errors: 1, runId: 'foundry_safe_dispatch', evidence: 'GMAIL_API_AND_CRM_PARTIAL' };
+    if (['SKIPPED_DAILY_CAP','SKIPPED_SLOT_CAP'].includes(safeReport?.status) && safeAt && etDay(safeAt) === today && etMinutes(safeAt) >= slot && etMinutes(safeAt) < slot + windowMinutes) return { ...base, state: 'SKIPPED', finishedAt: toIso(safeAt), sent: 0, errors: 0, runId: 'foundry_safe_dispatch', evidence: 'DAILY_CAP_REACHED' };
     if (rep) {
       const ex = rep.r.data.execution ?? {}, blockers = rep.r.data.blockers ?? [];
       const sentN = Number.isFinite(ex.emails_sent) ? ex.emails_sent : null;
       return { ...base, state: blockers.length && !sentN ? 'BLOCKED' : 'COMPLETED', finishedAt: toIso(parseTime(rep.r.data.at)), sent: sentN, errors: blockers.length, runId: rep.file.replace(/\.json$/, ''), evidence: 'RUN_REPORT' };
     }
-    if (defs.find(d => d.mode === 'Dispatch')?.enabled === false) return { ...base, state: 'BLOCKED', evidence: 'TASK_SCHEDULER' };
+    if (defs.find(d => d.mode === scheduleMode)?.enabled === false) return { ...base, state: 'BLOCKED', evidence: 'TASK_SCHEDULER' };
     if (nowMin < slot) return { ...base, state: 'SCHEDULED' };
-    if (nowMin < slot + 15 && lock.state === 'HELD') return { ...base, state: 'RUNNING', evidence: 'LOCK_HELD' };
-    const tk = taskFor('Dispatch', slot);
+    if (nowMin < slot + windowMinutes && lock.state === 'HELD') return { ...base, state: 'RUNNING', evidence: 'LOCK_HELD' };
+    const tk = taskFor(scheduleMode, slot);
     const lastRun = parseTime(tk?.lastRun);
     if (scheduler?.available && tk && (!lastRun || etDay(lastRun) !== today)) return { ...base, state: 'MISSED', evidence: 'TASK_SCHEDULER' };
     if (scheduler?.available && tk && Number(tk.lastResult) > 0 && etDay(lastRun) === today) return { ...base, state: 'FAILED', evidence: 'TASK_SCHEDULER' };
@@ -182,7 +186,7 @@ export function buildSnapshot(ctx) {
     stage('VALIDATION', 'Validation', t('foundry_daily_audit'), audit ? (audit.status === 'PASS' ? 'OK' : 'FAILED') : 'UNKNOWN', audit?.counts?.database_ready ?? null, auditFailures.length, auditFailures.length ? auditFailures.map((f) => f.replace(/_/g, ' ').toLowerCase()).join('; ') : null),
     stage('RECONCILIATION', 'Reconciliation', t('suppression_reconcile_report'), src.suppression_reconcile_report.ok ? (historyUnreconciled ? 'DEGRADED' : 'OK') : 'UNKNOWN', src.suppression_reconcile_report.data?.suppression_rows ?? null, historyUnreconciled ? 1 : 0, historyUnreconciled ? 'Gmail send history not reconciled' : null),
     stage('QUEUE_PREPARATION', 'Queue Prep', t('foundry_final_handoff_report'), src.foundry_final_handoff_report.ok ? 'OK' : 'UNKNOWN', src.foundry_final_handoff_report.data?.exported ?? null, src.foundry_final_handoff_report.data?.excluded_invalid ?? 0),
-    stage('DISPATCH', 'Dispatch', parseTime(lastDispatch?.at) ?? t('foundry_safe_dispatch_report'), lastDispatch ? (lastDispatch.state === 'COMPLETED' ? 'OK' : 'BLOCKED') : safeReport?.status === 'SKIPPED_DAILY_CAP' ? 'OK' : src.foundry_safe_dispatch_report.ok ? 'BLOCKED' : 'UNKNOWN', lastDispatch?.sent ?? 0, lastDispatch?.blockers?.length ?? 0, gmailBlocked ? 'Gmail authorization incomplete' : safeReport?.status === 'SKIPPED_DAILY_CAP' ? 'Daily 50-email cap reached; later window skipped safely' : null),
+    stage('DISPATCH', 'Dispatch', parseTime(lastDispatch?.at) ?? t('foundry_safe_dispatch_report'), lastDispatch ? (lastDispatch.state === 'COMPLETED' ? 'OK' : 'BLOCKED') : ['SKIPPED_DAILY_CAP','SKIPPED_SLOT_CAP'].includes(safeReport?.status) ? 'OK' : src.foundry_safe_dispatch_report.ok ? 'BLOCKED' : 'UNKNOWN', lastDispatch?.sent ?? 0, lastDispatch?.blockers?.length ?? 0, gmailBlocked ? 'Gmail authorization incomplete' : ['SKIPPED_DAILY_CAP','SKIPPED_SLOT_CAP'].includes(safeReport?.status) ? 'Cumulative cycle or daily cap reached; window skipped safely' : null),
     stage('REPLY_PROCESSING', 'Replies', t('foundry_day_review'), replyCoverage === 'UNKNOWN' ? 'UNKNOWN' : 'OK', null, pendingRep ? 1 : 0, replyCoverage === 'UNKNOWN' ? 'Reply coverage incomplete' : null),
     stage('LEARNING', 'Learning', t('foundry_learning_report'), src.foundry_learning_report.ok ? 'OK' : 'UNKNOWN', src.foundry_learning_report.data?.metrics?.length ?? null, 0, (src.foundry_learning_report.data?.metrics?.length ?? 0) === 0 ? 'Not enough samples yet' : null),
   ];
@@ -204,9 +208,9 @@ export function buildSnapshot(ctx) {
   add('ledger_reconciliation', 'Gmail ↔ CRM ledger reconciliation', historyExplicitlyBlocked ? 'FAIL' : historyUnreconciled ? 'WARN' : 'OK', historyUnreconciled ? 'Historical Gmail sends not reconciled; zero local sends is not proof of zero sent' : 'Reconciled', true);
   const prepAge = ageH(prepAt);
   add('preparation_fresh', 'Preparation freshness', prepAt ? (prepAge <= 26 ? 'OK' : 'WARN') : 'UNKNOWN', prepAt ? `Last prepared ${prepAge.toFixed(1)}h ago` : 'No preparation report');
-  const sched3 = defs.some((d) => d.mode === 'Dispatch' && d.minutes.slice().sort((a,b)=>a-b).join(',') === DEFAULT_DISPATCH_MINUTES.join(','));
-  add('dispatch_controls', 'Dispatch schedule (3 windows)', defs.length ? (sched3 ? 'OK' : 'WARN') : 'UNKNOWN', defs.length ? `Windows ${slots.map(fmtHm).join(' · ')}` : 'Task definitions not found');
-  const lockExpected = inProtectedWindow(now, slots) || [480,720,960].some(start => nowMin >= start && nowMin < start+25);
+  const sched3 = defs.some((d) => d.mode === scheduleMode && d.minutes.slice().sort((a,b)=>a-b).join(',') === DEFAULT_DISPATCH_MINUTES.join(','));
+  add('dispatch_controls', unified?'Unified outreach (3 full cycles)':'Dispatch schedule (3 windows)', defs.length ? (sched3 ? 'OK' : 'WARN') : 'UNKNOWN', defs.length ? `Windows ${slots.map(fmtHm).join(' · ')}` : 'Task definitions not found');
+  const lockExpected = inProtectedWindow(now, slots, windowMinutes) || (!unified&&[480,720,960].some(start => nowMin >= start && nowMin < start+25));
   add('production_lock', 'Execution lock', lock.state === 'HELD' && !lockExpected ? 'WARN' : lock.state === 'UNKNOWN' ? 'UNKNOWN' : 'OK', lock.state === 'HELD' ? (lockExpected ? 'Held by an active run' : 'Held outside a scheduled window; possible overlap or stuck run') : `Lock ${lock.state.toLowerCase()}`);
   add('duplicate_risk', 'One READY campaign per business', db ? (db.readyMultiService ? 'WARN' : 'OK') : 'UNKNOWN', db ? `${db.readyMultiService} business(es) READY in more than one campaign` : 'Unavailable');
   add('suppression_integrity', 'Suppression integrity', db ? (db.readySuppressed ? 'FAIL' : 'OK') : 'UNKNOWN', db ? `${db.readySuppressed} suppressed contact(s) in READY routes` : 'Unavailable', true);
@@ -247,7 +251,7 @@ export function buildSnapshot(ctx) {
   if (db?.readySuppressed) A('SUPPRESSED_IN_READY', 'CRITICAL', 'Suppressed contacts in READY routes', `${db.readySuppressed} suppressed contact(s) appear in READY.`);
   const todayBlocked = windows.filter((w) => ['BLOCKED', 'FAILED', 'MISSED'].includes(w.state));
   const latestCleanSuccess = windows.filter((w) => w.state === 'COMPLETED' && w.sent > 0 && !w.errors).map((w) => w.scheduledAt).sort().at(-1);
-  const futureReady = !gmailBlocked && !historyExplicitlyBlocked && safety?.status === 'PASS' && defs.some((d) => d.mode === 'Dispatch' && d.enabled) && windows.some((w) => w.state === 'SCHEDULED' && w.scheduledAt > toIso(now));
+  const futureReady = !gmailBlocked && !historyExplicitlyBlocked && safety?.status === 'PASS' && defs.some((d) => d.mode === scheduleMode && d.enabled) && windows.some((w) => w.state === 'SCHEDULED' && w.scheduledAt > toIso(now));
   for (const w of todayBlocked) A(`DISPATCH_${w.state}_${w.id}`, (latestCleanSuccess && w.scheduledAt < latestCleanSuccess) || futureReady ? 'WARNING' : 'CRITICAL', `Dispatch ${w.state.toLowerCase()} · ${w.label}`, `${w.sent ?? 0} sent, ${w.errors ?? 0} blocker(s). Evidence: ${w.evidence}.`);
   if (db && (db.preparedSnapshots ?? 0) === 0 && (db.queueRows ?? 0) === 0) A('QUEUE_SNAPSHOT_EMPTY', 'WARNING', 'No prepared send queue', 'No immutable send snapshot or queued messages exist yet.');
   if (auditFailures.length) A('QUALITY_AUDIT_FAIL', 'WARNING', 'Daily audit failing', auditFailures.join(', ').replace(/_/g, ' ').toLowerCase());
@@ -329,7 +333,7 @@ export function buildSnapshot(ctx) {
     schedules: defs.map((d) => ({ name: d.name, mode: d.mode, enabled: d.enabled, times: d.minutes.map(fmtHm),
       ...(() => { const tk = scheduler?.tasks?.find((x) => x.name === d.name); return { lastRun: tk?.lastRun ?? null, lastResult: tk?.lastResult ?? null, nextRun: tk?.nextRun ?? null, taskStatus: tk?.status ?? null }; })() })),
     schedulerEvidence: { available: !!scheduler?.available, reason: scheduler?.reason ?? null },
-    locks: { production: lock.state, protectedWindowNow: inProtectedWindow(now, slots) },
+    locks: { production: lock.state, protectedWindowNow: inProtectedWindow(now, slots, windowMinutes) },
     pipeline, charts,
     alerts,
     history: { startsOn: historyDays[0]?.day ?? today, days: historyDays },

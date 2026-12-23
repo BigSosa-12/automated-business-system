@@ -32,11 +32,11 @@ export function readSafetyLog(dir) {
   try { txt = fs.readFileSync(path.join(dir, 'foundry_safety.log'), 'utf8'); } catch { return []; }
   const out = [];
   for (const line of txt.split(/\r?\n/)) {
-    const m = /^(\d{4}-\d{2}-\d{2}T[\d:.]+Z?)\s+(Prepare|Dispatch|Audit)\s+(.*)$/.exec(line.trim());
+    const m = /^(\d{4}-\d{2}-\d{2}T[\d:.]+Z?)\s+(Prepare|Dispatch|Audit|Cycle|Diagnostic)\s+(.*)$/.exec(line.trim());
     if (!m) continue;
     const at = new Date(m[1].replace(/(\.\d{3})\d+/, '$1'));
     if (Number.isNaN(at.getTime())) continue;
-    const step = /^(\S+\.(?:js|ps1))\s+EXIT=(\d*)/.exec(m[3]);
+    const step = /^(\S+\.(?:js|ps1))\s+EXIT=(-?\d*)/.exec(m[3]);
     if (step) out.push({ at, mode: m[2], file: step[1], exit: step[2] === '' ? null : Number(step[2]), kind: 'STEP' });
     else out.push({ at, mode: m[2], file: null, exit: null, kind: /process cannot access|\.lock/i.test(m[3]) ? 'LOCK_CONTENTION' : 'NOTE', text: scrub(m[3], 160) });
   }
@@ -50,9 +50,9 @@ export function buildEngine({ now, snap, c, dir, prevEngine, exporterRun, thresh
   const log = readSafetyLog(dir);
   const pipe = Object.fromEntries(snap.pipeline.map((p) => [p.id, p]));
   const db = c.db, lock = c.lock, gmailBlocked = c.gmailBlocked;
-  const latestCleanSuccess = c.windows.filter((w) => w.state === 'COMPLETED' && w.sent > 0 && !w.errors).map((w) => w.scheduledAt).sort().at(-1);
+  const unified=c.defs.some(d=>d.mode==='Cycle'&&d.enabled);const scheduleMode=unified?'Cycle':'Dispatch';const cycleDeadline=unified?50:T.dispatchDeadlineMin; const latestCleanSuccess = c.windows.filter((w) => w.state === 'COMPLETED' && w.sent > 0 && !w.errors).map((w) => w.scheduledAt).sort().at(-1);
   const futureReady = !gmailBlocked && !c.historyExplicitlyBlocked && c.src.foundry_safety_audit.data?.status === 'PASS' &&
-    c.defs.some((d) => d.mode === 'Dispatch' && d.enabled) &&
+    c.defs.some((d) => d.mode === scheduleMode && d.enabled) &&
     c.windows.some((w) => w.state === 'SCHEDULED' && w.scheduledAt > nowIso);
   const badWin = c.windows.filter((w) => ['BLOCKED', 'FAILED', 'MISSED'].includes(w.state) &&
     (!latestCleanSuccess || w.scheduledAt > latestCleanSuccess) && !futureReady);
@@ -74,13 +74,13 @@ export function buildEngine({ now, snap, c, dir, prevEngine, exporterRun, thresh
   }
 
   // ---- pipeline heartbeat: is a run executing right now? Evidence = OS-held execution lock inside a scheduled window ----
-  const prepStart = (c.defs.find(d=>d.mode==='Prepare')?.minutes ?? [480,720,960]).find(m=>nowMin>=m && nowMin<m+T.prepDeadlineMin+5);
+  const prepStart = unified?undefined:(c.defs.find(d=>d.mode==='Prepare')?.minutes ?? [480,720,960]).find(m=>nowMin>=m && nowMin<m+T.prepDeadlineMin+5);
   const inPrep = prepStart != null;
-  const slot = c.slots.find((s) => nowMin >= s && nowMin < s + T.dispatchDeadlineMin + 5);
+  const slot = c.slots.find((s) => nowMin >= s && nowMin < s + cycleDeadline + (unified?0:5));
   const running = lock.state === 'HELD' && (inPrep || slot != null);
-  const mode = running ? (slot != null ? 'Dispatch' : 'Prepare') : null;
+  const mode = running ? (slot != null ? scheduleMode : 'Prepare') : null;
   const windowStartMin = running ? (slot ?? prepStart) : null;
-  const deadlineMin = running ? (slot != null ? slot + T.dispatchDeadlineMin : prepStart + T.prepDeadlineMin) : null;
+  const deadlineMin = running ? (slot != null ? slot + cycleDeadline : prepStart + T.prepDeadlineMin) : null;
   const runLog = running ? log.filter((l) => etDay(l.at) === day && l.mode === mode && etMinutes(l.at) >= windowStartMin - 1) : [];
   const lastStep = [...runLog].reverse().find((l) => l.kind === 'STEP');
   const startedLowerBound = runLog[0]?.at ?? etWallToUtc(day, windowStartMin ?? 0);
@@ -113,7 +113,7 @@ export function buildEngine({ now, snap, c, dir, prevEngine, exporterRun, thresh
     if (st.id === 'VERIFICATION' && p?.status === 'FAILED') reason = `Audit failing: ${(c.auditFailures[0] ?? 'see audit').toLowerCase().replace(/_/g, ' ')}`;
     const active = activeStage === st.id;
     let activity = null;
-    if (active) { state = overdue ? 'SLOW' : 'ACTIVE'; activity = `${mode === 'Dispatch' ? 'Dispatch window' : 'Preparation run'} holds the execution lock`; reason = overdue ? `Run exceeded its ${mode === 'Dispatch' ? T.dispatchDeadlineMin : T.prepDeadlineMin}-minute limit` : reason; }
+    if (active) { state = overdue ? 'SLOW' : 'ACTIVE'; activity = `${mode === 'Cycle'?'Full outreach cycle':mode === 'Dispatch' ? 'Dispatch window' : 'Preparation run'} holds the execution lock`; reason = overdue ? `Run exceeded its ${mode === 'Cycle'?cycleDeadline:mode === 'Dispatch' ? T.dispatchDeadlineMin : T.prepDeadlineMin}-minute limit` : reason; }
     const recent = [...steps.slice(-5).map((l) => ({ at: toIso(l.at), text: `${l.file} ${l.exit === 0 ? 'completed' : `exit ${l.exit ?? '?'}`}`, ok: l.exit === 0 })),
       ...(p?.lastRun ? [{ at: p.lastRun, text: `Report written (${p.status.toLowerCase()})`, ok: p.status === 'OK' }] : [])].sort((a, b) => b.at.localeCompare(a.at)).slice(0, 6);
     const base = steps.length ? baselines[steps.at(-1).file] : null;
@@ -132,7 +132,7 @@ export function buildEngine({ now, snap, c, dir, prevEngine, exporterRun, thresh
   if (badWin.length) R('DISPATCH_ERRORS', 90, 'CRITICAL', 'GMAIL_DISPATCH', 'Dispatch window did not complete cleanly', badWin.slice().reverse().map((w) => `${w.label}: ${w.state} (${w.sent ?? 0} sent, ${w.errors ?? 0} blocker(s); ${w.evidence.toLowerCase().replace(/_/g, ' ')})`));
   if (exporterRun?.lastError) R('PUBLISH_FAILURE', 85, 'WARNING', null, 'Snapshot publishing failed', [exporterRun.lastError]);
   const prepToday = c.prepAt && etDay(c.prepAt) === day;
-  if (!prepToday && !running && nowMin >= T.prepWindowMin[0] + T.prepDeadlineMin + T.prepGraceMin) R('MISSED_PREP', 80, 'WARNING', 'QUEUE_PREPARATION', 'No preparation report today', [`Expected by ${fmtHm(T.prepWindowMin[0] + T.prepDeadlineMin + T.prepGraceMin)}; latest report ${c.prepAt ? c.prepAt.toISOString() : 'none'}`]);
+  if (!unified && !prepToday && !running && nowMin >= T.prepWindowMin[0] + T.prepDeadlineMin + T.prepGraceMin) R('MISSED_PREP', 80, 'WARNING', 'QUEUE_PREPARATION', 'No preparation report today', [`Expected by ${fmtHm(T.prepWindowMin[0] + T.prepDeadlineMin + T.prepGraceMin)}; latest report ${c.prepAt ? c.prepAt.toISOString() : 'none'}`]);
   if (overdue) R('PREP_DELAY', 78, 'WARNING', activeStage, `${mode} run exceeded its time limit`, [`Lock held at ${fmtHm(nowMin)}, limit ${fmtHm(deadlineMin)}`]);
   const slow = Object.entries(latestDur).filter(([f, sec]) => { const b = baselines[f]; return now - latestDurAt[f] <= T.processingTtlMin * 60000 && b?.length >= T.minBaselineSamples && sec > T.slowFactor * median(b) && sec - median(b) > T.slowMinExtraSec; });
   if (slow.length) R('SLOW_VS_BASELINE', 72, 'WARNING', FILE_STAGE[slow[0][0]], 'Step slower than its baseline', slow.map(([f, s]) => `${f}: ${Math.round(s)}s vs median ${Math.round(median(baselines[f]))}s (${baselines[f].length} samples, threshold ${T.slowFactor}×)`));
@@ -170,7 +170,7 @@ export function buildEngine({ now, snap, c, dir, prevEngine, exporterRun, thresh
     heartbeats: {
       exporter: { lastSuccessAt: nowIso, lastError: exporterRun?.lastError ? scrub(exporterRun.lastError, 160) : null, staleAfterMin: T.snapshotStaleMin, note: 'Age is judged from this file’s publish time on GitHub Pages' },
       pipeline: { state: running ? 'RUNNING' : staleLock ? 'LOCK_ANOMALY' : lock.state === 'UNKNOWN' ? 'UNKNOWN' : prepToday ? 'COMPLETED_TODAY' : 'NO_RUN_EVIDENCE_TODAY', lastPreparationAt: toIso(c.prepAt), lock: lock.state },
-      dispatch: { state: gmailBlocked || c.historyExplicitlyBlocked || c.defs.some(d=>d.mode==='Dispatch' && !d.enabled) ? 'BLOCKED' : badWin.length ? 'FAILED' : 'GATES_OK', gates: { gmailAuthorization: gmailBlocked ? 'FAIL' : 'OK', safetyAudit: c.src.foundry_safety_audit.data?.status ?? 'UNKNOWN', dailyCap: snap.outreach.dailyCap }, windows: c.windows.map((w) => ({ id: w.id, label: w.label, state: w.state })), next: nextWin ? { label: nextWin.label, at: nextWin.scheduledAt } : null },
+      dispatch: { state: gmailBlocked || c.historyExplicitlyBlocked || c.defs.some(d=>d.mode===scheduleMode && !d.enabled) ? 'BLOCKED' : badWin.length ? 'FAILED' : 'GATES_OK', gates: { gmailAuthorization: gmailBlocked ? 'FAIL' : 'OK', safetyAudit: c.src.foundry_safety_audit.data?.status ?? 'UNKNOWN', dailyCap: snap.outreach.dailyCap }, windows: c.windows.map((w) => ({ id: w.id, label: w.label, state: w.state })), next: nextWin ? { label: nextWin.label, at: nextWin.scheduledAt } : null },
     },
     indicators, activePathways: running ? [activeStage] : [],
     diagnostics: issues.slice(0, 12),

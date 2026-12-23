@@ -1,7 +1,7 @@
 {
  "schemaVersion": 1,
- "generatedAt": "2026-12-23T15:00:42.822Z",
- "lastLogAt": "2026-12-23T15:00:53.658Z",
+ "generatedAt": "2026-12-23T15:02:52.648Z",
+ "lastLogAt": "2026-12-23T15:02:25.460Z",
  "thresholds": {
   "snapshotStaleMin": 75,
   "processingTtlMin": 6,
@@ -21,24 +21,24 @@
  "state": "BLOCKED",
  "stoppedKind": "BLOCKED",
  "caution": false,
- "headline": "Historical Gmail reconciliation incomplete",
+ "headline": "Gmail authorization incomplete",
  "process": null,
  "heartbeats": {
   "exporter": {
-   "lastSuccessAt": "2026-12-23T15:00:42.822Z",
+   "lastSuccessAt": "2026-12-23T15:02:52.648Z",
    "lastError": null,
    "staleAfterMin": 75,
    "note": "Age is judged from this file’s publish time on GitHub Pages"
   },
   "pipeline": {
-   "state": "LOCK_ANOMALY",
+   "state": "NO_RUN_EVIDENCE_TODAY",
    "lastPreparationAt": "2026-12-22T22:00:12.298Z",
-   "lock": "HELD"
+   "lock": "FREE"
   },
   "dispatch": {
    "state": "BLOCKED",
    "gates": {
-    "gmailAuthorization": "OK",
+    "gmailAuthorization": "FAIL",
     "safetyAudit": "PASS",
     "dailyCap": 50
    },
@@ -117,7 +117,7 @@
    "id": "CLASSIFICATION",
    "label": "Classification",
    "state": "OK",
-   "lastSuccess": "2026-12-23T15:00:53.658Z",
+   "lastSuccess": "2026-12-23T15:02:20.487Z",
    "activity": null,
    "errors": 0,
    "reason": "Last run completed",
@@ -125,38 +125,38 @@
    "detail": {
     "recent": [
      {
-      "at": "2026-12-23T15:00:53.658Z",
-      "text": "ApplyLocalTargetLocations.js completed",
+      "at": "2026-12-23T15:02:20.487Z",
+      "text": "ApplyCampaignTargets.js completed",
       "ok": true
      },
      {
-      "at": "2026-12-23T15:00:33.910Z",
+      "at": "2026-12-23T15:02:12.303Z",
+      "text": "CategorizeAllBusinesses.js completed",
+      "ok": true
+     },
+     {
+      "at": "2026-12-23T15:02:09.777Z",
       "text": "Report written (ok)",
       "ok": true
      },
      {
-      "at": "2026-12-23T14:55:58.469Z",
+      "at": "2026-12-23T15:01:10.059Z",
       "text": "ApplyCampaignTargets.js completed",
       "ok": true
      },
      {
-      "at": "2026-12-23T14:55:55.995Z",
+      "at": "2026-12-23T15:00:58.291Z",
       "text": "CategorizeAllBusinesses.js completed",
       "ok": true
      },
      {
-      "at": "2026-12-23T14:54:11.780Z",
-      "text": "ApplyCampaignTargets.js completed",
-      "ok": true
-     },
-     {
-      "at": "2026-12-23T14:54:08.196Z",
-      "text": "CategorizeAllBusinesses.js completed",
+      "at": "2026-12-23T15:00:53.658Z",
+      "text": "ApplyLocalTargetLocations.js completed",
       "ok": true
      }
     ],
-    "durationSec": 3.89,
-    "baselineMedianSec": 0,
+    "durationSec": 8.184,
+    "baselineMedianSec": 5.5,
     "latestIssue": null
    }
   },
@@ -172,7 +172,7 @@
    "detail": {
     "recent": [
      {
-      "at": "2026-12-23T14:52:20.297Z",
+      "at": "2026-12-23T15:02:48.567Z",
       "text": "Report written (failed)",
       "ok": false
      },
@@ -261,7 +261,7 @@
    "lastSuccess": "2026-12-23T14:00:05.635Z",
    "activity": null,
    "errors": 3,
-   "reason": "Historical Gmail reconciliation incomplete. Sender is gated.",
+   "reason": "Gmail authorization incomplete. Sender is gated.",
    "items": 0,
    "detail": {
     "recent": [
@@ -298,7 +298,7 @@
     ],
     "durationSec": null,
     "baselineMedianSec": null,
-    "latestIssue": "Historical Gmail reconciliation incomplete. Sender is gated."
+    "latestIssue": "Gmail authorization incomplete. Sender is gated."
    }
   },
   {
@@ -352,6 +352,16 @@
  "activePathways": [],
  "diagnostics": [
   {
+   "id": "GMAIL_AUTH",
+   "rank": 95,
+   "severity": "CRITICAL",
+   "stage": "GMAIL_DISPATCH",
+   "title": "Gmail authorization incomplete",
+   "evidence": [
+    "safety_control:"
+   ]
+  },
+  {
    "id": "GMAIL_HISTORY_BLOCKED",
    "rank": 94,
    "severity": "CRITICAL",
@@ -379,25 +389,6 @@
    "title": "No preparation report today",
    "evidence": [
     "Expected by 8:40 AM ET; latest report 2026-12-22T22:00:12.298Z"
-   ]
-  },
-  {
-   "id": "SLOW_VS_BASELINE",
-   "rank": 72,
-   "severity": "WARNING",
-   "title": "Step slower than its baseline",
-   "evidence": [
-    "FoundryRefillPlan.js: 251s vs median 1s (30 samples, threshold 2×)"
-   ]
-  },
-  {
-   "id": "STALE_LOCK",
-   "rank": 70,
-   "severity": "WARNING",
-   "stage": null,
-   "title": "Execution lock held outside any scheduled window",
-   "evidence": [
-    "foundry_execution.lock is held with no preparation or dispatch window active. Not cleared automatically."
    ]
   },
   {
@@ -550,7 +541,6 @@
   "FoundryRefillPlan.js": [
    0,
    0,
-   0,
    1,
    0,
    2,
@@ -577,7 +567,8 @@
    1193,
    148,
    1,
-   251
+   251,
+   0
   ],
   "FastTargetedDiscovery.js": [
    16,
@@ -709,8 +700,6 @@
   ],
   "CategorizeAllBusinesses.js": [
    1,
-   1,
-   1,
    24,
    4,
    1,
@@ -737,11 +726,11 @@
    76,
    5,
    1,
-   1
+   1,
+   5,
+   9
   ],
   "ApplyCampaignTargets.js": [
-   3,
-   3,
    2,
    3,
    29,
@@ -769,10 +758,11 @@
    31,
    7,
    4,
-   2
+   2,
+   12,
+   8
   ],
   "AuditWebsiteOpportunities.js": [
-   0,
    1,
    0,
    12,
@@ -801,10 +791,10 @@
    1,
    25,
    3,
-   0
+   0,
+   3
   ],
   "AuditWebsiteExpansion.js": [
-   0,
    0,
    0,
    7,
@@ -833,10 +823,10 @@
    0,
    2,
    4,
+   0,
    0
   ],
   "EnrichPublicContacts.js": [
-   0,
    42,
    62,
    65,
@@ -865,10 +855,10 @@
    48,
    83,
    88,
-   70
+   70,
+   46
   ],
   "LocalDigitalEnrich.js": [
-   0,
    0,
    0,
    0,
@@ -897,10 +887,10 @@
    7,
    3,
    1,
-   0
+   0,
+   4
   ],
   "PromoteWebsiteOpportunities.js": [
-   1,
    1,
    1,
    1,
@@ -929,6 +919,7 @@
    2,
    1,
    2,
+   1,
    1
   ],
   "FoundryProductionPipeline.js": [
@@ -1197,7 +1188,6 @@
    5
   ],
   "FoundryOfficialSiteDiscovery.js": [
-   0,
    35,
    39,
    22,
@@ -1226,10 +1216,10 @@
    52,
    48,
    77,
-   32
+   32,
+   1
   ],
   "FoundryVerifyOfficialContacts.js": [
-   0,
    2,
    1,
    0,
@@ -1258,10 +1248,10 @@
    2,
    0,
    70,
+   0,
    0
   ],
   "FoundryArchivePlaceholders.js": [
-   0,
    0,
    0,
    0,
@@ -1287,6 +1277,7 @@
    0,
    1,
    1,
+   0,
    0,
    0,
    0,
@@ -1440,7 +1431,8 @@
    9
   ],
   "FoundryCandidatePreview.js": [
-   2
+   2,
+   3
   ]
  }
 }

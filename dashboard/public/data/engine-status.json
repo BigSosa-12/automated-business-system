@@ -1,6 +1,6 @@
 {
  "schemaVersion": 1,
- "generatedAt": "2026-12-23T19:42:51.930Z",
+ "generatedAt": "2026-12-23T19:47:52.010Z",
  "lastLogAt": "2026-12-23T19:42:13.255Z",
  "thresholds": {
   "snapshotStaleMin": 75,
@@ -25,14 +25,14 @@
  "process": null,
  "heartbeats": {
   "exporter": {
-   "lastSuccessAt": "2026-12-23T19:42:51.930Z",
+   "lastSuccessAt": "2026-12-23T19:47:52.010Z",
    "lastError": null,
    "staleAfterMin": 75,
    "note": "Age is judged from this file’s publish time on GitHub Pages"
   },
   "pipeline": {
    "state": "COMPLETED_TODAY",
-   "lastPreparationAt": "2026-12-23T19:42:07.320Z",
+   "lastPreparationAt": "2026-12-23T19:46:49.400Z",
    "lock": "FREE"
   },
   "dispatch": {
@@ -117,13 +117,18 @@
    "id": "CLASSIFICATION",
    "label": "Classification",
    "state": "OK",
-   "lastSuccess": "2026-12-23T19:41:33.649Z",
+   "lastSuccess": "2026-12-23T19:46:04.110Z",
    "activity": null,
    "errors": 0,
    "reason": "Last run completed",
-   "items": 5888,
+   "items": 5920,
    "detail": {
     "recent": [
+     {
+      "at": "2026-12-23T19:46:04.110Z",
+      "text": "Report written (ok)",
+      "ok": true
+     },
      {
       "at": "2026-12-23T19:41:33.649Z",
       "text": "ApplyCampaignTargets.js completed",
@@ -132,11 +137,6 @@
      {
       "at": "2026-12-23T19:41:31.179Z",
       "text": "CategorizeAllBusinesses.js completed",
-      "ok": true
-     },
-     {
-      "at": "2026-12-23T19:41:31.096Z",
-      "text": "Report written (ok)",
       "ok": true
      },
      {
@@ -164,13 +164,18 @@
    "id": "VERIFICATION",
    "label": "Verification",
    "state": "OK",
-   "lastSuccess": "2026-12-23T19:42:09.188Z",
+   "lastSuccess": "2026-12-23T19:46:51.537Z",
    "activity": null,
    "errors": 0,
    "reason": "Last run completed",
-   "items": 43,
+   "items": 76,
    "detail": {
     "recent": [
+     {
+      "at": "2026-12-23T19:46:51.537Z",
+      "text": "Report written (ok)",
+      "ok": true
+     },
      {
       "at": "2026-12-23T19:42:09.188Z",
       "text": "FoundrySafetyAudit.js completed",
@@ -179,11 +184,6 @@
      {
       "at": "2026-12-23T19:42:08.731Z",
       "text": "FoundryDailyAudit.js completed",
-      "ok": true
-     },
-     {
-      "at": "2026-12-23T19:42:08.672Z",
-      "text": "Report written (ok)",
       "ok": true
      },
      {
@@ -211,21 +211,21 @@
    "id": "QUEUE_PREPARATION",
    "label": "Queue Prep",
    "state": "OK",
-   "lastSuccess": "2026-12-23T19:42:07.392Z",
+   "lastSuccess": "2026-12-23T19:46:49.400Z",
    "activity": null,
    "errors": 0,
    "reason": "Last run completed",
-   "items": 26,
+   "items": 59,
    "detail": {
     "recent": [
      {
-      "at": "2026-12-23T19:42:07.392Z",
-      "text": "FoundryFinalHandoffExport.js completed",
+      "at": "2026-12-23T19:46:49.400Z",
+      "text": "Report written (ok)",
       "ok": true
      },
      {
-      "at": "2026-12-23T19:42:07.320Z",
-      "text": "Report written (ok)",
+      "at": "2026-12-23T19:42:07.392Z",
+      "text": "FoundryFinalHandoffExport.js completed",
       "ok": true
      },
      {
@@ -358,11 +358,11 @@
    "stage": "QUEUE_PREPARATION",
    "title": "Send queue shortage",
    "evidence": [
-    "Interior detailing: 3 EMAIL-ready (CRITICAL < 150)",
-    "Property services: 0 EMAIL-ready (CRITICAL < 150)",
-    "Website design: 37 EMAIL-ready (CRITICAL < 150)",
-    "Inquiry follow-up: 2 EMAIL-ready (CRITICAL < 150)",
-    "Estimate follow-up: 1 EMAIL-ready (CRITICAL < 150)"
+    "Interior detailing: 7 EMAIL-ready (CRITICAL < 150)",
+    "Property services: 1 EMAIL-ready (CRITICAL < 150)",
+    "Website design: 51 EMAIL-ready (CRITICAL < 150)",
+    "Inquiry follow-up: 8 EMAIL-ready (CRITICAL < 150)",
+    "Estimate follow-up: 9 EMAIL-ready (CRITICAL < 150)"
    ]
   },
   {
@@ -377,11 +377,11 @@
   }
  ],
  "metrics": {
-  "ready": 43,
+  "ready": 76,
   "sentToday": 50,
   "dailyCap": 50,
   "preparedSnapshots": 36,
-  "total": 5888
+  "total": 5920
  },
  "baselines": {
   "FoundryDailyAudit.js": [

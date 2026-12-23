@@ -31,7 +31,7 @@ export function buildSnapshot(ctx) {
   const today = etDay(now);
   const src = {};
   const names = ['foundry_contact_evidence_audit', 'foundry_health_report', 'foundry_daily_audit', 'foundry_day_review', 'foundry_safety_audit', 'foundry_safe_dispatch_report',
-    'foundry_final_handoff_report', 'foundry_production_report', 'foundry_learning_report', 'foundry_targeted_discovery_report',
+    'foundry_final_handoff_report', 'foundry_production_report', 'foundry_learning_report', 'foundry_targeted_discovery_report', 'foundry_bulk_company_refill_20261223', 'foundry_identity_recovery_20261223',
     'foundry_contact_enrichment_report', 'foundry_local_digital_enrichment_report', 'foundry_full_classification_report',
     'suppression_reconcile_report', 'foundry_gmail_reconcile_report', 'foundry_gmail_authorization_status', 'foundry_candidate_preview_report', 'foundry_discovery_import_report', 'foundry_quarantine_report'];
   for (const n of names) src[n] = readJson(dir, `${n}.json`);
@@ -235,6 +235,11 @@ export function buildSnapshot(ctx) {
   // ---- alerts (deduped by id; firstDetected carried across runs) --------------------------------
   const raw = [];
   const A = (id, severity, title, detail) => raw.push({ id, severity, title, detail: scrub(detail, 220) });
+  const bulkRefill = src.foundry_bulk_company_refill_20261223?.data;
+  const identityRefill = src.foundry_identity_recovery_20261223?.data;
+  const br = bulkRefill?.reviewed, bn = bulkRefill?.outcomes?.NEW_OFFICIAL_EMAIL_SAVED ?? 0, ir = identityRefill?.reviewed, recovered = identityRefill?.outcomes?.EXISTING_OFFICIAL_EMAIL_RECOVERED ?? 0;
+  if ([br,bn,ir,recovered,bulkRefill?.pending,identityRefill?.pending].every(n => Number.isSafeInteger(n) && n >= 0) && bulkRefill.pending === 0 && identityRefill.pending === 0)
+    A('BULK_REFILL_20261223', 'INFO', 'Bulk prospect recovery completed', br+' company domains reviewed; '+bn+' newly documented emails. '+ir+' historical identities reviewed; '+recovered+' restored. Final eligible inventory is shown in Queue Prep.');
   if (!db) A('SQLITE_READ_FAILURE', 'CRITICAL', 'SQLite read failure', `CRM database could not be read (${dbError}).`);
   if (gmailBlocked) A('GMAIL_AUTH_MISSING', 'CRITICAL', 'Gmail authorization missing', 'Sending is gated until both Gmail accounts are authorized and history is reconciled.');
   if (authVerified) A('GMAIL_AUTH_VERIFIED', 'INFO', 'Both Gmail connections verified', 'Two accounts verified and configured; Services remains the sole cold sender. Historical reconciliation and final approval are separate checks.');

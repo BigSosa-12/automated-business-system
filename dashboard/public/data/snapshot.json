@@ -1,7 +1,7 @@
 {
  "schemaVersion": 1,
- "generatedAt": "2026-12-23T14:32:52.349Z",
- "sourceAsOf": "2026-12-23T14:00:05.635Z",
+ "generatedAt": "2026-12-23T14:37:51.937Z",
+ "sourceAsOf": "2026-12-23T14:33:43.292Z",
  "timezone": "America/New_York",
  "exporter": {
   "version": "1.0.0",
@@ -64,7 +64,7 @@
     "id": "preparation_fresh",
     "label": "Preparation freshness",
     "state": "OK",
-    "detail": "Last prepared 16.5h ago",
+    "detail": "Last prepared 16.6h ago",
     "blocking": false
    },
    {
@@ -676,7 +676,7 @@
   {
    "id": "VALIDATION",
    "label": "Validation",
-   "lastRun": "2026-12-22T22:00:12.929Z",
+   "lastRun": "2026-12-23T14:33:42.965Z",
    "lastSuccess": null,
    "durationSec": null,
    "status": "FAILED",
@@ -1171,7 +1171,7 @@
    "title": "Gmail authorization missing",
    "detail": "Sending is gated until both Gmail accounts are authorized and history is reconciled.",
    "firstDetected": "2026-12-19T19:53:56.857Z",
-   "lastDetected": "2026-12-23T14:32:52.349Z",
+   "lastDetected": "2026-12-23T14:37:51.937Z",
    "state": "ACTIVE"
   },
   {
@@ -1180,7 +1180,7 @@
    "title": "Dispatch history gate blocked",
    "detail": "Reconcile both Gmail histories before any cold outreach. READY routes are candidate routes, not approved recipients.",
    "firstDetected": "2026-12-19T19:53:56.857Z",
-   "lastDetected": "2026-12-23T14:32:52.349Z",
+   "lastDetected": "2026-12-23T14:37:51.937Z",
    "state": "ACTIVE"
   },
   {
@@ -1189,7 +1189,7 @@
    "title": "Dispatch blocked · 9:00 AM ET Dispatch",
    "detail": "0 sent, 1 blocker(s). Evidence: GMAIL_API_AND_CRM_PARTIAL.",
    "firstDetected": "2026-12-23T14:17:52.212Z",
-   "lastDetected": "2026-12-23T14:32:52.349Z",
+   "lastDetected": "2026-12-23T14:37:51.937Z",
    "state": "ACTIVE"
   },
   {
@@ -1198,7 +1198,7 @@
    "title": "Zero send-eligible email routes",
    "detail": "10 candidate READY routes; 0 final send-eligible routes in the latest audit.",
    "firstDetected": "2026-12-19T19:53:56.857Z",
-   "lastDetected": "2026-12-23T14:32:52.349Z",
+   "lastDetected": "2026-12-23T14:37:51.937Z",
    "state": "ACTIVE"
   },
   {
@@ -1207,7 +1207,7 @@
    "title": "Daily audit failing",
    "detail": "sent history not reconciled with gmail",
    "firstDetected": "2026-12-19T19:50:15.332Z",
-   "lastDetected": "2026-12-23T14:32:52.349Z",
+   "lastDetected": "2026-12-23T14:37:51.937Z",
    "state": "ACTIVE"
   },
   {
@@ -1216,7 +1216,7 @@
    "title": "EMAIL-ready inventory critical",
    "detail": "5 campaign(s) under 150 EMAIL-ready: Interior detailing, Property services, Website design, Inquiry follow-up, Estimate follow-up.",
    "firstDetected": "2026-11-04T17:56:36.760Z",
-   "lastDetected": "2026-12-23T14:32:52.349Z",
+   "lastDetected": "2026-12-23T14:37:51.937Z",
    "state": "ACTIVE"
   },
   {
@@ -1225,7 +1225,7 @@
    "title": "CRM / handoff mismatch",
    "detail": "READY count differs from the latest handoff export.",
    "firstDetected": "2026-12-19T19:50:15.332Z",
-   "lastDetected": "2026-12-23T14:32:52.349Z",
+   "lastDetected": "2026-12-23T14:37:51.937Z",
    "state": "ACTIVE"
   },
   {
@@ -1234,7 +1234,7 @@
    "title": "Recovery report · 2026-12-19",
    "detail": "0 cold emails accepted; 2 inbound quote replies recorded; 10 prior-contact routes excluded. Separate from routine dispatch.",
    "firstDetected": "2026-12-19T19:53:56.857Z",
-   "lastDetected": "2026-12-23T14:32:52.349Z",
+   "lastDetected": "2026-12-23T14:37:51.937Z",
    "state": "ACTIVE"
   },
   {
@@ -1243,7 +1243,7 @@
    "title": "Recovery repairs verified",
    "detail": "4 engine modules repaired: refill exclusion, website candidate eligibility, audit accuracy, official-site discovery. 34 tests passed, 0 failed. Fixture inventory is not live.",
    "firstDetected": "2026-12-19T19:53:56.857Z",
-   "lastDetected": "2026-12-23T14:32:52.349Z",
+   "lastDetected": "2026-12-23T14:37:51.937Z",
    "state": "ACTIVE"
   }
  ],
@@ -1631,7 +1631,7 @@
    {
     "name": "foundry_contact_evidence_audit",
     "present": true,
-    "asOf": "2026-12-21T14:40:55.134Z"
+    "asOf": "2026-12-23T14:33:43.292Z"
    },
    {
     "name": "foundry_health_report",
@@ -1641,7 +1641,7 @@
    {
     "name": "foundry_daily_audit",
     "present": true,
-    "asOf": "2026-12-22T22:00:12.929Z"
+    "asOf": "2026-12-23T14:33:42.965Z"
    },
    {
     "name": "foundry_day_review",
@@ -1651,7 +1651,7 @@
    {
     "name": "foundry_safety_audit",
     "present": true,
-    "asOf": "2026-12-22T22:00:13.328Z"
+    "asOf": "2026-12-23T14:33:43.158Z"
    },
    {
     "name": "foundry_safe_dispatch_report",

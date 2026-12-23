@@ -1,6 +1,6 @@
 {
  "schemaVersion": 1,
- "generatedAt": "2026-12-23T19:12:51.851Z",
+ "generatedAt": "2026-12-23T19:15:47.714Z",
  "sourceAsOf": "2026-12-23T19:10:22.902Z",
  "timezone": "America/New_York",
  "exporter": {
@@ -10,10 +10,8 @@
   "staleAfterMinutes": 75
  },
  "health": {
-  "status": "DEGRADED",
-  "reasons": [
-   "READY vs handoff export: CRM 43 · exported 26 · confirmed since export 0"
-  ],
+  "status": "HEALTHY",
+  "reasons": [],
   "checks": [
    {
     "id": "sqlite_read",
@@ -61,7 +59,7 @@
     "id": "preparation_fresh",
     "label": "Preparation freshness",
     "state": "OK",
-    "detail": "Last prepared 0.0h ago",
+    "detail": "Last prepared 0.1h ago",
     "blocking": false
    },
    {
@@ -95,8 +93,8 @@
    {
     "id": "handoff_consistency",
     "label": "READY vs handoff export",
-    "state": "WARN",
-    "detail": "CRM 43 · exported 26 · confirmed since export 0",
+    "state": "OK",
+    "detail": "CRM email candidates 43; exported 26; excluded prior 17; excluded invalid 0; confirmed since export 0",
     "blocking": false
    },
    {
@@ -1216,7 +1214,7 @@
    "title": "Dispatch blocked · 9:00 AM ET Full cycle",
    "detail": "0 sent, 1 blocker(s). Evidence: GMAIL_API_AND_CRM_PARTIAL.",
    "firstDetected": "2026-12-23T14:17:52.212Z",
-   "lastDetected": "2026-12-23T19:12:51.851Z",
+   "lastDetected": "2026-12-23T19:15:47.714Z",
    "state": "ACTIVE"
   },
   {
@@ -1225,7 +1223,7 @@
    "title": "Dispatch failed · 1:00 PM ET Full cycle",
    "detail": "0 sent, 0 blocker(s). Evidence: TASK_SCHEDULER.",
    "firstDetected": "2026-12-23T19:07:51.921Z",
-   "lastDetected": "2026-12-23T19:12:51.851Z",
+   "lastDetected": "2026-12-23T19:15:47.714Z",
    "state": "ACTIVE"
   },
   {
@@ -1234,16 +1232,7 @@
    "title": "EMAIL-ready inventory critical",
    "detail": "5 campaign(s) under 150 EMAIL-ready: Interior detailing, Property services, Website design, Inquiry follow-up, Estimate follow-up.",
    "firstDetected": "2026-11-04T17:56:36.760Z",
-   "lastDetected": "2026-12-23T19:12:51.851Z",
-   "state": "ACTIVE"
-  },
-  {
-   "id": "CRM_HANDOFF_MISMATCH",
-   "severity": "WARNING",
-   "title": "CRM / handoff mismatch",
-   "detail": "READY count differs from the latest handoff export.",
-   "firstDetected": "2026-12-19T19:50:15.332Z",
-   "lastDetected": "2026-12-23T19:12:51.851Z",
+   "lastDetected": "2026-12-23T19:15:47.714Z",
    "state": "ACTIVE"
   },
   {
@@ -1252,7 +1241,7 @@
    "title": "26 locally cleared prospects (provisional)",
    "detail": "Website 26 · Inquiry 0 · Estimate 0 · Property 0 · Detailing 0. Not send-authorized; Gmail history and final identity/dispatch checks still required.",
    "firstDetected": "2026-12-23T14:55:32.411Z",
-   "lastDetected": "2026-12-23T19:12:51.851Z",
+   "lastDetected": "2026-12-23T19:15:47.714Z",
    "state": "ACTIVE"
   },
   {
@@ -1261,7 +1250,7 @@
    "title": "Recovery report · 2026-12-19",
    "detail": "0 cold emails accepted; 2 inbound quote replies recorded; 10 prior-contact routes excluded. Separate from routine dispatch.",
    "firstDetected": "2026-12-19T19:53:56.857Z",
-   "lastDetected": "2026-12-23T19:12:51.851Z",
+   "lastDetected": "2026-12-23T19:15:47.714Z",
    "state": "ACTIVE"
   },
   {
@@ -1270,7 +1259,7 @@
    "title": "Recovery repairs verified",
    "detail": "4 engine modules repaired: refill exclusion, website candidate eligibility, audit accuracy, official-site discovery. 34 tests passed, 0 failed. Fixture inventory is not live.",
    "firstDetected": "2026-12-19T19:53:56.857Z",
-   "lastDetected": "2026-12-23T19:12:51.851Z",
+   "lastDetected": "2026-12-23T19:15:47.714Z",
    "state": "ACTIVE"
   },
   {
@@ -1279,7 +1268,7 @@
    "title": "One-time recovery batch result",
    "detail": "50 accepted Gmail receipts matched to the CRM count today; status COMPLETE. Separate from the three scheduled cycles.",
    "firstDetected": "2026-12-23T19:11:21.508Z",
-   "lastDetected": "2026-12-23T19:12:51.851Z",
+   "lastDetected": "2026-12-23T19:15:47.714Z",
    "state": "ACTIVE"
   },
   {
@@ -1288,7 +1277,7 @@
    "title": "Daily limit reached",
    "detail": "50/50 confirmed sends today.",
    "firstDetected": "2026-12-23T19:11:21.508Z",
-   "lastDetected": "2026-12-23T19:12:51.851Z",
+   "lastDetected": "2026-12-23T19:15:47.714Z",
    "state": "ACTIVE"
   }
  ],
@@ -1609,7 +1598,7 @@
     "qualified": 2764,
     "ready": 43,
     "sent": 50,
-    "health": "DEGRADED",
+    "health": "HEALTHY",
     "windows": {
      "completed": 0,
      "failed": 1,
@@ -1653,8 +1642,8 @@
   "crossChecks": [
    {
     "id": "crm_vs_handoff",
-    "ok": false,
-    "detail": "CRM READY 43 · handoff 26 · sent since 0"
+    "ok": true,
+    "detail": "CRM email candidates 43; exported 26; excluded prior 17; excluded invalid 0; confirmed since export 0"
    },
    {
     "id": "crm_vs_audit",

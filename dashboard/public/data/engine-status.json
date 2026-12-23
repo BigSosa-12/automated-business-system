@@ -1,6 +1,6 @@
 {
  "schemaVersion": 1,
- "generatedAt": "2026-12-23T04:57:52.413Z",
+ "generatedAt": "2026-12-23T05:02:52.369Z",
  "lastLogAt": "2026-12-22T23:07:06.988Z",
  "thresholds": {
   "snapshotStaleMin": 75,
@@ -25,13 +25,13 @@
  "process": null,
  "heartbeats": {
   "exporter": {
-   "lastSuccessAt": "2026-12-23T04:57:52.413Z",
+   "lastSuccessAt": "2026-12-23T05:02:52.369Z",
    "lastError": null,
    "staleAfterMin": 75,
    "note": "Age is judged from this file’s publish time on GitHub Pages"
   },
   "pipeline": {
-   "state": "COMPLETED_TODAY",
+   "state": "NO_RUN_EVIDENCE_TODAY",
    "lastPreparationAt": "2026-12-22T22:00:12.298Z",
    "lock": "FREE"
   },
@@ -46,20 +46,23 @@
     {
      "id": "MORNING",
      "label": "9:00 AM ET Dispatch",
-     "state": "UNKNOWN"
+     "state": "SCHEDULED"
     },
     {
      "id": "MIDDAY",
      "label": "1:00 PM ET Dispatch",
-     "state": "BLOCKED"
+     "state": "SCHEDULED"
     },
     {
      "id": "AFTERNOON",
      "label": "5:00 PM ET Dispatch",
-     "state": "BLOCKED"
+     "state": "SCHEDULED"
     }
    ],
-   "next": null
+   "next": {
+    "label": "9:00 AM ET Dispatch",
+    "at": "2026-12-23T14:00:00.000Z"
+   }
   }
  },
  "indicators": [
@@ -356,17 +359,6 @@
    "title": "Gmail authorization incomplete",
    "evidence": [
     "safety_control:"
-   ]
-  },
-  {
-   "id": "DISPATCH_ERRORS",
-   "rank": 90,
-   "severity": "CRITICAL",
-   "stage": "GMAIL_DISPATCH",
-   "title": "Dispatch window did not complete cleanly",
-   "evidence": [
-    "5:00 PM ET Dispatch: BLOCKED (0 sent, 1 blocker(s); gmail api and crm partial)",
-    "1:00 PM ET Dispatch: BLOCKED (0 sent, 1 blocker(s); gmail api and crm partial)"
    ]
   },
   {

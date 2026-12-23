@@ -1,6 +1,6 @@
 {
  "schemaVersion": 1,
- "generatedAt": "2026-12-23T19:11:21.508Z",
+ "generatedAt": "2026-12-23T19:12:13.594Z",
  "lastLogAt": "2026-12-23T19:10:22.927Z",
  "thresholds": {
   "snapshotStaleMin": 75,
@@ -25,7 +25,7 @@
  "process": null,
  "heartbeats": {
   "exporter": {
-   "lastSuccessAt": "2026-12-23T19:11:21.508Z",
+   "lastSuccessAt": "2026-12-23T19:12:13.594Z",
    "lastError": null,
    "staleAfterMin": 75,
    "note": "Age is judged from this file’s publish time on GitHub Pages"
@@ -258,21 +258,21 @@
    "id": "GMAIL_DISPATCH",
    "label": "Gmail Dispatch",
    "state": "OK",
-   "lastSuccess": "2026-12-23T19:10:19.513Z",
+   "lastSuccess": "2026-12-23T19:10:22.949Z",
    "activity": null,
    "errors": 2,
    "reason": "Last run completed",
-   "items": 0,
+   "items": 50,
    "detail": {
     "recent": [
      {
-      "at": "2026-12-23T19:10:19.513Z",
-      "text": "FoundrySend.js completed",
+      "at": "2026-12-23T19:10:22.949Z",
+      "text": "Report written (ok)",
       "ok": true
      },
      {
-      "at": "2026-12-23T19:04:08.523Z",
-      "text": "Report written (ok)",
+      "at": "2026-12-23T19:10:19.513Z",
+      "text": "FoundrySend.js completed",
       "ok": true
      },
      {

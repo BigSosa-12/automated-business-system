@@ -1,6 +1,6 @@
 {
  "schemaVersion": 1,
- "generatedAt": "2026-12-23T19:47:52.010Z",
+ "generatedAt": "2026-12-23T19:52:52.011Z",
  "lastLogAt": "2026-12-23T19:42:13.255Z",
  "thresholds": {
   "snapshotStaleMin": 75,
@@ -25,14 +25,14 @@
  "process": null,
  "heartbeats": {
   "exporter": {
-   "lastSuccessAt": "2026-12-23T19:47:52.010Z",
+   "lastSuccessAt": "2026-12-23T19:52:52.011Z",
    "lastError": null,
    "staleAfterMin": 75,
    "note": "Age is judged from this file’s publish time on GitHub Pages"
   },
   "pipeline": {
    "state": "COMPLETED_TODAY",
-   "lastPreparationAt": "2026-12-23T19:46:49.400Z",
+   "lastPreparationAt": "2026-12-23T19:51:41.873Z",
    "lock": "FREE"
   },
   "dispatch": {
@@ -51,7 +51,7 @@
     {
      "id": "MIDDAY",
      "label": "1:00 PM ET Full cycle",
-     "state": "FAILED"
+     "state": "UNKNOWN"
     },
     {
      "id": "AFTERNOON",
@@ -117,15 +117,15 @@
    "id": "CLASSIFICATION",
    "label": "Classification",
    "state": "OK",
-   "lastSuccess": "2026-12-23T19:46:04.110Z",
+   "lastSuccess": "2026-12-23T19:50:37.300Z",
    "activity": null,
    "errors": 0,
    "reason": "Last run completed",
-   "items": 5920,
+   "items": 5946,
    "detail": {
     "recent": [
      {
-      "at": "2026-12-23T19:46:04.110Z",
+      "at": "2026-12-23T19:50:37.300Z",
       "text": "Report written (ok)",
       "ok": true
      },
@@ -164,15 +164,15 @@
    "id": "VERIFICATION",
    "label": "Verification",
    "state": "OK",
-   "lastSuccess": "2026-12-23T19:46:51.537Z",
+   "lastSuccess": "2026-12-23T19:51:43.757Z",
    "activity": null,
    "errors": 0,
    "reason": "Last run completed",
-   "items": 76,
+   "items": 98,
    "detail": {
     "recent": [
      {
-      "at": "2026-12-23T19:46:51.537Z",
+      "at": "2026-12-23T19:51:43.757Z",
       "text": "Report written (ok)",
       "ok": true
      },
@@ -211,15 +211,15 @@
    "id": "QUEUE_PREPARATION",
    "label": "Queue Prep",
    "state": "OK",
-   "lastSuccess": "2026-12-23T19:46:49.400Z",
+   "lastSuccess": "2026-12-23T19:51:41.873Z",
    "activity": null,
    "errors": 0,
    "reason": "Last run completed",
-   "items": 59,
+   "items": 81,
    "detail": {
     "recent": [
      {
-      "at": "2026-12-23T19:46:49.400Z",
+      "at": "2026-12-23T19:51:41.873Z",
       "text": "Report written (ok)",
       "ok": true
      },
@@ -358,11 +358,11 @@
    "stage": "QUEUE_PREPARATION",
    "title": "Send queue shortage",
    "evidence": [
-    "Interior detailing: 7 EMAIL-ready (CRITICAL < 150)",
-    "Property services: 1 EMAIL-ready (CRITICAL < 150)",
+    "Interior detailing: 9 EMAIL-ready (CRITICAL < 150)",
+    "Property services: 6 EMAIL-ready (CRITICAL < 150)",
     "Website design: 51 EMAIL-ready (CRITICAL < 150)",
-    "Inquiry follow-up: 8 EMAIL-ready (CRITICAL < 150)",
-    "Estimate follow-up: 9 EMAIL-ready (CRITICAL < 150)"
+    "Inquiry follow-up: 16 EMAIL-ready (CRITICAL < 150)",
+    "Estimate follow-up: 16 EMAIL-ready (CRITICAL < 150)"
    ]
   },
   {
@@ -377,11 +377,11 @@
   }
  ],
  "metrics": {
-  "ready": 76,
+  "ready": 98,
   "sentToday": 50,
   "dailyCap": 50,
   "preparedSnapshots": 36,
-  "total": 5920
+  "total": 5946
  },
  "baselines": {
   "FoundryDailyAudit.js": [

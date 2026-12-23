@@ -1,6 +1,6 @@
 {
  "schemaVersion": 1,
- "generatedAt": "2026-12-23T18:59:46.003Z",
+ "generatedAt": "2026-12-23T19:02:52.182Z",
  "lastLogAt": "2026-12-23T15:20:50.267Z",
  "thresholds": {
   "snapshotStaleMin": 75,
@@ -21,19 +21,19 @@
  "state": "IDLE",
  "stoppedKind": null,
  "caution": true,
- "headline": "Send queue shortage",
+ "headline": "Execution lock held outside any scheduled window",
  "process": null,
  "heartbeats": {
   "exporter": {
-   "lastSuccessAt": "2026-12-23T18:59:46.003Z",
+   "lastSuccessAt": "2026-12-23T19:02:52.182Z",
    "lastError": null,
    "staleAfterMin": 75,
    "note": "Age is judged from this file’s publish time on GitHub Pages"
   },
   "pipeline": {
-   "state": "COMPLETED_TODAY",
+   "state": "LOCK_ANOMALY",
    "lastPreparationAt": "2026-12-23T15:20:44.245Z",
-   "lock": "FREE"
+   "lock": "HELD"
   },
   "dispatch": {
    "state": "GATES_OK",
@@ -51,7 +51,7 @@
     {
      "id": "MIDDAY",
      "label": "1:00 PM ET Full cycle",
-     "state": "FAILED"
+     "state": "UNKNOWN"
     },
     {
      "id": "AFTERNOON",
@@ -74,9 +74,14 @@
    "activity": null,
    "errors": 1,
    "reason": "1 source job(s) unavailable",
-   "items": 4331,
+   "items": 4342,
    "detail": {
     "recent": [
+     {
+      "at": "2026-12-23T19:02:48.904Z",
+      "text": "Report written (degraded)",
+      "ok": false
+     },
      {
       "at": "2026-12-23T15:19:11.006Z",
       "text": "ImportDiscovery.js completed",
@@ -91,11 +96,6 @@
       "at": "2026-12-23T15:18:39.827Z",
       "text": "FastTargetedDiscovery.js completed",
       "ok": true
-     },
-     {
-      "at": "2026-12-23T15:18:39.731Z",
-      "text": "Report written (degraded)",
-      "ok": false
      },
      {
       "at": "2026-12-23T15:00:46.997Z",
@@ -117,13 +117,18 @@
    "id": "CLASSIFICATION",
    "label": "Classification",
    "state": "OK",
-   "lastSuccess": "2026-12-23T15:19:25.261Z",
+   "lastSuccess": "2026-12-23T19:03:11.579Z",
    "activity": null,
    "errors": 0,
    "reason": "Last run completed",
    "items": 5888,
    "detail": {
     "recent": [
+     {
+      "at": "2026-12-23T19:03:11.579Z",
+      "text": "Report written (ok)",
+      "ok": true
+     },
      {
       "at": "2026-12-23T15:19:25.261Z",
       "text": "ApplyCampaignTargets.js completed",
@@ -132,11 +137,6 @@
      {
       "at": "2026-12-23T15:19:22.675Z",
       "text": "CategorizeAllBusinesses.js completed",
-      "ok": true
-     },
-     {
-      "at": "2026-12-23T15:19:22.577Z",
-      "text": "Report written (ok)",
       "ok": true
      },
      {
@@ -351,6 +351,16 @@
  ],
  "activePathways": [],
  "diagnostics": [
+  {
+   "id": "STALE_LOCK",
+   "rank": 70,
+   "severity": "WARNING",
+   "stage": null,
+   "title": "Execution lock held outside any scheduled window",
+   "evidence": [
+    "foundry_execution.lock is held with no preparation or dispatch window active. Not cleared automatically."
+   ]
+  },
   {
    "id": "QUEUE_SHORTAGE",
    "rank": 55,

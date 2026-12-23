@@ -1,7 +1,7 @@
 {
  "schemaVersion": 1,
- "generatedAt": "2026-12-23T19:07:51.921Z",
- "lastLogAt": "2026-12-23T19:04:08.334Z",
+ "generatedAt": "2026-12-23T19:11:21.508Z",
+ "lastLogAt": "2026-12-23T19:10:22.927Z",
  "thresholds": {
   "snapshotStaleMin": 75,
   "processingTtlMin": 6,
@@ -18,30 +18,22 @@
   "slowMinExtraSec": 30,
   "minBaselineSamples": 5
  },
- "state": "PROCESSING",
+ "state": "IDLE",
  "stoppedKind": null,
- "caution": false,
- "headline": "Queue Prep in progress",
- "process": {
-  "mode": "Recovery",
-  "jobId": "recovery-2026-12-23-0842",
-  "stage": "QUEUE_PREPARATION",
-  "startedAtLowerBound": "2026-12-23T19:02:35.473Z",
-  "elapsedSecAtLeast": 316,
-  "items": null,
-  "evidence": "foundry_execution.lock held inside a scheduled window"
- },
+ "caution": true,
+ "headline": "Send queue shortage",
+ "process": null,
  "heartbeats": {
   "exporter": {
-   "lastSuccessAt": "2026-12-23T19:07:51.921Z",
+   "lastSuccessAt": "2026-12-23T19:11:21.508Z",
    "lastError": null,
    "staleAfterMin": 75,
    "note": "Age is judged from this file’s publish time on GitHub Pages"
   },
   "pipeline": {
-   "state": "RUNNING",
-   "lastPreparationAt": "2026-12-23T19:04:03.299Z",
-   "lock": "HELD"
+   "state": "COMPLETED_TODAY",
+   "lastPreparationAt": "2026-12-23T19:10:20.443Z",
+   "lock": "FREE"
   },
   "dispatch": {
    "state": "GATES_OK",
@@ -172,13 +164,28 @@
    "id": "VERIFICATION",
    "label": "Verification",
    "state": "OK",
-   "lastSuccess": "2026-12-23T19:04:05.243Z",
+   "lastSuccess": "2026-12-23T19:10:21.183Z",
    "activity": null,
    "errors": 0,
    "reason": "Last run completed",
-   "items": 93,
+   "items": 43,
    "detail": {
     "recent": [
+     {
+      "at": "2026-12-23T19:10:21.183Z",
+      "text": "FoundrySafetyAudit.js completed",
+      "ok": true
+     },
+     {
+      "at": "2026-12-23T19:10:21.001Z",
+      "text": "FoundryDailyAudit.js completed",
+      "ok": true
+     },
+     {
+      "at": "2026-12-23T19:10:20.965Z",
+      "text": "Report written (ok)",
+      "ok": true
+     },
      {
       "at": "2026-12-23T19:04:05.243Z",
       "text": "FoundrySafetyAudit.js completed",
@@ -190,27 +197,12 @@
       "ok": true
      },
      {
-      "at": "2026-12-23T19:04:04.362Z",
-      "text": "Report written (ok)",
-      "ok": true
-     },
-     {
       "at": "2026-12-23T19:04:01.265Z",
       "text": "FoundryQuarantine.js completed",
       "ok": true
-     },
-     {
-      "at": "2026-12-23T19:04:00.930Z",
-      "text": "FoundryFinalReconcile.js completed",
-      "ok": true
-     },
-     {
-      "at": "2026-12-23T19:02:35.473Z",
-      "text": "ReconcileSuppression.js completed",
-      "ok": true
      }
     ],
-    "durationSec": 0.288,
+    "durationSec": 0.182,
     "baselineMedianSec": 0,
     "latestIssue": null
    }
@@ -218,14 +210,24 @@
   {
    "id": "QUEUE_PREPARATION",
    "label": "Queue Prep",
-   "state": "ACTIVE",
-   "lastSuccess": "2026-12-23T19:04:08.334Z",
-   "activity": "Authorized recovery cycle holds the execution lock",
+   "state": "OK",
+   "lastSuccess": "2026-12-23T19:10:20.474Z",
+   "activity": null,
    "errors": 0,
    "reason": "Last run completed",
-   "items": 76,
+   "items": 26,
    "detail": {
     "recent": [
+     {
+      "at": "2026-12-23T19:10:20.474Z",
+      "text": "FoundryFinalHandoffExport.js completed",
+      "ok": true
+     },
+     {
+      "at": "2026-12-23T19:10:20.443Z",
+      "text": "Report written (ok)",
+      "ok": true
+     },
      {
       "at": "2026-12-23T19:04:08.334Z",
       "text": "FoundryReady.js completed",
@@ -237,11 +239,6 @@
       "ok": true
      },
      {
-      "at": "2026-12-23T19:04:03.299Z",
-      "text": "Report written (ok)",
-      "ok": true
-     },
-     {
       "at": "2026-12-23T19:03:58.788Z",
       "text": "FoundryProductionPipeline.js completed",
       "ok": true
@@ -250,15 +247,10 @@
       "at": "2026-12-23T15:20:44.296Z",
       "text": "FoundryFinalHandoffExport.js completed",
       "ok": true
-     },
-     {
-      "at": "2026-12-23T15:20:36.735Z",
-      "text": "FoundryFinalHandoffExport.js completed",
-      "ok": true
      }
     ],
-    "durationSec": 3.091,
-    "baselineMedianSec": 7.5,
+    "durationSec": 0.961,
+    "baselineMedianSec": 1,
     "latestIssue": null
    }
   },
@@ -266,7 +258,7 @@
    "id": "GMAIL_DISPATCH",
    "label": "Gmail Dispatch",
    "state": "OK",
-   "lastSuccess": "2026-12-23T14:00:05.635Z",
+   "lastSuccess": "2026-12-23T19:10:19.513Z",
    "activity": null,
    "errors": 2,
    "reason": "Last run completed",
@@ -274,14 +266,19 @@
    "detail": {
     "recent": [
      {
+      "at": "2026-12-23T19:10:19.513Z",
+      "text": "FoundrySend.js completed",
+      "ok": true
+     },
+     {
+      "at": "2026-12-23T19:04:08.523Z",
+      "text": "Report written (ok)",
+      "ok": true
+     },
+     {
       "at": "2026-12-23T14:00:08.603Z",
       "text": "FoundrySend.js exit 1",
       "ok": false
-     },
-     {
-      "at": "2026-12-23T14:00:05.635Z",
-      "text": "Report written (ok)",
-      "ok": true
      },
      {
       "at": "2026-12-22T22:00:05.851Z",
@@ -297,14 +294,9 @@
       "at": "2026-12-21T22:00:06.400Z",
       "text": "FoundrySend.js exit 1",
       "ok": false
-     },
-     {
-      "at": "2026-12-20T22:00:06.243Z",
-      "text": "FoundrySend.js exit 1",
-      "ok": false
      }
     ],
-    "durationSec": null,
+    "durationSec": 371.179,
     "baselineMedianSec": null,
     "latestIssue": null
    }
@@ -357,9 +349,7 @@
    }
   }
  ],
- "activePathways": [
-  "QUEUE_PREPARATION"
- ],
+ "activePathways": [],
  "diagnostics": [
   {
    "id": "QUEUE_SHORTAGE",
@@ -370,7 +360,7 @@
    "evidence": [
     "Interior detailing: 3 EMAIL-ready (CRITICAL < 150)",
     "Property services: 0 EMAIL-ready (CRITICAL < 150)",
-    "Website design: 55 EMAIL-ready (CRITICAL < 150)",
+    "Website design: 37 EMAIL-ready (CRITICAL < 150)",
     "Inquiry follow-up: 2 EMAIL-ready (CRITICAL < 150)",
     "Estimate follow-up: 1 EMAIL-ready (CRITICAL < 150)"
    ]
@@ -382,8 +372,7 @@
    "stage": "VERIFICATION",
    "title": "CRM and Gmail ledger not reconciled",
    "evidence": [
-    "CRM READY 61 · handoff 76 · sent since 30",
-    "CRM READY 61 · audit 93 · sent since 30"
+    "CRM READY 43 · handoff 26 · sent since 0"
    ]
   },
   {
@@ -398,15 +387,14 @@
   }
  ],
  "metrics": {
-  "ready": 61,
-  "sentToday": 32,
+  "ready": 43,
+  "sentToday": 50,
   "dailyCap": 50,
   "preparedSnapshots": 36,
   "total": 5888
  },
  "baselines": {
   "FoundryDailyAudit.js": [
-   1,
    0,
    2,
    2,
@@ -435,10 +423,10 @@
    0,
    3,
    2,
+   1,
    1
   ],
   "FoundrySafetyAudit.js": [
-   0,
    0,
    0,
    0,
@@ -465,6 +453,7 @@
    0,
    0,
    1,
+   0,
    0,
    0,
    0
@@ -502,7 +491,6 @@
    8
   ],
   "FoundryRefillPlan.js": [
-   0,
    2,
    1,
    1,
@@ -531,6 +519,7 @@
    0,
    1,
    2,
+   1,
    1
   ],
   "FastTargetedDiscovery.js": [
@@ -990,7 +979,6 @@
   ],
   "FoundryFinalHandoffExport.js": [
    0,
-   0,
    1,
    0,
    0,
@@ -1018,10 +1006,10 @@
    1,
    3,
    3,
-   2
+   2,
+   1
   ],
   "FoundryLearningReport.js": [
-   0,
    0,
    1,
    0,
@@ -1047,6 +1035,7 @@
    0,
    1,
    3,
+   0,
    0,
    0,
    0,
@@ -1401,7 +1390,11 @@
   "FoundryCandidatePreview.js": [
    2,
    3,
-   2
+   2,
+   1
+  ],
+  "FoundrySend.js": [
+   371
   ]
  }
 }

@@ -165,8 +165,8 @@ export function buildSnapshot(ctx) {
     blockers: (lastReport.r.data.blockers ?? []).slice(0, 4).map((b) => scrub(b, 200)),
   } : null;
   const safeDispatch = safeConfirmed ? { at: toIso(safeAt), runId: 'foundry_safe_dispatch', sent: safeReport.confirmed, state: 'COMPLETED', blockers: [] } : safePartial ? { at: toIso(safeAt), runId: 'foundry_safe_dispatch', sent: safeReport.confirmed, state: 'FAILED', blockers: ['Gmail send stopped after partial acceptance'] } : null;
-  const recoveryDispatch=recoveryResult?.confirmed>0?{at:toIso(parseTime(recoveryResult.at)),runId:'foundry_recovery',sent:recoveryResult.confirmed,state:recoveryResult.status==='COMPLETE'?'COMPLETED':'FAILED',blockers:recoveryResult.status==='COMPLETE'?[]:['Recovery dispatch stopped after partial acceptance']}:null;
-  const lastDispatch=[safeDispatch,legacyDispatch,recoveryDispatch].filter(Boolean).sort((a,b)=>String(a.at).localeCompare(String(b.at))).at(-1)??null;
+  const recoveryDispatch=recoveryResult?.confirmed>0?{at:toIso(parseTime(recoveryCycle.completed_at??recoveryResult.at)),runId:'foundry_recovery',sent:recoveryResult.confirmed,state:recoveryResult.status==='COMPLETE'?'COMPLETED':'FAILED',blockers:recoveryResult.status==='COMPLETE'?[]:['Recovery dispatch stopped after partial acceptance']}:null;
+  const lastDispatch=[safeDispatch,legacyDispatch,recoveryDispatch].filter(x=>x&&Number.isFinite(Date.parse(x.at))).sort((a,b)=>String(a.at).localeCompare(String(b.at))).at(-1)??legacyDispatch??null;
 
   // ---- replies ---------------------------------------------------------------------------------
   const CLASSES = ['POSITIVE', 'QUESTION', 'NOT_NOW', 'DECLINE', 'STOP', 'AUTO_REPLY', 'BOUNCE', 'UNKNOWN'];

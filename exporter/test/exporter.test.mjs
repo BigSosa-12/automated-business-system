@@ -379,7 +379,7 @@ test('authorized recovery is reported independently from the three scheduled cyc
  }});
  const s=build(dir,new Date('2026-11-04T23:00:00Z'));
  assert.deepEqual(validateSnapshot(s),[]);assert.equal(s.outreach.windows.length,3);
- assert.ok(s.alerts.some(a=>a.id==='ONE_TIME_RECOVERY_RESULT'&&a.detail.includes('3 accepted Gmail receipts')));
+ assert.ok(s.alerts.some(a=>a.id==='ONE_TIME_RECOVERY_RESULT'&&a.detail.includes('3 accepted Gmail receipts')));assert.equal(s.outreach.lastDispatch.sent,3);
  assertPublicSafe(s);
 });
 test('recovery does not claim receipt evidence without matching CRM count',()=>{

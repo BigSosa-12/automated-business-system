@@ -1,6 +1,6 @@
 {
  "schemaVersion": 1,
- "generatedAt": "2026-12-23T17:47:52.630Z",
+ "generatedAt": "2026-12-23T18:59:46.003Z",
  "lastLogAt": "2026-12-23T15:20:50.267Z",
  "thresholds": {
   "snapshotStaleMin": 75,
@@ -25,7 +25,7 @@
  "process": null,
  "heartbeats": {
   "exporter": {
-   "lastSuccessAt": "2026-12-23T17:47:52.630Z",
+   "lastSuccessAt": "2026-12-23T18:59:46.003Z",
    "lastError": null,
    "staleAfterMin": 75,
    "note": "Age is judged from this file’s publish time on GitHub Pages"
@@ -51,7 +51,7 @@
     {
      "id": "MIDDAY",
      "label": "1:00 PM ET Full cycle",
-     "state": "SCHEDULED"
+     "state": "FAILED"
     },
     {
      "id": "AFTERNOON",
@@ -60,8 +60,8 @@
     }
    ],
    "next": {
-    "label": "1:00 PM ET Full cycle",
-    "at": "2026-12-23T18:00:00.000Z"
+    "label": "5:00 PM ET Full cycle",
+    "at": "2026-12-23T22:00:00.000Z"
    }
   }
  },
@@ -260,7 +260,7 @@
    "state": "OK",
    "lastSuccess": "2026-12-23T14:00:05.635Z",
    "activity": null,
-   "errors": 3,
+   "errors": 2,
    "reason": "Last run completed",
    "items": 0,
    "detail": {

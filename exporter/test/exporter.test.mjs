@@ -392,3 +392,14 @@ test('recovery does not claim receipt evidence without matching CRM count',()=>{
  const s=build(dir,new Date('2026-11-04T20:00:00Z'));
  assert.equal(s.alerts.some(a=>a.id==='ONE_TIME_RECOVERY_RESULT'),false);
 });
+
+test('intentional prior-contact exclusions are not a handoff mismatch',()=>{
+ const dir=fixture({gmailBlocked:false,ready:3,reports:{'foundry_final_handoff_report.json':{at:'2026-11-04T16:00:00Z',database_ready:2,exported:1,excluded_invalid:0,excluded_prior_contact:1}}});
+ const s=build(dir);
+ assert.equal(s.health.checks.find(c=>c.id==='handoff_consistency').state,'OK');
+ assert.equal(s.dataQuality.crossChecks.find(c=>c.id==='crm_vs_handoff').ok,true);
+});
+test('actual partition mismatch in audited handoff is still flagged',()=>{
+ const dir=fixture({gmailBlocked:false,ready:3,reports:{'foundry_final_handoff_report.json':{at:'2026-11-04T16:00:00Z',database_ready:2,exported:1,excluded_invalid:0,excluded_prior_contact:0}}});
+ assert.equal(build(dir).health.checks.find(c=>c.id==='handoff_consistency').state,'WARN');
+});

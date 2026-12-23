@@ -223,9 +223,8 @@ export function buildSnapshot(ctx) {
   add('production_lock', 'Execution lock', lock.state === 'HELD' && !lockExpected ? 'WARN' : lock.state === 'UNKNOWN' ? 'UNKNOWN' : 'OK', lock.state === 'HELD' ? (lockExpected ? 'Held by an active run' : 'Held outside a scheduled window; possible overlap or stuck run') : `Lock ${lock.state.toLowerCase()}`);
   add('duplicate_risk', 'One READY campaign per business', db ? (db.readyMultiService ? 'WARN' : 'OK') : 'UNKNOWN', db ? `${db.readyMultiService} business(es) READY in more than one campaign` : 'Unavailable');
   add('suppression_integrity', 'Suppression integrity', db ? (db.readySuppressed ? 'FAIL' : 'OK') : 'UNKNOWN', db ? `${db.readySuppressed} suppressed contact(s) in READY routes` : 'Unavailable', true);
-  const sentAfterHandoff = sentSince(db, prepAt, now);
-  const handoffExpected = src.foundry_final_handoff_report.ok ? Math.max(0,src.foundry_final_handoff_report.data.exported - sentAfterHandoff) : null;
-  add('handoff_consistency', 'READY vs handoff export', db && handoffExpected !== null ? (readyTotal === handoffExpected ? 'OK' : 'WARN') : 'UNKNOWN', db && handoffExpected !== null ? `CRM ${readyTotal} · exported ${src.foundry_final_handoff_report.data.exported} · confirmed since export ${sentAfterHandoff}` : 'Unavailable');
+  const handoffCheck=handoffComparison(db,src.foundry_final_handoff_report.data,now);
+  add('handoff_consistency','READY vs handoff export',handoffCheck===null?'UNKNOWN':handoffCheck.ok?'OK':'WARN',handoffCheck?.detail??'Unavailable');
   add('exporter_last_run', 'Dashboard exporter', exporterRun?.lastError ? 'WARN' : 'OK', exporterRun?.lastError ? `Last publish problem: ${scrub(exporterRun.lastError, 120)}` : 'Last export succeeded');
   const states = checks.map((c) => c.state);
   const blockingFail = checks.some((c) => c.blocking && c.state === 'FAIL');
@@ -374,11 +373,21 @@ function perCampaignSent(perCampaign, id) {
   return perCampaign[id] ?? 0;
 }
 
+function handoffComparison(db,ph,now){
+ if(!db||!ph||!Number.isInteger(ph.exported))return null;
+ const n=sentSince(db,parseTime(ph.at),now);
+ const detailed=[ph.database_ready,ph.excluded_invalid,ph.excluded_prior_contact].every(x=>Number.isInteger(x)&&x>=0);
+ const raw=detailed?db.readyRoutesByCampaign.filter(r=>r.route==='EMAIL').reduce((sum,r)=>sum+r.n,0):db.routeQueue.filter(r=>r.status==='READY').reduce((sum,r)=>sum+r.n,0);
+ const expected=Math.max(0,(detailed?ph.database_ready:ph.exported)-n);
+ const consistent=!detailed||ph.database_ready===ph.exported+ph.excluded_invalid+ph.excluded_prior_contact;
+ const detail=detailed?'CRM email candidates '+raw+'; exported '+ph.exported+'; excluded prior '+ph.excluded_prior_contact+'; excluded invalid '+ph.excluded_invalid+'; confirmed since export '+n:'CRM READY '+raw+'; handoff '+ph.exported+'; confirmed since export '+n;
+ return {ok:raw===expected&&consistent,detail};
+}
 function crossChecks(db, src, now) {
   const out = [];
   const ph = src.foundry_final_handoff_report.data, pr = src.foundry_production_report.data, au = src.foundry_daily_audit.data;
   const ready = db?.routeQueue.filter((r) => r.status === 'READY').reduce((a, r) => a + r.n, 0);
-  if (db && ph) { const n=sentSince(db, parseTime(ph.at), now); out.push({ id: 'crm_vs_handoff', ok: ready === Math.max(0, ph.exported - n), detail: `CRM READY ${ready} · handoff ${ph.exported} · sent since ${n}` }); }
+  const handoff=handoffComparison(db,ph,now);if(handoff)out.push({id:'crm_vs_handoff',...handoff});
   if (db && au) { const n=sentSince(db, parseTime(au.at), now); out.push({ id: 'crm_vs_audit', ok: ready === Math.max(0, au.counts?.database_ready - n), detail: `CRM READY ${ready} · audit ${au.counts?.database_ready} · sent since ${n}` }); }
   if (db && pr) out.push({ id: 'crm_vs_production_report', ok: ready === pr.counts?.ready, detail: `CRM READY ${ready} · older production report ${pr.counts?.ready} (report predates latest cleanup)` });
   if (db) out.push({ id: 'all_classified', ok: db.classified === db.total, detail: `${db.classified} of ${db.total} businesses classified` });

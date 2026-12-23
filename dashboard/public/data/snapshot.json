@@ -1,6 +1,6 @@
 {
  "schemaVersion": 1,
- "generatedAt": "2026-12-23T23:47:52.269Z",
+ "generatedAt": "2026-12-23T23:52:52.298Z",
  "sourceAsOf": "2026-12-23T22:08:49.464Z",
  "timezone": "America/New_York",
  "exporter": {
@@ -1219,7 +1219,7 @@
    "title": "Dispatch blocked · 9:00 AM ET Full cycle",
    "detail": "0 sent, 1 blocker(s). Evidence: GMAIL_API_AND_CRM_PARTIAL.",
    "firstDetected": "2026-12-23T14:17:52.212Z",
-   "lastDetected": "2026-12-23T23:47:52.269Z",
+   "lastDetected": "2026-12-23T23:52:52.298Z",
    "state": "ACTIVE"
   },
   {
@@ -1228,7 +1228,7 @@
    "title": "EMAIL-ready inventory critical",
    "detail": "4 campaign(s) under 150 EMAIL-ready: Interior detailing, Property services, Website design, Inquiry follow-up.",
    "firstDetected": "2026-11-04T17:56:36.760Z",
-   "lastDetected": "2026-12-23T23:47:52.269Z",
+   "lastDetected": "2026-12-23T23:52:52.298Z",
    "state": "ACTIVE"
   },
   {
@@ -1237,7 +1237,7 @@
    "title": "Bulk prospect recovery completed",
    "detail": "1165 company domains reviewed; 278 newly documented emails. 532 historical identities reviewed; 25 restored. Final eligible inventory is shown in Queue Prep.",
    "firstDetected": "2026-12-23T22:52:54.097Z",
-   "lastDetected": "2026-12-23T23:47:52.269Z",
+   "lastDetected": "2026-12-23T23:52:52.298Z",
    "state": "ACTIVE"
   },
   {
@@ -1246,7 +1246,7 @@
    "title": "353 locally cleared prospects (provisional)",
    "detail": "Website 108 · Inquiry 76 · Estimate 152 · Property 11 · Detailing 6. Not send-authorized; Gmail history and final identity/dispatch checks still required.",
    "firstDetected": "2026-12-23T14:55:32.411Z",
-   "lastDetected": "2026-12-23T23:47:52.269Z",
+   "lastDetected": "2026-12-23T23:52:52.298Z",
    "state": "ACTIVE"
   },
   {
@@ -1255,7 +1255,7 @@
    "title": "Recovery report · 2026-12-19",
    "detail": "0 cold emails accepted; 2 inbound quote replies recorded; 10 prior-contact routes excluded. Separate from routine dispatch.",
    "firstDetected": "2026-12-19T19:53:56.857Z",
-   "lastDetected": "2026-12-23T23:47:52.269Z",
+   "lastDetected": "2026-12-23T23:52:52.298Z",
    "state": "ACTIVE"
   },
   {
@@ -1264,7 +1264,7 @@
    "title": "Recovery repairs verified",
    "detail": "4 engine modules repaired: refill exclusion, website candidate eligibility, audit accuracy, official-site discovery. 34 tests passed, 0 failed. Fixture inventory is not live.",
    "firstDetected": "2026-12-19T19:53:56.857Z",
-   "lastDetected": "2026-12-23T23:47:52.269Z",
+   "lastDetected": "2026-12-23T23:52:52.298Z",
    "state": "ACTIVE"
   },
   {
@@ -1273,7 +1273,7 @@
    "title": "One-time recovery batch result",
    "detail": "50 accepted Gmail receipts matched to the CRM count today; status COMPLETE. Separate from the three scheduled cycles.",
    "firstDetected": "2026-12-23T19:11:21.508Z",
-   "lastDetected": "2026-12-23T23:47:52.269Z",
+   "lastDetected": "2026-12-23T23:52:52.298Z",
    "state": "ACTIVE"
   },
   {
@@ -1282,7 +1282,7 @@
    "title": "Daily limit reached",
    "detail": "50/50 confirmed sends today.",
    "firstDetected": "2026-12-23T19:11:21.508Z",
-   "lastDetected": "2026-12-23T23:47:52.269Z",
+   "lastDetected": "2026-12-23T23:52:52.298Z",
    "state": "ACTIVE"
   }
  ],

@@ -1,6 +1,6 @@
 {
  "schemaVersion": 1,
- "generatedAt": "2026-12-23T20:12:52.127Z",
+ "generatedAt": "2026-12-23T20:17:52.251Z",
  "lastLogAt": "2026-12-23T19:57:10.265Z",
  "thresholds": {
   "snapshotStaleMin": 75,
@@ -21,19 +21,19 @@
  "state": "IDLE",
  "stoppedKind": null,
  "caution": true,
- "headline": "Execution lock held outside any scheduled window",
+ "headline": "Send queue shortage",
  "process": null,
  "heartbeats": {
   "exporter": {
-   "lastSuccessAt": "2026-12-23T20:12:52.127Z",
+   "lastSuccessAt": "2026-12-23T20:17:52.251Z",
    "lastError": null,
    "staleAfterMin": 75,
    "note": "Age is judged from this file’s publish time on GitHub Pages"
   },
   "pipeline": {
-   "state": "LOCK_ANOMALY",
-   "lastPreparationAt": "2026-12-23T19:57:02.116Z",
-   "lock": "HELD"
+   "state": "COMPLETED_TODAY",
+   "lastPreparationAt": "2026-12-23T20:16:13.736Z",
+   "lock": "FREE"
   },
   "dispatch": {
    "state": "GATES_OK",
@@ -117,13 +117,18 @@
    "id": "CLASSIFICATION",
    "label": "Classification",
    "state": "OK",
-   "lastSuccess": "2026-12-23T19:55:57.846Z",
+   "lastSuccess": "2026-12-23T20:15:05.688Z",
    "activity": null,
    "errors": 0,
    "reason": "Last run completed",
-   "items": 5970,
+   "items": 6105,
    "detail": {
     "recent": [
+     {
+      "at": "2026-12-23T20:15:05.688Z",
+      "text": "Report written (ok)",
+      "ok": true
+     },
      {
       "at": "2026-12-23T19:55:57.846Z",
       "text": "ApplyCampaignTargets.js completed",
@@ -132,11 +137,6 @@
      {
       "at": "2026-12-23T19:55:54.688Z",
       "text": "CategorizeAllBusinesses.js completed",
-      "ok": true
-     },
-     {
-      "at": "2026-12-23T19:55:54.565Z",
-      "text": "Report written (ok)",
       "ok": true
      },
      {
@@ -164,13 +164,18 @@
    "id": "VERIFICATION",
    "label": "Verification",
    "state": "OK",
-   "lastSuccess": "2026-12-23T19:57:05.301Z",
+   "lastSuccess": "2026-12-23T20:16:15.904Z",
    "activity": null,
    "errors": 0,
    "reason": "Last run completed",
-   "items": 96,
+   "items": 243,
    "detail": {
     "recent": [
+     {
+      "at": "2026-12-23T20:16:15.904Z",
+      "text": "Report written (ok)",
+      "ok": true
+     },
      {
       "at": "2026-12-23T19:57:05.301Z",
       "text": "FoundrySafetyAudit.js completed",
@@ -179,11 +184,6 @@
      {
       "at": "2026-12-23T19:57:04.832Z",
       "text": "FoundryDailyAudit.js completed",
-      "ok": true
-     },
-     {
-      "at": "2026-12-23T19:57:04.764Z",
-      "text": "Report written (ok)",
       "ok": true
      },
      {
@@ -211,21 +211,21 @@
    "id": "QUEUE_PREPARATION",
    "label": "Queue Prep",
    "state": "OK",
-   "lastSuccess": "2026-12-23T19:57:02.193Z",
+   "lastSuccess": "2026-12-23T20:16:13.736Z",
    "activity": null,
    "errors": 0,
    "reason": "Last run completed",
-   "items": 79,
+   "items": 226,
    "detail": {
     "recent": [
      {
-      "at": "2026-12-23T19:57:02.193Z",
-      "text": "FoundryFinalHandoffExport.js completed",
+      "at": "2026-12-23T20:16:13.736Z",
+      "text": "Report written (ok)",
       "ok": true
      },
      {
-      "at": "2026-12-23T19:57:02.116Z",
-      "text": "Report written (ok)",
+      "at": "2026-12-23T19:57:02.193Z",
+      "text": "FoundryFinalHandoffExport.js completed",
       "ok": true
      },
      {
@@ -352,27 +352,17 @@
  "activePathways": [],
  "diagnostics": [
   {
-   "id": "STALE_LOCK",
-   "rank": 70,
-   "severity": "WARNING",
-   "stage": null,
-   "title": "Execution lock held outside any scheduled window",
-   "evidence": [
-    "foundry_execution.lock is held with no preparation or dispatch window active. Not cleared automatically."
-   ]
-  },
-  {
    "id": "QUEUE_SHORTAGE",
    "rank": 55,
    "severity": "WARNING",
    "stage": "QUEUE_PREPARATION",
    "title": "Send queue shortage",
    "evidence": [
-    "Interior detailing: 6 EMAIL-ready (CRITICAL < 150)",
-    "Property services: 9 EMAIL-ready (CRITICAL < 150)",
-    "Website design: 49 EMAIL-ready (CRITICAL < 150)",
-    "Inquiry follow-up: 16 EMAIL-ready (CRITICAL < 150)",
-    "Estimate follow-up: 16 EMAIL-ready (CRITICAL < 150)"
+    "Interior detailing: 7 EMAIL-ready (CRITICAL < 150)",
+    "Property services: 10 EMAIL-ready (CRITICAL < 150)",
+    "Website design: 85 EMAIL-ready (CRITICAL < 150)",
+    "Inquiry follow-up: 39 EMAIL-ready (CRITICAL < 150)",
+    "Estimate follow-up: 102 EMAIL-ready (CRITICAL < 150)"
    ]
   },
   {
@@ -387,11 +377,11 @@
   }
  ],
  "metrics": {
-  "ready": 96,
+  "ready": 243,
   "sentToday": 50,
   "dailyCap": 50,
   "preparedSnapshots": 36,
-  "total": 5970
+  "total": 6105
  },
  "baselines": {
   "FoundryDailyAudit.js": [

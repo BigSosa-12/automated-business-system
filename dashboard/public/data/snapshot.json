@@ -1,7 +1,7 @@
 {
  "schemaVersion": 1,
- "generatedAt": "2026-12-23T12:57:52.116Z",
- "sourceAsOf": "2026-12-22T23:05:48.451Z",
+ "generatedAt": "2026-12-23T13:02:52.362Z",
+ "sourceAsOf": "2026-12-23T13:00:11.571Z",
  "timezone": "America/New_York",
  "exporter": {
   "version": "1.0.0",
@@ -500,7 +500,7 @@
    }
   ],
   "failedAttempts": 0,
-  "suppressedContacts": 206,
+  "suppressedContacts": 207,
   "bounces": null,
   "duplicatesPrevented": null,
   "queued": {
@@ -632,8 +632,8 @@
   }
  ],
  "schedulerEvidence": {
-  "available": true,
-  "reason": null
+  "available": false,
+  "reason": "ETIMEDOUT"
  },
  "locks": {
   "production": "FREE",
@@ -687,11 +687,11 @@
   {
    "id": "RECONCILIATION",
    "label": "Reconciliation",
-   "lastRun": "2026-12-22T21:00:13.843Z",
+   "lastRun": "2026-12-23T13:00:11.089Z",
    "lastSuccess": null,
    "durationSec": null,
    "status": "DEGRADED",
-   "items": 206,
+   "items": 207,
    "errors": 1,
    "note": "Gmail send history not reconciled"
   },
@@ -1171,7 +1171,7 @@
    "title": "Gmail authorization missing",
    "detail": "Sending is gated until both Gmail accounts are authorized and history is reconciled.",
    "firstDetected": "2026-12-19T19:53:56.857Z",
-   "lastDetected": "2026-12-23T12:57:52.116Z",
+   "lastDetected": "2026-12-23T13:02:52.362Z",
    "state": "ACTIVE"
   },
   {
@@ -1180,7 +1180,7 @@
    "title": "Dispatch history gate blocked",
    "detail": "Reconcile both Gmail histories before any cold outreach. READY routes are candidate routes, not approved recipients.",
    "firstDetected": "2026-12-19T19:53:56.857Z",
-   "lastDetected": "2026-12-23T12:57:52.116Z",
+   "lastDetected": "2026-12-23T13:02:52.362Z",
    "state": "ACTIVE"
   },
   {
@@ -1189,7 +1189,7 @@
    "title": "Zero send-eligible email routes",
    "detail": "10 candidate READY routes; 0 final send-eligible routes in the latest audit.",
    "firstDetected": "2026-12-19T19:53:56.857Z",
-   "lastDetected": "2026-12-23T12:57:52.116Z",
+   "lastDetected": "2026-12-23T13:02:52.362Z",
    "state": "ACTIVE"
   },
   {
@@ -1198,7 +1198,7 @@
    "title": "Daily audit failing",
    "detail": "sent history not reconciled with gmail",
    "firstDetected": "2026-12-19T19:50:15.332Z",
-   "lastDetected": "2026-12-23T12:57:52.116Z",
+   "lastDetected": "2026-12-23T13:02:52.362Z",
    "state": "ACTIVE"
   },
   {
@@ -1207,7 +1207,7 @@
    "title": "EMAIL-ready inventory critical",
    "detail": "5 campaign(s) under 150 EMAIL-ready: Interior detailing, Property services, Website design, Inquiry follow-up, Estimate follow-up.",
    "firstDetected": "2026-11-04T17:56:36.760Z",
-   "lastDetected": "2026-12-23T12:57:52.116Z",
+   "lastDetected": "2026-12-23T13:02:52.362Z",
    "state": "ACTIVE"
   },
   {
@@ -1216,7 +1216,7 @@
    "title": "CRM / handoff mismatch",
    "detail": "READY count differs from the latest handoff export.",
    "firstDetected": "2026-12-19T19:50:15.332Z",
-   "lastDetected": "2026-12-23T12:57:52.116Z",
+   "lastDetected": "2026-12-23T13:02:52.362Z",
    "state": "ACTIVE"
   },
   {
@@ -1225,7 +1225,7 @@
    "title": "Recovery report · 2026-12-19",
    "detail": "0 cold emails accepted; 2 inbound quote replies recorded; 10 prior-contact routes excluded. Separate from routine dispatch.",
    "firstDetected": "2026-12-19T19:53:56.857Z",
-   "lastDetected": "2026-12-23T12:57:52.116Z",
+   "lastDetected": "2026-12-23T13:02:52.362Z",
    "state": "ACTIVE"
   },
   {
@@ -1234,7 +1234,7 @@
    "title": "Recovery repairs verified",
    "detail": "4 engine modules repaired: refill exclusion, website candidate eligibility, audit accuracy, official-site discovery. 34 tests passed, 0 failed. Fixture inventory is not live.",
    "firstDetected": "2026-12-19T19:53:56.857Z",
-   "lastDetected": "2026-12-23T12:57:52.116Z",
+   "lastDetected": "2026-12-23T13:02:52.362Z",
    "state": "ACTIVE"
   }
  ],
@@ -1592,8 +1592,8 @@
     "note": "Sales/revenue not recorded"
    },
    "taskScheduler": {
-    "state": "AVAILABLE",
-    "note": "schtasks query"
+    "state": "UNAVAILABLE",
+    "note": "Task definitions only (no run results)"
    }
   },
   "crossChecks": [
@@ -1687,12 +1687,12 @@
    {
     "name": "suppression_reconcile_report",
     "present": true,
-    "asOf": "2026-12-22T21:00:13.843Z"
+    "asOf": "2026-12-23T13:00:11.089Z"
    },
    {
     "name": "foundry_gmail_reconcile_report",
     "present": true,
-    "asOf": "2026-12-22T21:00:14.344Z"
+    "asOf": "2026-12-23T13:00:11.571Z"
    },
    {
     "name": "foundry_discovery_import_report",

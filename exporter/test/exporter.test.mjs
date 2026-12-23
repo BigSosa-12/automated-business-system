@@ -339,3 +339,15 @@ test('fresh local candidate preview is distinct from send authorization; stale p
   const stale=build(fixture({reports:{'foundry_candidate_preview_report.json':{...p,at:'2026-11-03T16:59:00Z'}}}));
   assert.ok(!stale.alerts.some(a=>a.id==='PROVISIONAL_CONTACT_INVENTORY'));
 });
+
+
+test('verified new Gmail credentials clear old auth error but history remains blocked', () => {
+  const reports={'foundry_gmail_reconcile_report.json':{at:'2026-11-04T16:00:00Z',status:'BLOCKED',reason:'GMAIL_AUTH_FAILED_400'},'foundry_daily_audit.json':{at:'2026-11-04T16:01:00Z',status:'FAIL',failures:['SENT_HISTORY_NOT_RECONCILED_WITH_GMAIL'],counts:{database_ready:3,send_eligible_email:0}},'foundry_gmail_authorization_status.json':{at:'2026-11-04T16:59:00Z',status:'VERIFIED_AND_CONFIGURED',accounts_expected:2,accounts_verified:2,service_sender_exclusive:true,read_and_send_scopes_verified:true}};
+  const dir=fixture({gmailBlocked:false,reports});
+  const s=build(dir);
+  assert.equal(s.health.status,'BLOCKED');assert.equal(s.health.checks.find(c=>c.id==='gmail_authorization').state,'OK');assert.equal(s.health.checks.find(c=>c.id==='ledger_reconciliation').state,'FAIL');
+  assert.ok(s.alerts.some(a=>a.id==='GMAIL_AUTH_VERIFIED'));assert.ok(!s.alerts.some(a=>a.id==='GMAIL_AUTH_MISSING'));
+  const {e}=eng(dir,NOON_ET);assert.equal(e.state,'BLOCKED');assert.ok(e.diagnostics.some(d=>d.id==='GMAIL_HISTORY_BLOCKED'));
+  const expired=build(fixture({gmailBlocked:false,reports:{...reports,'foundry_gmail_authorization_status.json':{...reports['foundry_gmail_authorization_status.json'],at:'2026-11-03T16:59:00Z'}}}));
+  assert.equal(expired.health.checks.find(c=>c.id==='gmail_authorization').state,'FAIL');
+});

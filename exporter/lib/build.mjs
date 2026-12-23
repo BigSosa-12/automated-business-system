@@ -33,7 +33,7 @@ export function buildSnapshot(ctx) {
   const names = ['foundry_contact_evidence_audit', 'foundry_health_report', 'foundry_daily_audit', 'foundry_day_review', 'foundry_safety_audit', 'foundry_safe_dispatch_report',
     'foundry_final_handoff_report', 'foundry_production_report', 'foundry_learning_report', 'foundry_targeted_discovery_report',
     'foundry_contact_enrichment_report', 'foundry_local_digital_enrichment_report', 'foundry_full_classification_report',
-    'suppression_reconcile_report', 'foundry_gmail_reconcile_report', 'foundry_candidate_preview_report', 'foundry_discovery_import_report', 'foundry_quarantine_report'];
+    'suppression_reconcile_report', 'foundry_gmail_reconcile_report', 'foundry_gmail_authorization_status', 'foundry_candidate_preview_report', 'foundry_discovery_import_report', 'foundry_quarantine_report'];
   for (const n of names) src[n] = readJson(dir, `${n}.json`);
   const t = (n) => reportTime(src[n]);
 
@@ -93,7 +93,10 @@ export function buildSnapshot(ctx) {
   const safetyFailures = [...(safety?.failures ?? []), ...(db?.safetyControl.map((r) => r.reason) ?? [])];
   const reconcile = src.foundry_gmail_reconcile_report.data;
   const reconciliationAuthFailed = reconcile?.status === 'BLOCKED' && /GMAIL_AUTH_FAILED|INVALID_GRANT/i.test(reconcile.reason ?? '');
-  const gmailBlocked = reconciliationAuthFailed || safetyFailures.some((f) => /GMAIL_(CONFIGURATION|AUTHORIZATION)/i.test(f));
+  const auth = src.foundry_gmail_authorization_status.data;
+  const authAt = Date.parse(auth?.at ?? ''), reconcileAt=Date.parse(reconcile?.at ?? ''), safetyAt=Date.parse(safety?.at ?? '');
+  const authVerified = auth?.status === 'VERIFIED_AND_CONFIGURED' && auth.accounts_expected===2 && auth.accounts_verified===2 && auth.service_sender_exclusive===true && auth.read_and_send_scopes_verified===true && Number.isFinite(authAt) && now.getTime()>=authAt && now.getTime()-authAt<=8*3600000 && (!Number.isFinite(reconcileAt)||authAt>=reconcileAt) && (!Number.isFinite(safetyAt)||authAt>=safetyAt);
+  const gmailBlocked = !authVerified && (reconciliationAuthFailed || safetyFailures.some((f) => /GMAIL_(CONFIGURATION|AUTHORIZATION)/i.test(f)));
   const historyExplicitlyBlocked = auditFailures.includes('SENT_HISTORY_NOT_RECONCILED_WITH_GMAIL') || reconcile?.status === 'BLOCKED';
   const historyUnreconciled = historyExplicitlyBlocked || (db && (db.historySyncedAccounts ?? 0) < 2);
   const sendEligible = Number.isInteger(audit?.counts?.send_eligible_email) ? audit.counts.send_eligible_email : null;
@@ -195,7 +198,7 @@ export function buildSnapshot(ctx) {
   add('sqlite_read', 'CRM database readable', db ? 'OK' : 'FAIL', db ? 'Read-only snapshot taken' : `Read failed (${scrub(dbError, 60)})`, true);
   const evidence = src.foundry_contact_evidence_audit.data;
   if (evidence) add('contact_evidence','Evidence-backed email routes',evidence.routes > 0 && evidence.evidence_pass === evidence.routes && !Object.keys(evidence.issues ?? {}).length ? 'OK' : 'FAIL',evidence.evidence_pass+' of '+evidence.routes+' routes pass the contact source check',true);
-  add('gmail_authorization', 'Gmail authorization', gmailBlocked ? 'FAIL' : safety ? 'OK' : 'UNKNOWN', gmailBlocked ? 'Configuration / authorization incomplete; sender is gated' : safety ? 'No blocking safety failures' : 'Safety audit missing', true);
+  add('gmail_authorization', 'Gmail authorization', gmailBlocked ? 'FAIL' : authVerified || safety ? 'OK' : 'UNKNOWN', gmailBlocked ? 'Configuration / authorization incomplete; sender is gated' : authVerified ? 'Both accounts independently verified and configured; history gate is separate' : safety ? 'No blocking safety failures' : 'Safety audit missing', true);
   add('safety_audit', 'Send-safety audit', safety ? (safety.status === 'BLOCKED' ? 'FAIL' : 'OK') : 'UNKNOWN', safety ? `Status ${safety.status}` : 'foundry_safety_audit.json missing', true);
   add('quality_audit', 'Daily quality audit', audit ? (audit.status === 'PASS' ? 'OK' : 'WARN') : 'UNKNOWN', audit ? (auditFailures.length ? auditFailures.join(', ') : 'Passed') : 'foundry_daily_audit.json missing');
   add('ledger_reconciliation', 'Gmail ↔ CRM ledger reconciliation', historyExplicitlyBlocked ? 'FAIL' : historyUnreconciled ? 'WARN' : 'OK', historyUnreconciled ? 'Historical Gmail sends not reconciled; zero local sends is not proof of zero sent' : 'Reconciled', true);
@@ -222,6 +225,7 @@ export function buildSnapshot(ctx) {
   const A = (id, severity, title, detail) => raw.push({ id, severity, title, detail: scrub(detail, 220) });
   if (!db) A('SQLITE_READ_FAILURE', 'CRITICAL', 'SQLite read failure', `CRM database could not be read (${dbError}).`);
   if (gmailBlocked) A('GMAIL_AUTH_MISSING', 'CRITICAL', 'Gmail authorization missing', 'Sending is gated until both Gmail accounts are authorized and history is reconciled.');
+  if (authVerified) A('GMAIL_AUTH_VERIFIED', 'INFO', 'Both Gmail connections verified', 'Two accounts verified and configured; Services remains the sole cold sender. Historical reconciliation and final approval are separate checks.');
   if (historyExplicitlyBlocked) A('GMAIL_HISTORY_BLOCKED', 'CRITICAL', 'Dispatch history gate blocked', 'Reconcile both Gmail histories before any cold outreach. READY routes are candidate routes, not approved recipients.');
   if (sendEligible === 0) A('NO_SEND_ELIGIBLE', 'WARNING', 'Zero send-eligible email routes', `${readyTotal ?? 0} candidate READY routes; 0 final send-eligible routes in the latest audit.`);
   const preview = src.foundry_candidate_preview_report.data;
@@ -243,7 +247,7 @@ export function buildSnapshot(ctx) {
   if (db?.readySuppressed) A('SUPPRESSED_IN_READY', 'CRITICAL', 'Suppressed contacts in READY routes', `${db.readySuppressed} suppressed contact(s) appear in READY.`);
   const todayBlocked = windows.filter((w) => ['BLOCKED', 'FAILED', 'MISSED'].includes(w.state));
   const latestCleanSuccess = windows.filter((w) => w.state === 'COMPLETED' && w.sent > 0 && !w.errors).map((w) => w.scheduledAt).sort().at(-1);
-  const futureReady = !gmailBlocked && safety?.status === 'PASS' && defs.some((d) => d.mode === 'Dispatch' && d.enabled) && windows.some((w) => w.state === 'SCHEDULED' && w.scheduledAt > toIso(now));
+  const futureReady = !gmailBlocked && !historyExplicitlyBlocked && safety?.status === 'PASS' && defs.some((d) => d.mode === 'Dispatch' && d.enabled) && windows.some((w) => w.state === 'SCHEDULED' && w.scheduledAt > toIso(now));
   for (const w of todayBlocked) A(`DISPATCH_${w.state}_${w.id}`, (latestCleanSuccess && w.scheduledAt < latestCleanSuccess) || futureReady ? 'WARNING' : 'CRITICAL', `Dispatch ${w.state.toLowerCase()} · ${w.label}`, `${w.sent ?? 0} sent, ${w.errors ?? 0} blocker(s). Evidence: ${w.evidence}.`);
   if (db && (db.preparedSnapshots ?? 0) === 0 && (db.queueRows ?? 0) === 0) A('QUEUE_SNAPSHOT_EMPTY', 'WARNING', 'No prepared send queue', 'No immutable send snapshot or queued messages exist yet.');
   if (auditFailures.length) A('QUALITY_AUDIT_FAIL', 'WARNING', 'Daily audit failing', auditFailures.join(', ').replace(/_/g, ' ').toLowerCase());
@@ -312,7 +316,7 @@ export function buildSnapshot(ctx) {
     outreach: {
       dailyCap: DAILY_CAP, sentToday, remainingToday: Math.max(0, DAILY_CAP - sentToday),
       sentThisWeek: sum(weekDays), sentThisMonth: sum(monthDays), sent7d: sum(day30.slice(-7)), sent30d: sum(day30),
-      capacityNote: gmailBlocked || historyExplicitlyBlocked ? 'Nominal capacity only. Dispatch blocked pending authorization and history reconciliation.' : sendEligible === 0 ? 'No eligible email routes in the last audit.' : '50 total across all three windows.',
+      capacityNote: gmailBlocked || historyExplicitlyBlocked ? (gmailBlocked ? 'Nominal capacity only. Dispatch blocked pending authorization and history reconciliation.' : 'Both connections verified or available; historical reconciliation remains blocked.') : sendEligible === 0 ? 'No eligible email routes in the last audit.' : '50 total across all three windows.',
       coverage: { status: sends.length || !historyUnreconciled ? (historyUnreconciled ? 'PARTIAL' : 'FULL') : 'PARTIAL', note: historyUnreconciled ? 'Counts come from send ledgers and CRM events. Gmail history is not fully reconciled, so zero here is not proof of zero sent.' : 'Gmail history reconciled.' },
       evidence: 'GMAIL_API_ACCEPTED', inboxDeliveryConfirmed: false,
       daily: charts.emailActivity, byCampaign: Object.entries(perCampaign).map(([campaign, count]) => ({ campaign, count })), byAccount: Object.entries(perAccount).map(([account, count]) => ({ account, count })),
@@ -343,7 +347,7 @@ export function buildSnapshot(ctx) {
       sources: names.map((n) => ({ name: n, present: src[n].ok, asOf: toIso(t(n)) })),
     },
   };
-  if (ctx.collect) Object.assign(ctx.collect, { db, dbError, lock, slots, defs, runReports, gmailBlocked, auditFailures, replyCoverage, historyUnreconciled, windows, checks, src, lastDispatch, prepAt });
+  if (ctx.collect) Object.assign(ctx.collect, { db, dbError, lock, slots, defs, runReports, gmailBlocked, historyExplicitlyBlocked, auditFailures, replyCoverage, historyUnreconciled, windows, checks, src, lastDispatch, prepAt });
   return snapshot;
 }
 

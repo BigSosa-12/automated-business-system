@@ -51,7 +51,7 @@ export function buildEngine({ now, snap, c, dir, prevEngine, exporterRun, thresh
   const pipe = Object.fromEntries(snap.pipeline.map((p) => [p.id, p]));
   const db = c.db, lock = c.lock, gmailBlocked = c.gmailBlocked;
   const latestCleanSuccess = c.windows.filter((w) => w.state === 'COMPLETED' && w.sent > 0 && !w.errors).map((w) => w.scheduledAt).sort().at(-1);
-  const futureReady = !gmailBlocked && c.src.foundry_safety_audit.data?.status === 'PASS' &&
+  const futureReady = !gmailBlocked && !c.historyExplicitlyBlocked && c.src.foundry_safety_audit.data?.status === 'PASS' &&
     c.defs.some((d) => d.mode === 'Dispatch' && d.enabled) &&
     c.windows.some((w) => w.state === 'SCHEDULED' && w.scheduledAt > nowIso);
   const badWin = c.windows.filter((w) => ['BLOCKED', 'FAILED', 'MISSED'].includes(w.state) &&
@@ -103,6 +103,7 @@ export function buildEngine({ now, snap, c, dir, prevEngine, exporterRun, thresh
     }
     if (st.id === 'GMAIL_DISPATCH') {
       if (gmailBlocked) { state = 'BLOCKED'; reason = 'Gmail authorization incomplete. Sender is gated.'; }
+      else if (c.historyExplicitlyBlocked) { state = 'BLOCKED'; reason = 'Historical Gmail reconciliation incomplete. Sender is gated.'; }
       else if (badWin.length) { state = 'FAILED'; reason = `Most recent window ${badWin.at(-1).state.toLowerCase()} today`; }
     }
     if (st.id === 'REPLY_PROCESSING' && c.replyCoverage === 'UNKNOWN') {
@@ -141,6 +142,7 @@ export function buildEngine({ now, snap, c, dir, prevEngine, exporterRun, thresh
   const crit = snap.leads.byCampaign.filter((x) => x.inventoryState === 'CRITICAL');
   if (crit.length || (db && !(db.preparedSnapshots > 0))) R('QUEUE_SHORTAGE', 55, 'WARNING', 'QUEUE_PREPARATION', 'Send queue shortage', [...crit.map((x) => `${x.short}: ${x.readyEmail} EMAIL-ready (CRITICAL < 150)`), ...(db && !(db.preparedSnapshots > 0) ? ['No immutable send snapshot prepared (safety_snapshots empty)'] : [])]);
   const bad = snap.dataQuality.crossChecks.filter((x) => !x.ok && x.id !== 'crm_vs_production_report');
+  if (c.historyExplicitlyBlocked) R('GMAIL_HISTORY_BLOCKED', 94, 'CRITICAL', 'GMAIL_DISPATCH', 'Historical Gmail reconciliation incomplete', ['Both histories must be reconciled before cold dispatch']);
   if (bad.length || c.historyUnreconciled) R('CRM_LEDGER_MISMATCH', 50, 'WARNING', 'VERIFICATION', 'CRM and Gmail ledger not reconciled', [...bad.map((x) => x.detail), ...(c.historyUnreconciled ? ['Gmail send history not reconciled; local zero sends is not proof of zero sent'] : [])]);
   const wj = db?.workerJobs ?? [];
   const pending = wj.filter((w) => w.status === 'PENDING').reduce((a, w) => a + w.n, 0);
@@ -168,7 +170,7 @@ export function buildEngine({ now, snap, c, dir, prevEngine, exporterRun, thresh
     heartbeats: {
       exporter: { lastSuccessAt: nowIso, lastError: exporterRun?.lastError ? scrub(exporterRun.lastError, 160) : null, staleAfterMin: T.snapshotStaleMin, note: 'Age is judged from this file’s publish time on GitHub Pages' },
       pipeline: { state: running ? 'RUNNING' : staleLock ? 'LOCK_ANOMALY' : lock.state === 'UNKNOWN' ? 'UNKNOWN' : prepToday ? 'COMPLETED_TODAY' : 'NO_RUN_EVIDENCE_TODAY', lastPreparationAt: toIso(c.prepAt), lock: lock.state },
-      dispatch: { state: gmailBlocked || c.defs.some(d=>d.mode==='Dispatch' && !d.enabled) ? 'BLOCKED' : badWin.length ? 'FAILED' : 'GATES_OK', gates: { gmailAuthorization: gmailBlocked ? 'FAIL' : 'OK', safetyAudit: c.src.foundry_safety_audit.data?.status ?? 'UNKNOWN', dailyCap: snap.outreach.dailyCap }, windows: c.windows.map((w) => ({ id: w.id, label: w.label, state: w.state })), next: nextWin ? { label: nextWin.label, at: nextWin.scheduledAt } : null },
+      dispatch: { state: gmailBlocked || c.historyExplicitlyBlocked || c.defs.some(d=>d.mode==='Dispatch' && !d.enabled) ? 'BLOCKED' : badWin.length ? 'FAILED' : 'GATES_OK', gates: { gmailAuthorization: gmailBlocked ? 'FAIL' : 'OK', safetyAudit: c.src.foundry_safety_audit.data?.status ?? 'UNKNOWN', dailyCap: snap.outreach.dailyCap }, windows: c.windows.map((w) => ({ id: w.id, label: w.label, state: w.state })), next: nextWin ? { label: nextWin.label, at: nextWin.scheduledAt } : null },
     },
     indicators, activePathways: running ? [activeStage] : [],
     diagnostics: issues.slice(0, 12),

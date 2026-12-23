@@ -1,7 +1,7 @@
 {
  "schemaVersion": 1,
- "generatedAt": "2026-12-23T14:57:51.950Z",
- "lastLogAt": "2026-12-23T14:56:02.782Z",
+ "generatedAt": "2026-12-23T15:00:42.822Z",
+ "lastLogAt": "2026-12-23T15:00:53.658Z",
  "thresholds": {
   "snapshotStaleMin": 75,
   "processingTtlMin": 6,
@@ -21,24 +21,24 @@
  "state": "BLOCKED",
  "stoppedKind": "BLOCKED",
  "caution": false,
- "headline": "Gmail authorization incomplete",
+ "headline": "Historical Gmail reconciliation incomplete",
  "process": null,
  "heartbeats": {
   "exporter": {
-   "lastSuccessAt": "2026-12-23T14:57:51.950Z",
+   "lastSuccessAt": "2026-12-23T15:00:42.822Z",
    "lastError": null,
    "staleAfterMin": 75,
    "note": "Age is judged from this file’s publish time on GitHub Pages"
   },
   "pipeline": {
-   "state": "NO_RUN_EVIDENCE_TODAY",
+   "state": "LOCK_ANOMALY",
    "lastPreparationAt": "2026-12-22T22:00:12.298Z",
-   "lock": "FREE"
+   "lock": "HELD"
   },
   "dispatch": {
    "state": "BLOCKED",
    "gates": {
-    "gmailAuthorization": "FAIL",
+    "gmailAuthorization": "OK",
     "safetyAudit": "PASS",
     "dailyCap": 50
    },
@@ -70,13 +70,33 @@
    "id": "DISCOVERY",
    "label": "Discovery",
    "state": "WARN",
-   "lastSuccess": "2026-12-23T14:54:06.169Z",
+   "lastSuccess": "2026-12-23T15:00:46.997Z",
    "activity": null,
    "errors": 1,
    "reason": "1 source job(s) unavailable",
-   "items": 4323,
+   "items": 4331,
    "detail": {
     "recent": [
+     {
+      "at": "2026-12-23T15:00:46.997Z",
+      "text": "ImportDiscovery.js completed",
+      "ok": true
+     },
+     {
+      "at": "2026-12-23T15:00:19.327Z",
+      "text": "DiscoverNationwide.ps1 completed",
+      "ok": true
+     },
+     {
+      "at": "2026-12-23T15:00:16.885Z",
+      "text": "FastTargetedDiscovery.js completed",
+      "ok": true
+     },
+     {
+      "at": "2026-12-23T15:00:16.837Z",
+      "text": "Report written (degraded)",
+      "ok": false
+     },
      {
       "at": "2026-12-23T14:54:06.169Z",
       "text": "ImportDiscovery.js completed",
@@ -86,29 +106,9 @@
       "at": "2026-12-23T14:53:33.345Z",
       "text": "DiscoverNationwide.ps1 completed",
       "ok": true
-     },
-     {
-      "at": "2026-12-23T14:53:31.315Z",
-      "text": "FastTargetedDiscovery.js completed",
-      "ok": true
-     },
-     {
-      "at": "2026-12-23T14:53:31.262Z",
-      "text": "Report written (degraded)",
-      "ok": false
-     },
-     {
-      "at": "2026-12-22T23:00:51.150Z",
-      "text": "ImportDiscovery.js completed",
-      "ok": true
-     },
-     {
-      "at": "2026-12-22T23:00:13.629Z",
-      "text": "DiscoverNationwide.ps1 completed",
-      "ok": true
      }
     ],
-    "durationSec": 16.694,
+    "durationSec": 21.4,
     "baselineMedianSec": 20,
     "latestIssue": "1 source job(s) unavailable"
    }
@@ -117,13 +117,23 @@
    "id": "CLASSIFICATION",
    "label": "Classification",
    "state": "OK",
-   "lastSuccess": "2026-12-23T14:55:58.469Z",
+   "lastSuccess": "2026-12-23T15:00:53.658Z",
    "activity": null,
    "errors": 0,
    "reason": "Last run completed",
    "items": 5888,
    "detail": {
     "recent": [
+     {
+      "at": "2026-12-23T15:00:53.658Z",
+      "text": "ApplyLocalTargetLocations.js completed",
+      "ok": true
+     },
+     {
+      "at": "2026-12-23T15:00:33.910Z",
+      "text": "Report written (ok)",
+      "ok": true
+     },
      {
       "at": "2026-12-23T14:55:58.469Z",
       "text": "ApplyCampaignTargets.js completed",
@@ -135,11 +145,6 @@
       "ok": true
      },
      {
-      "at": "2026-12-23T14:55:55.925Z",
-      "text": "Report written (ok)",
-      "ok": true
-     },
-     {
       "at": "2026-12-23T14:54:11.780Z",
       "text": "ApplyCampaignTargets.js completed",
       "ok": true
@@ -148,15 +153,10 @@
       "at": "2026-12-23T14:54:08.196Z",
       "text": "CategorizeAllBusinesses.js completed",
       "ok": true
-     },
-     {
-      "at": "2026-12-23T14:54:07.031Z",
-      "text": "ApplyLocalTargetLocations.js completed",
-      "ok": true
      }
     ],
-    "durationSec": 2.474,
-    "baselineMedianSec": 5,
+    "durationSec": 3.89,
+    "baselineMedianSec": 0,
     "latestIssue": null
    }
   },
@@ -261,7 +261,7 @@
    "lastSuccess": "2026-12-23T14:00:05.635Z",
    "activity": null,
    "errors": 3,
-   "reason": "Gmail authorization incomplete. Sender is gated.",
+   "reason": "Historical Gmail reconciliation incomplete. Sender is gated.",
    "items": 0,
    "detail": {
     "recent": [
@@ -298,7 +298,7 @@
     ],
     "durationSec": null,
     "baselineMedianSec": null,
-    "latestIssue": "Gmail authorization incomplete. Sender is gated."
+    "latestIssue": "Historical Gmail reconciliation incomplete. Sender is gated."
    }
   },
   {
@@ -352,13 +352,13 @@
  "activePathways": [],
  "diagnostics": [
   {
-   "id": "GMAIL_AUTH",
-   "rank": 95,
+   "id": "GMAIL_HISTORY_BLOCKED",
+   "rank": 94,
    "severity": "CRITICAL",
    "stage": "GMAIL_DISPATCH",
-   "title": "Gmail authorization incomplete",
+   "title": "Historical Gmail reconciliation incomplete",
    "evidence": [
-    "safety_control:"
+    "Both histories must be reconciled before cold dispatch"
    ]
   },
   {
@@ -379,6 +379,25 @@
    "title": "No preparation report today",
    "evidence": [
     "Expected by 8:40 AM ET; latest report 2026-12-22T22:00:12.298Z"
+   ]
+  },
+  {
+   "id": "SLOW_VS_BASELINE",
+   "rank": 72,
+   "severity": "WARNING",
+   "title": "Step slower than its baseline",
+   "evidence": [
+    "FoundryRefillPlan.js: 251s vs median 1s (30 samples, threshold 2×)"
+   ]
+  },
+  {
+   "id": "STALE_LOCK",
+   "rank": 70,
+   "severity": "WARNING",
+   "stage": null,
+   "title": "Execution lock held outside any scheduled window",
+   "evidence": [
+    "foundry_execution.lock is held with no preparation or dispatch window active. Not cleared automatically."
    ]
   },
   {
@@ -529,7 +548,6 @@
    4
   ],
   "FoundryRefillPlan.js": [
-   1,
    0,
    0,
    0,
@@ -558,10 +576,10 @@
    94,
    1193,
    148,
-   1
+   1,
+   251
   ],
   "FastTargetedDiscovery.js": [
-   19,
    16,
    37,
    19,
@@ -590,10 +608,10 @@
    20,
    14,
    3,
+   3,
    3
   ],
   "DiscoverNationwide.ps1": [
-   17,
    43,
    9,
    29,
@@ -622,10 +640,10 @@
    31,
    28,
    4,
+   2,
    2
   ],
   "ImportDiscovery.js": [
-   45,
    29,
    35,
    22,
@@ -654,10 +672,10 @@
    47,
    107,
    21,
-   17
+   17,
+   21
   ],
   "ApplyLocalTargetLocations.js": [
-   0,
    0,
    0,
    1,
@@ -686,7 +704,8 @@
    1,
    1,
    8,
-   0
+   0,
+   4
   ],
   "CategorizeAllBusinesses.js": [
    1,
@@ -1303,7 +1322,6 @@
    1
   ],
   "FoundryValidateDiscovery.js": [
-   26,
    24,
    22,
    24,
@@ -1332,10 +1350,10 @@
    29,
    65,
    16,
-   16
+   16,
+   6
   ],
   "FoundryRepairFalseLocal.js": [
-   1,
    1,
    2,
    1,
@@ -1364,7 +1382,8 @@
    1,
    4,
    5,
-   1
+   1,
+   3
   ],
   "FoundryAuditReadyIdentity.js": [
    1,

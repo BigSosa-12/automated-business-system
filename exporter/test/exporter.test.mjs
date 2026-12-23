@@ -328,3 +328,14 @@ test('Saturday recovery reports expose only aggregate counts, never inbound data
   assert.ok(!JSON.stringify(s).includes('secret.txt'));
   assert.deepEqual(validateSnapshot(s), []);
 });
+
+
+test('fresh local candidate preview is distinct from send authorization; stale preview is omitted', () => {
+  const p={at:'2026-11-04T16:59:00Z',status:'PROVISIONAL_CANDIDATE_ONLY',send_authorized:false,send_eligible:0,local_clear:90,services:[{campaign:'WEBSITE_WORLD',local_clear:89},{campaign:'DIGITAL_INQUIRY',local_clear:0},{campaign:'DIGITAL_ESTIMATES',local_clear:1},{campaign:'LOCAL_PROPERTY',local_clear:0},{campaign:'LOCAL_DETAILING',local_clear:0}],private:'private@example.com'};
+  const s=build(fixture({reports:{'foundry_candidate_preview_report.json':p}}));
+  const a=s.alerts.find(a=>a.id==='PROVISIONAL_CONTACT_INVENTORY');
+  assert.ok(a);assert.ok(a.title.includes('90 locally cleared'));assert.ok(a.detail.includes('Not send-authorized'));
+  assert.ok(!JSON.stringify(s).includes('private@example.com'));assert.deepEqual(validateSnapshot(s),[]);
+  const stale=build(fixture({reports:{'foundry_candidate_preview_report.json':{...p,at:'2026-11-03T16:59:00Z'}}}));
+  assert.ok(!stale.alerts.some(a=>a.id==='PROVISIONAL_CONTACT_INVENTORY'));
+});

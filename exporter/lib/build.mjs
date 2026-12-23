@@ -33,7 +33,7 @@ export function buildSnapshot(ctx) {
   const names = ['foundry_contact_evidence_audit', 'foundry_health_report', 'foundry_daily_audit', 'foundry_day_review', 'foundry_safety_audit', 'foundry_safe_dispatch_report',
     'foundry_final_handoff_report', 'foundry_production_report', 'foundry_learning_report', 'foundry_targeted_discovery_report',
     'foundry_contact_enrichment_report', 'foundry_local_digital_enrichment_report', 'foundry_full_classification_report',
-    'suppression_reconcile_report', 'foundry_gmail_reconcile_report', 'foundry_discovery_import_report', 'foundry_quarantine_report'];
+    'suppression_reconcile_report', 'foundry_gmail_reconcile_report', 'foundry_candidate_preview_report', 'foundry_discovery_import_report', 'foundry_quarantine_report'];
   for (const n of names) src[n] = readJson(dir, `${n}.json`);
   const t = (n) => reportTime(src[n]);
 
@@ -224,6 +224,14 @@ export function buildSnapshot(ctx) {
   if (gmailBlocked) A('GMAIL_AUTH_MISSING', 'CRITICAL', 'Gmail authorization missing', 'Sending is gated until both Gmail accounts are authorized and history is reconciled.');
   if (historyExplicitlyBlocked) A('GMAIL_HISTORY_BLOCKED', 'CRITICAL', 'Dispatch history gate blocked', 'Reconcile both Gmail histories before any cold outreach. READY routes are candidate routes, not approved recipients.');
   if (sendEligible === 0) A('NO_SEND_ELIGIBLE', 'WARNING', 'Zero send-eligible email routes', `${readyTotal ?? 0} candidate READY routes; 0 final send-eligible routes in the latest audit.`);
+  const preview = src.foundry_candidate_preview_report.data;
+  const stageLabels = { WEBSITE_WORLD: 'Website', DIGITAL_INQUIRY: 'Inquiry', DIGITAL_ESTIMATES: 'Estimate', LOCAL_PROPERTY: 'Property', LOCAL_DETAILING: 'Detailing' };
+  const previewTime = Date.parse(preview?.at ?? '');
+  const previewFresh = Number.isFinite(previewTime) && now.getTime() >= previewTime && now.getTime() - previewTime <= 8*3600000;
+  if (previewFresh && preview?.status === 'PROVISIONAL_CANDIDATE_ONLY' && preview.send_authorized === false && preview.send_eligible === 0 && Number.isSafeInteger(preview.local_clear) && preview.local_clear >= 0 && Array.isArray(preview.services)) {
+    const breakdown = Object.entries(stageLabels).map(([id,label]) => { const n=preview.services.find(x=>x.campaign===id)?.local_clear; return Number.isSafeInteger(n) && n>=0 ? [label,n] : null; });
+    if (breakdown.every(Boolean) && breakdown.reduce((sum,x)=>sum+x[1],0)===preview.local_clear) A('PROVISIONAL_CONTACT_INVENTORY', 'INFO', String(preview.local_clear)+' locally cleared prospects (provisional)', breakdown.map(([label,n])=>label+' '+n).join(' · ')+'. Not send-authorized; Gmail history and final identity/dispatch checks still required.');
+  }
   const recoveryFile = listFiles(dir, /^foundry_saturday_recovery_\d{4}-\d{2}-\d{2}\.json$/).sort().at(-1);
   const recovery = recoveryFile && readJson(dir, recoveryFile).data;
   const rc = recovery?.actual;

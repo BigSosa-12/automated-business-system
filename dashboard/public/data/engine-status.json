@@ -1,7 +1,7 @@
 {
  "schemaVersion": 1,
- "generatedAt": "2026-12-23T14:53:00.148Z",
- "lastLogAt": "2026-12-23T14:53:33.345Z",
+ "generatedAt": "2026-12-23T14:55:32.411Z",
+ "lastLogAt": "2026-12-23T14:54:44.858Z",
  "thresholds": {
   "snapshotStaleMin": 75,
   "processingTtlMin": 6,
@@ -25,7 +25,7 @@
  "process": null,
  "heartbeats": {
   "exporter": {
-   "lastSuccessAt": "2026-12-23T14:53:00.148Z",
+   "lastSuccessAt": "2026-12-23T14:55:32.411Z",
    "lastError": null,
    "staleAfterMin": 75,
    "note": "Age is judged from this file’s publish time on GitHub Pages"
@@ -70,13 +70,18 @@
    "id": "DISCOVERY",
    "label": "Discovery",
    "state": "WARN",
-   "lastSuccess": "2026-12-23T14:53:33.345Z",
+   "lastSuccess": "2026-12-23T14:54:06.169Z",
    "activity": null,
    "errors": 1,
    "reason": "1 source job(s) unavailable",
-   "items": 4310,
+   "items": 4323,
    "detail": {
     "recent": [
+     {
+      "at": "2026-12-23T14:54:06.169Z",
+      "text": "ImportDiscovery.js completed",
+      "ok": true
+     },
      {
       "at": "2026-12-23T14:53:33.345Z",
       "text": "DiscoverNationwide.ps1 completed",
@@ -88,6 +93,11 @@
       "ok": true
      },
      {
+      "at": "2026-12-23T14:53:31.262Z",
+      "text": "Report written (degraded)",
+      "ok": false
+     },
+     {
       "at": "2026-12-22T23:00:51.150Z",
       "text": "ImportDiscovery.js completed",
       "ok": true
@@ -96,20 +106,10 @@
       "at": "2026-12-22T23:00:13.629Z",
       "text": "DiscoverNationwide.ps1 completed",
       "ok": true
-     },
-     {
-      "at": "2026-12-22T23:00:09.929Z",
-      "text": "FastTargetedDiscovery.js completed",
-      "ok": true
-     },
-     {
-      "at": "2026-12-22T23:00:09.713Z",
-      "text": "Report written (degraded)",
-      "ok": false
      }
     ],
-    "durationSec": 2.03,
-    "baselineMedianSec": 5,
+    "durationSec": 16.694,
+    "baselineMedianSec": 20,
     "latestIssue": "1 source job(s) unavailable"
    }
   },
@@ -117,13 +117,33 @@
    "id": "CLASSIFICATION",
    "label": "Classification",
    "state": "OK",
-   "lastSuccess": "2026-12-22T23:05:55.592Z",
+   "lastSuccess": "2026-12-23T14:54:11.780Z",
    "activity": null,
    "errors": 0,
    "reason": "Last run completed",
    "items": 5888,
    "detail": {
     "recent": [
+     {
+      "at": "2026-12-23T14:54:11.780Z",
+      "text": "ApplyCampaignTargets.js completed",
+      "ok": true
+     },
+     {
+      "at": "2026-12-23T14:54:08.196Z",
+      "text": "CategorizeAllBusinesses.js completed",
+      "ok": true
+     },
+     {
+      "at": "2026-12-23T14:54:08.076Z",
+      "text": "Report written (ok)",
+      "ok": true
+     },
+     {
+      "at": "2026-12-23T14:54:07.031Z",
+      "text": "ApplyLocalTargetLocations.js completed",
+      "ok": true
+     },
      {
       "at": "2026-12-22T23:05:55.592Z",
       "text": "ApplyCampaignTargets.js completed",
@@ -133,30 +153,10 @@
       "at": "2026-12-22T23:05:48.678Z",
       "text": "CategorizeAllBusinesses.js completed",
       "ok": true
-     },
-     {
-      "at": "2026-12-22T23:05:48.451Z",
-      "text": "Report written (ok)",
-      "ok": true
-     },
-     {
-      "at": "2026-12-22T23:02:50.787Z",
-      "text": "ApplyCampaignTargets.js completed",
-      "ok": true
-     },
-     {
-      "at": "2026-12-22T23:02:20.266Z",
-      "text": "CategorizeAllBusinesses.js completed",
-      "ok": true
-     },
-     {
-      "at": "2026-12-22T23:01:04.103Z",
-      "text": "ApplyLocalTargetLocations.js completed",
-      "ok": true
      }
     ],
-    "durationSec": 6.914,
-    "baselineMedianSec": 5.5,
+    "durationSec": 3.584,
+    "baselineMedianSec": 5,
     "latestIssue": null
    }
   },
@@ -635,7 +635,6 @@
    2
   ],
   "ImportDiscovery.js": [
-   7,
    45,
    29,
    35,
@@ -664,10 +663,10 @@
    20,
    47,
    107,
-   21
+   21,
+   17
   ],
   "ApplyLocalTargetLocations.js": [
-   0,
    0,
    0,
    0,
@@ -696,10 +695,10 @@
    0,
    1,
    1,
-   8
+   8,
+   0
   ],
   "CategorizeAllBusinesses.js": [
-   14,
    1,
    1,
    1,
@@ -728,10 +727,10 @@
    51,
    22,
    76,
-   5
+   5,
+   1
   ],
   "ApplyCampaignTargets.js": [
-   11,
    6,
    3,
    3,
@@ -760,10 +759,10 @@
    24,
    10,
    31,
-   7
+   7,
+   4
   ],
   "AuditWebsiteOpportunities.js": [
-   1,
    0,
    1,
    0,
@@ -792,10 +791,10 @@
    3,
    1,
    25,
-   3
+   3,
+   0
   ],
   "AuditWebsiteExpansion.js": [
-   1,
    0,
    0,
    0,
@@ -824,7 +823,8 @@
    1,
    0,
    2,
-   4
+   4,
+   0
   ],
   "EnrichPublicContacts.js": [
    37,
@@ -1188,7 +1188,6 @@
    5
   ],
   "FoundryOfficialSiteDiscovery.js": [
-   44,
    0,
    35,
    39,
@@ -1217,7 +1216,8 @@
    90,
    52,
    48,
-   77
+   77,
+   32
   ],
   "FoundryVerifyOfficialContacts.js": [
    0,
@@ -1313,7 +1313,6 @@
    1
   ],
   "FoundryValidateDiscovery.js": [
-   17,
    26,
    24,
    22,
@@ -1342,10 +1341,10 @@
    4,
    29,
    65,
+   16,
    16
   ],
   "FoundryRepairFalseLocal.js": [
-   0,
    1,
    1,
    2,
@@ -1374,7 +1373,8 @@
    0,
    1,
    4,
-   5
+   5,
+   1
   ],
   "FoundryAuditReadyIdentity.js": [
    1,

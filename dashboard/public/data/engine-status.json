@@ -1,7 +1,7 @@
 {
  "schemaVersion": 1,
- "generatedAt": "2026-12-23T21:52:52.345Z",
- "lastLogAt": "2026-12-23T21:05:26.123Z",
+ "generatedAt": "2026-12-23T22:52:54.097Z",
+ "lastLogAt": "2026-12-23T22:08:49.632Z",
  "thresholds": {
   "snapshotStaleMin": 75,
   "processingTtlMin": 6,
@@ -25,14 +25,14 @@
  "process": null,
  "heartbeats": {
   "exporter": {
-   "lastSuccessAt": "2026-12-23T21:52:52.345Z",
+   "lastSuccessAt": "2026-12-23T22:52:54.097Z",
    "lastError": null,
    "staleAfterMin": 75,
    "note": "Age is judged from this file’s publish time on GitHub Pages"
   },
   "pipeline": {
    "state": "COMPLETED_TODAY",
-   "lastPreparationAt": "2026-12-23T21:05:10.754Z",
+   "lastPreparationAt": "2026-12-23T22:08:07.443Z",
    "lock": "FREE"
   },
   "dispatch": {
@@ -51,18 +51,15 @@
     {
      "id": "MIDDAY",
      "label": "1:00 PM ET Full cycle",
-     "state": "FAILED"
+     "state": "UNKNOWN"
     },
     {
      "id": "AFTERNOON",
      "label": "5:00 PM ET Full cycle",
-     "state": "SCHEDULED"
+     "state": "SKIPPED"
     }
    ],
-   "next": {
-    "label": "5:00 PM ET Full cycle",
-    "at": "2026-12-23T22:00:00.000Z"
-   }
+   "next": null
   }
  },
  "indicators": [
@@ -70,13 +67,33 @@
    "id": "DISCOVERY",
    "label": "Discovery",
    "state": "WARN",
-   "lastSuccess": "2026-12-23T21:02:59.327Z",
+   "lastSuccess": "2026-12-23T22:02:58.625Z",
    "activity": null,
    "errors": 1,
    "reason": "1 source job(s) unavailable",
-   "items": 4587,
+   "items": 4637,
    "detail": {
     "recent": [
+     {
+      "at": "2026-12-23T22:02:58.625Z",
+      "text": "ImportDiscovery.js completed",
+      "ok": true
+     },
+     {
+      "at": "2026-12-23T22:02:33.939Z",
+      "text": "DiscoverNationwide.ps1 completed",
+      "ok": true
+     },
+     {
+      "at": "2026-12-23T22:02:28.790Z",
+      "text": "FastTargetedDiscovery.js completed",
+      "ok": true
+     },
+     {
+      "at": "2026-12-23T22:02:28.296Z",
+      "text": "Report written (degraded)",
+      "ok": false
+     },
      {
       "at": "2026-12-23T21:02:59.327Z",
       "text": "ImportDiscovery.js completed",
@@ -86,30 +103,10 @@
       "at": "2026-12-23T21:02:38.334Z",
       "text": "DiscoverNationwide.ps1 completed",
       "ok": true
-     },
-     {
-      "at": "2026-12-23T21:02:35.902Z",
-      "text": "FastTargetedDiscovery.js completed",
-      "ok": true
-     },
-     {
-      "at": "2026-12-23T21:02:35.718Z",
-      "text": "Report written (degraded)",
-      "ok": false
-     },
-     {
-      "at": "2026-12-23T19:55:31.352Z",
-      "text": "ImportDiscovery.js completed",
-      "ok": true
-     },
-     {
-      "at": "2026-12-23T19:55:11.455Z",
-      "text": "DiscoverNationwide.ps1 completed",
-      "ok": true
      }
     ],
-    "durationSec": 5.26,
-    "baselineMedianSec": 14,
+    "durationSec": 15.922,
+    "baselineMedianSec": 16.5,
     "latestIssue": "1 source job(s) unavailable"
    }
   },
@@ -117,45 +114,45 @@
    "id": "CLASSIFICATION",
    "label": "Classification",
    "state": "OK",
-   "lastSuccess": "2026-12-23T21:03:31.545Z",
+   "lastSuccess": "2026-12-23T22:04:06.989Z",
    "activity": null,
    "errors": 0,
    "reason": "Last run completed",
-   "items": 6198,
+   "items": 6224,
    "detail": {
     "recent": [
      {
-      "at": "2026-12-23T21:03:31.545Z",
+      "at": "2026-12-23T22:04:06.989Z",
       "text": "ApplyCampaignTargets.js completed",
       "ok": true
      },
      {
-      "at": "2026-12-23T21:03:28.562Z",
+      "at": "2026-12-23T22:03:58.513Z",
       "text": "CategorizeAllBusinesses.js completed",
       "ok": true
      },
      {
-      "at": "2026-12-23T21:03:28.489Z",
+      "at": "2026-12-23T22:03:58.371Z",
       "text": "Report written (ok)",
       "ok": true
      },
      {
-      "at": "2026-12-23T21:03:27.861Z",
+      "at": "2026-12-23T22:03:55.858Z",
       "text": "ApplyLocalTargetLocations.js completed",
       "ok": true
      },
      {
-      "at": "2026-12-23T21:03:15.565Z",
+      "at": "2026-12-23T22:03:42.561Z",
       "text": "ApplyCampaignTargets.js completed",
       "ok": true
      },
      {
-      "at": "2026-12-23T21:03:12.155Z",
+      "at": "2026-12-23T22:03:35.401Z",
       "text": "CategorizeAllBusinesses.js completed",
       "ok": true
      }
     ],
-    "durationSec": 2.983,
+    "durationSec": 8.476,
     "baselineMedianSec": 3,
     "latestIssue": null
    }
@@ -164,45 +161,45 @@
    "id": "VERIFICATION",
    "label": "Verification",
    "state": "OK",
-   "lastSuccess": "2026-12-23T21:05:13.986Z",
+   "lastSuccess": "2026-12-23T22:08:17.919Z",
    "activity": null,
    "errors": 0,
    "reason": "Last run completed",
-   "items": 346,
+   "items": 370,
    "detail": {
     "recent": [
      {
-      "at": "2026-12-23T21:05:13.986Z",
+      "at": "2026-12-23T22:08:17.919Z",
       "text": "FoundrySafetyAudit.js completed",
       "ok": true
      },
      {
-      "at": "2026-12-23T21:05:13.778Z",
+      "at": "2026-12-23T22:08:16.440Z",
       "text": "FoundryDailyAudit.js completed",
       "ok": true
      },
      {
-      "at": "2026-12-23T21:05:13.729Z",
+      "at": "2026-12-23T22:08:16.375Z",
       "text": "Report written (ok)",
       "ok": true
      },
      {
-      "at": "2026-12-23T21:04:19.400Z",
+      "at": "2026-12-23T22:06:31.223Z",
       "text": "FoundrySafetyAudit.js completed",
       "ok": true
      },
      {
-      "at": "2026-12-23T21:04:18.280Z",
+      "at": "2026-12-23T22:06:22.484Z",
       "text": "FoundryDailyAudit.js completed",
       "ok": true
      },
      {
-      "at": "2026-12-23T21:04:04.165Z",
+      "at": "2026-12-23T22:05:47.384Z",
       "text": "FoundryQuarantine.js completed",
       "ok": true
      }
     ],
-    "durationSec": 0.208,
+    "durationSec": 1.479,
     "baselineMedianSec": 0,
     "latestIssue": null
    }
@@ -211,45 +208,45 @@
    "id": "QUEUE_PREPARATION",
    "label": "Queue Prep",
    "state": "OK",
-   "lastSuccess": "2026-12-23T21:05:10.825Z",
+   "lastSuccess": "2026-12-23T22:08:07.509Z",
    "activity": null,
    "errors": 0,
    "reason": "Last run completed",
-   "items": 329,
+   "items": 353,
    "detail": {
     "recent": [
      {
-      "at": "2026-12-23T21:05:10.825Z",
+      "at": "2026-12-23T22:08:07.509Z",
       "text": "FoundryFinalHandoffExport.js completed",
       "ok": true
      },
      {
-      "at": "2026-12-23T21:05:10.754Z",
+      "at": "2026-12-23T22:08:07.443Z",
       "text": "Report written (ok)",
       "ok": true
      },
      {
-      "at": "2026-12-23T21:04:12.802Z",
+      "at": "2026-12-23T22:06:53.138Z",
+      "text": "FoundryReady.js completed",
+      "ok": true
+     },
+     {
+      "at": "2026-12-23T22:06:10.250Z",
       "text": "FoundryFinalHandoffExport.js completed",
       "ok": true
      },
      {
-      "at": "2026-12-23T21:03:54.630Z",
+      "at": "2026-12-23T22:05:38.473Z",
       "text": "FoundryProductionPipeline.js completed",
       "ok": true
      },
      {
-      "at": "2026-12-23T19:57:02.193Z",
-      "text": "FoundryFinalHandoffExport.js completed",
-      "ok": true
-     },
-     {
-      "at": "2026-12-23T19:56:43.801Z",
+      "at": "2026-12-23T21:05:10.825Z",
       "text": "FoundryFinalHandoffExport.js completed",
       "ok": true
      }
     ],
-    "durationSec": 11.378,
+    "durationSec": 11.893,
     "baselineMedianSec": 1,
     "latestIssue": null
    }
@@ -258,13 +255,18 @@
    "id": "GMAIL_DISPATCH",
    "label": "Gmail Dispatch",
    "state": "OK",
-   "lastSuccess": "2026-12-23T19:10:22.949Z",
+   "lastSuccess": "2026-12-23T22:07:07.635Z",
    "activity": null,
-   "errors": 2,
-   "reason": "Last run completed",
+   "errors": 1,
+   "reason": "Cumulative cycle or daily cap reached; window skipped safely",
    "items": 50,
    "detail": {
     "recent": [
+     {
+      "at": "2026-12-23T22:07:07.635Z",
+      "text": "FoundrySend.js completed",
+      "ok": true
+     },
      {
       "at": "2026-12-23T19:10:22.949Z",
       "text": "Report written (ok)",
@@ -289,14 +291,9 @@
       "at": "2026-12-22T18:00:09.706Z",
       "text": "FoundrySend.js exit 1",
       "ok": false
-     },
-     {
-      "at": "2026-12-21T22:00:06.400Z",
-      "text": "FoundrySend.js exit 1",
-      "ok": false
      }
     ],
-    "durationSec": 371.179,
+    "durationSec": 14.497,
     "baselineMedianSec": null,
     "latestIssue": null
    }
@@ -305,7 +302,7 @@
    "id": "REPLY_PROCESSING",
    "label": "Reply Processing",
    "state": "OK",
-   "lastSuccess": "2026-12-23T21:04:59.447Z",
+   "lastSuccess": "2026-12-23T22:07:55.334Z",
    "activity": null,
    "errors": 1,
    "reason": "Last run completed",
@@ -313,13 +310,18 @@
    "detail": {
     "recent": [
      {
-      "at": "2026-12-23T21:04:59.447Z",
-      "text": "FoundryDayReview.js completed",
+      "at": "2026-12-23T22:07:55.616Z",
+      "text": "FoundryDayReview.js exit 1",
+      "ok": false
+     },
+     {
+      "at": "2026-12-23T22:07:55.334Z",
+      "text": "Report written (ok)",
       "ok": true
      },
      {
-      "at": "2026-12-23T21:04:59.248Z",
-      "text": "Report written (ok)",
+      "at": "2026-12-23T21:04:59.447Z",
+      "text": "FoundryDayReview.js completed",
       "ok": true
      },
      {
@@ -336,15 +338,10 @@
       "at": "2026-12-20T22:00:12.987Z",
       "text": "FoundryDayReview.js exit 1",
       "ok": false
-     },
-     {
-      "at": "2026-12-19T22:00:16.636Z",
-      "text": "FoundryDayReview.js exit 1",
-      "ok": false
      }
     ],
-    "durationSec": 40.047,
-    "baselineMedianSec": 12.5,
+    "durationSec": 47.981,
+    "baselineMedianSec": 13,
     "latestIssue": null
    }
   }
@@ -360,9 +357,8 @@
    "evidence": [
     "Interior detailing: 9 EMAIL-ready (CRITICAL < 150)",
     "Property services: 11 EMAIL-ready (CRITICAL < 150)",
-    "Website design: 111 EMAIL-ready (CRITICAL < 150)",
-    "Inquiry follow-up: 69 EMAIL-ready (CRITICAL < 150)",
-    "Estimate follow-up: 146 EMAIL-ready (CRITICAL < 150)"
+    "Website design: 119 EMAIL-ready (CRITICAL < 150)",
+    "Inquiry follow-up: 78 EMAIL-ready (CRITICAL < 150)"
    ]
   },
   {
@@ -377,16 +373,14 @@
   }
  ],
  "metrics": {
-  "ready": 346,
+  "ready": 370,
   "sentToday": 50,
   "dailyCap": 50,
-  "preparedSnapshots": 36,
-  "total": 6198
+  "preparedSnapshots": 37,
+  "total": 6224
  },
  "baselines": {
   "FoundryDailyAudit.js": [
-   1,
-   1,
    2,
    0,
    1,
@@ -414,11 +408,11 @@
    3,
    3,
    5,
-   3
+   3,
+   12,
+   9
   ],
   "FoundrySafetyAudit.js": [
-   1,
-   0,
    1,
    0,
    2,
@@ -446,10 +440,11 @@
    3,
    0,
    0,
-   0
+   0,
+   1,
+   1
   ],
   "FoundryGmailReconcile.js": [
-   12,
    12,
    19,
    18,
@@ -478,11 +473,10 @@
    8,
    30,
    6,
-   8
+   8,
+   14
   ],
   "FoundryRefillPlan.js": [
-   1,
-   1,
    1,
    38,
    0,
@@ -510,10 +504,11 @@
    3,
    2,
    3,
-   6
+   6,
+   12,
+   15
   ],
   "FastTargetedDiscovery.js": [
-   11,
    69,
    4,
    3,
@@ -542,10 +537,10 @@
    2,
    3,
    3,
-   7
+   7,
+   26
   ],
   "DiscoverNationwide.ps1": [
-   5,
    142,
    4,
    5,
@@ -574,10 +569,10 @@
    1,
    3,
    2,
-   2
+   2,
+   5
   ],
   "ImportDiscovery.js": [
-   6,
    290,
    8,
    19,
@@ -606,11 +601,10 @@
    4,
    4,
    6,
-   5
+   5,
+   16
   ],
   "ApplyLocalTargetLocations.js": [
-   0,
-   0,
    2,
    0,
    0,
@@ -638,12 +632,11 @@
    1,
    0,
    0,
+   0,
+   0,
    0
   ],
   "CategorizeAllBusinesses.js": [
-   33,
-   77,
-   3,
    6,
    3,
    3,
@@ -670,12 +663,12 @@
    2,
    1,
    1,
-   1
+   1,
+   3,
+   5,
+   3
   ],
   "ApplyCampaignTargets.js": [
-   5,
-   11,
-   17,
    51,
    6,
    14,
@@ -702,10 +695,12 @@
    3,
    3,
    3,
-   3
+   3,
+   6,
+   7,
+   8
   ],
   "AuditWebsiteOpportunities.js": [
-   0,
    0,
    18,
    0,
@@ -734,10 +729,10 @@
    0,
    0,
    1,
+   2,
    2
   ],
   "AuditWebsiteExpansion.js": [
-   0,
    0,
    6,
    0,
@@ -766,10 +761,10 @@
    1,
    0,
    0,
-   3
+   3,
+   5
   ],
   "EnrichPublicContacts.js": [
-   0,
    70,
    232,
    33,
@@ -798,10 +793,10 @@
    0,
    0,
    0,
+   0,
    0
   ],
   "LocalDigitalEnrich.js": [
-   0,
    0,
    48,
    1,
@@ -830,10 +825,10 @@
    0,
    0,
    0,
-   0
+   0,
+   1
   ],
   "PromoteWebsiteOpportunities.js": [
-   1,
    1,
    18,
    1,
@@ -862,10 +857,10 @@
    1,
    2,
    2,
-   1
+   1,
+   3
   ],
   "FoundryProductionPipeline.js": [
-   36,
    24,
    40,
    22,
@@ -894,7 +889,8 @@
    38,
    22,
    32,
-   23
+   23,
+   91
   ],
   "WebsiteFallbackReady.js": [
    3,
@@ -904,7 +900,6 @@
    6
   ],
   "FoundryFinalReconcile.js": [
-   1,
    1,
    1,
    0,
@@ -933,13 +928,13 @@
    0,
    1,
    2,
-   0
+   0,
+   1
   ],
   "FoundryQuarantine.js": [
    0,
    0,
    0,
-   0,
    1,
    0,
    2,
@@ -965,11 +960,10 @@
    0,
    0,
    2,
-   0
+   0,
+   1
   ],
   "FoundryFinalHandoffExport.js": [
-   0,
-   9,
    1,
    1,
    1,
@@ -997,11 +991,11 @@
    5,
    9,
    9,
-   11
+   11,
+   23,
+   12
   ],
   "FoundryLearningReport.js": [
-   0,
-   4,
    1,
    1,
    0,
@@ -1029,10 +1023,11 @@
    0,
    1,
    0,
-   0
+   0,
+   1,
+   4
   ],
   "FoundryContactAudit.js": [
-   1,
    0,
    0,
    0,
@@ -1061,10 +1056,10 @@
    0,
    1,
    1,
-   0
+   0,
+   1
   ],
   "FoundryReady.js": [
-   5,
    3,
    13,
    12,
@@ -1093,10 +1088,10 @@
    7,
    8,
    7,
-   3
+   3,
+   22
   ],
   "FoundryBounceReview.js": [
-   5,
    7,
    3,
    4,
@@ -1125,13 +1120,13 @@
    3,
    3,
    3,
-   3
+   3,
+   12
   ],
   "FoundryRecoverDomains.js": [
    5
   ],
   "FoundryOfficialSiteDiscovery.js": [
-   1,
    54,
    118,
    44,
@@ -1160,10 +1155,10 @@
    1,
    0,
    3,
-   2
+   2,
+   12
   ],
   "FoundryVerifyOfficialContacts.js": [
-   1,
    50,
    4,
    0,
@@ -1192,10 +1187,10 @@
    0,
    1,
    2,
-   11
+   11,
+   10
   ],
   "FoundryArchivePlaceholders.js": [
-   0,
    0,
    5,
    0,
@@ -1224,10 +1219,10 @@
    0,
    1,
    0,
+   0,
    0
   ],
   "FoundryLeadReconciliation.js": [
-   1,
    0,
    0,
    1,
@@ -1256,10 +1251,10 @@
    0,
    1,
    2,
-   1
+   1,
+   8
   ],
   "FoundryValidateDiscovery.js": [
-   18,
    35,
    16,
    10,
@@ -1288,11 +1283,10 @@
    10,
    17,
    14,
-   16
+   16,
+   9
   ],
   "FoundryRepairFalseLocal.js": [
-   1,
-   1,
    8,
    0,
    0,
@@ -1320,10 +1314,11 @@
    1,
    0,
    0,
+   0,
+   0,
    0
   ],
   "FoundryAuditReadyIdentity.js": [
-   2,
    1,
    2,
    2,
@@ -1352,7 +1347,8 @@
    2,
    1,
    5,
-   9
+   9,
+   7
   ],
   "ReconcileSuppression.js": [
    1030,
@@ -1378,7 +1374,8 @@
    7,
    6,
    9,
-   40
+   40,
+   48
   ],
   "FoundryCandidatePreview.js": [
    2,
@@ -1387,23 +1384,30 @@
    1,
    2,
    2,
-   5
+   5,
+   11
   ],
   "FoundrySend.js": [
-   371
+   371,
+   14
   ],
   "FoundryStageCompanies.js": [
-   0
+   0,
+   3
   ],
   "FoundryContinuousSupervisor.js": [
    0,
-   0
+   0,
+   4,
+   1
   ],
   "FoundryBulkCompanyRefill.js": [
-   73
+   73,
+   63
   ],
   "FoundryIdentityRecovery.js": [
-   0
+   0,
+   5
   ]
  }
 }

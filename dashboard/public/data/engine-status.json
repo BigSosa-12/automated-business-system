@@ -1,7 +1,7 @@
 {
  "schemaVersion": 1,
- "generatedAt": "2026-12-23T15:17:52.233Z",
- "lastLogAt": "2026-12-23T15:02:25.460Z",
+ "generatedAt": "2026-12-23T15:21:12.512Z",
+ "lastLogAt": "2026-12-23T15:20:50.267Z",
  "thresholds": {
   "snapshotStaleMin": 75,
   "processingTtlMin": 6,
@@ -18,49 +18,49 @@
   "slowMinExtraSec": 30,
   "minBaselineSamples": 5
  },
- "state": "BLOCKED",
- "stoppedKind": "BLOCKED",
+ "state": "SLOW",
+ "stoppedKind": null,
  "caution": false,
- "headline": "Gmail authorization incomplete",
+ "headline": "Step slower than its baseline",
  "process": null,
  "heartbeats": {
   "exporter": {
-   "lastSuccessAt": "2026-12-23T15:17:52.233Z",
+   "lastSuccessAt": "2026-12-23T15:21:12.512Z",
    "lastError": null,
    "staleAfterMin": 75,
    "note": "Age is judged from this file’s publish time on GitHub Pages"
   },
   "pipeline": {
-   "state": "LOCK_ANOMALY",
-   "lastPreparationAt": "2026-12-22T22:00:12.298Z",
-   "lock": "HELD"
+   "state": "COMPLETED_TODAY",
+   "lastPreparationAt": "2026-12-23T15:20:44.245Z",
+   "lock": "FREE"
   },
   "dispatch": {
-   "state": "BLOCKED",
+   "state": "GATES_OK",
    "gates": {
-    "gmailAuthorization": "FAIL",
+    "gmailAuthorization": "OK",
     "safetyAudit": "PASS",
     "dailyCap": 50
    },
    "windows": [
     {
      "id": "MORNING",
-     "label": "9:00 AM ET Dispatch",
+     "label": "9:00 AM ET Full cycle",
      "state": "BLOCKED"
     },
     {
      "id": "MIDDAY",
-     "label": "1:00 PM ET Dispatch",
+     "label": "1:00 PM ET Full cycle",
      "state": "SCHEDULED"
     },
     {
      "id": "AFTERNOON",
-     "label": "5:00 PM ET Dispatch",
+     "label": "5:00 PM ET Full cycle",
      "state": "SCHEDULED"
     }
    ],
    "next": {
-    "label": "1:00 PM ET Dispatch",
+    "label": "1:00 PM ET Full cycle",
     "at": "2026-12-23T18:00:00.000Z"
    }
   }
@@ -70,13 +70,33 @@
    "id": "DISCOVERY",
    "label": "Discovery",
    "state": "WARN",
-   "lastSuccess": "2026-12-23T15:00:46.997Z",
+   "lastSuccess": "2026-12-23T15:19:11.006Z",
    "activity": null,
    "errors": 1,
    "reason": "1 source job(s) unavailable",
    "items": 4331,
    "detail": {
     "recent": [
+     {
+      "at": "2026-12-23T15:19:11.006Z",
+      "text": "ImportDiscovery.js completed",
+      "ok": true
+     },
+     {
+      "at": "2026-12-23T15:18:58.386Z",
+      "text": "DiscoverNationwide.ps1 completed",
+      "ok": true
+     },
+     {
+      "at": "2026-12-23T15:18:39.827Z",
+      "text": "FastTargetedDiscovery.js completed",
+      "ok": true
+     },
+     {
+      "at": "2026-12-23T15:18:39.731Z",
+      "text": "Report written (degraded)",
+      "ok": false
+     },
      {
       "at": "2026-12-23T15:00:46.997Z",
       "text": "ImportDiscovery.js completed",
@@ -86,30 +106,10 @@
       "at": "2026-12-23T15:00:19.327Z",
       "text": "DiscoverNationwide.ps1 completed",
       "ok": true
-     },
-     {
-      "at": "2026-12-23T15:00:16.885Z",
-      "text": "FastTargetedDiscovery.js completed",
-      "ok": true
-     },
-     {
-      "at": "2026-12-23T15:00:16.837Z",
-      "text": "Report written (degraded)",
-      "ok": false
-     },
-     {
-      "at": "2026-12-23T14:54:06.169Z",
-      "text": "ImportDiscovery.js completed",
-      "ok": true
-     },
-     {
-      "at": "2026-12-23T14:53:33.345Z",
-      "text": "DiscoverNationwide.ps1 completed",
-      "ok": true
      }
     ],
-    "durationSec": 21.4,
-    "baselineMedianSec": 20,
+    "durationSec": 3.921,
+    "baselineMedianSec": 19.5,
     "latestIssue": "1 source job(s) unavailable"
    }
   },
@@ -117,7 +117,7 @@
    "id": "CLASSIFICATION",
    "label": "Classification",
    "state": "OK",
-   "lastSuccess": "2026-12-23T15:02:20.487Z",
+   "lastSuccess": "2026-12-23T15:19:25.261Z",
    "activity": null,
    "errors": 0,
    "reason": "Last run completed",
@@ -125,102 +125,117 @@
    "detail": {
     "recent": [
      {
-      "at": "2026-12-23T15:02:20.487Z",
+      "at": "2026-12-23T15:19:25.261Z",
       "text": "ApplyCampaignTargets.js completed",
       "ok": true
      },
      {
-      "at": "2026-12-23T15:02:12.303Z",
+      "at": "2026-12-23T15:19:22.675Z",
       "text": "CategorizeAllBusinesses.js completed",
       "ok": true
      },
      {
-      "at": "2026-12-23T15:02:09.777Z",
+      "at": "2026-12-23T15:19:22.577Z",
       "text": "Report written (ok)",
       "ok": true
      },
      {
-      "at": "2026-12-23T15:01:10.059Z",
+      "at": "2026-12-23T15:19:21.361Z",
+      "text": "ApplyLocalTargetLocations.js completed",
+      "ok": true
+     },
+     {
+      "at": "2026-12-23T15:19:19.182Z",
       "text": "ApplyCampaignTargets.js completed",
       "ok": true
      },
      {
-      "at": "2026-12-23T15:00:58.291Z",
+      "at": "2026-12-23T15:19:16.572Z",
       "text": "CategorizeAllBusinesses.js completed",
-      "ok": true
-     },
-     {
-      "at": "2026-12-23T15:00:53.658Z",
-      "text": "ApplyLocalTargetLocations.js completed",
       "ok": true
      }
     ],
-    "durationSec": 8.184,
-    "baselineMedianSec": 5.5,
+    "durationSec": 2.586,
+    "baselineMedianSec": 5,
     "latestIssue": null
    }
   },
   {
    "id": "VERIFICATION",
    "label": "Verification",
-   "state": "FAILED",
-   "lastSuccess": "2026-12-23T13:00:11.289Z",
+   "state": "OK",
+   "lastSuccess": "2026-12-23T15:20:46.287Z",
    "activity": null,
-   "errors": 1,
-   "reason": "Audit failing: sent history not reconciled with gmail",
-   "items": 10,
+   "errors": 0,
+   "reason": "Last run completed",
+   "items": 93,
    "detail": {
     "recent": [
      {
-      "at": "2026-12-23T15:02:48.567Z",
-      "text": "Report written (failed)",
-      "ok": false
-     },
-     {
-      "at": "2026-12-23T13:00:11.289Z",
-      "text": "ReconcileSuppression.js completed",
+      "at": "2026-12-23T15:20:46.287Z",
+      "text": "FoundrySafetyAudit.js completed",
       "ok": true
      },
      {
-      "at": "2026-12-22T21:00:13.998Z",
-      "text": "ReconcileSuppression.js completed",
+      "at": "2026-12-23T15:20:45.943Z",
+      "text": "FoundryDailyAudit.js completed",
       "ok": true
      },
      {
-      "at": "2026-12-22T17:00:13.232Z",
-      "text": "ReconcileSuppression.js completed",
+      "at": "2026-12-23T15:20:45.899Z",
+      "text": "Report written (ok)",
       "ok": true
      },
      {
-      "at": "2026-12-21T21:00:11.056Z",
-      "text": "ReconcileSuppression.js completed",
+      "at": "2026-12-23T15:20:41.327Z",
+      "text": "FoundrySafetyAudit.js completed",
       "ok": true
      },
      {
-      "at": "2026-12-20T21:04:29.711Z",
-      "text": "ReconcileSuppression.js completed",
+      "at": "2026-12-23T15:20:39.669Z",
+      "text": "FoundryDailyAudit.js completed",
+      "ok": true
+     },
+     {
+      "at": "2026-12-23T15:20:33.662Z",
+      "text": "FoundryQuarantine.js completed",
       "ok": true
      }
     ],
-    "durationSec": 1029.641,
-    "baselineMedianSec": null,
-    "latestIssue": "Audit failing: sent history not reconciled with gmail"
+    "durationSec": 0.344,
+    "baselineMedianSec": 0,
+    "latestIssue": null
    }
   },
   {
    "id": "QUEUE_PREPARATION",
    "label": "Queue Prep",
    "state": "OK",
-   "lastSuccess": "2026-12-22T22:00:12.298Z",
+   "lastSuccess": "2026-12-23T15:20:44.296Z",
    "activity": null,
    "errors": 0,
    "reason": "Last run completed",
-   "items": 0,
+   "items": 76,
    "detail": {
     "recent": [
      {
-      "at": "2026-12-22T22:00:12.298Z",
+      "at": "2026-12-23T15:20:44.296Z",
+      "text": "FoundryFinalHandoffExport.js completed",
+      "ok": true
+     },
+     {
+      "at": "2026-12-23T15:20:44.245Z",
       "text": "Report written (ok)",
+      "ok": true
+     },
+     {
+      "at": "2026-12-23T15:20:36.735Z",
+      "text": "FoundryFinalHandoffExport.js completed",
+      "ok": true
+     },
+     {
+      "at": "2026-12-23T15:19:47.406Z",
+      "text": "FoundryProductionPipeline.js completed",
       "ok": true
      },
      {
@@ -232,36 +247,21 @@
       "at": "2026-12-04T17:00:48.139Z",
       "text": "FoundryFinalHandoffExport.js completed",
       "ok": true
-     },
-     {
-      "at": "2026-12-04T17:00:44.339Z",
-      "text": "FoundryProductionPipeline.js completed",
-      "ok": true
-     },
-     {
-      "at": "2026-12-04T13:01:47.216Z",
-      "text": "FoundryReady.js completed",
-      "ok": true
-     },
-     {
-      "at": "2026-12-04T13:01:29.014Z",
-      "text": "FoundryFinalHandoffExport.js completed",
-      "ok": true
      }
     ],
-    "durationSec": 6.825,
-    "baselineMedianSec": 7.5,
+    "durationSec": 2.969,
+    "baselineMedianSec": 1,
     "latestIssue": null
    }
   },
   {
    "id": "GMAIL_DISPATCH",
    "label": "Gmail Dispatch",
-   "state": "BLOCKED",
+   "state": "OK",
    "lastSuccess": "2026-12-23T14:00:05.635Z",
    "activity": null,
    "errors": 3,
-   "reason": "Gmail authorization incomplete. Sender is gated.",
+   "reason": "Last run completed",
    "items": 0,
    "detail": {
     "recent": [
@@ -298,7 +298,7 @@
     ],
     "durationSec": null,
     "baselineMedianSec": null,
-    "latestIssue": "Gmail authorization incomplete. Sender is gated."
+    "latestIssue": null
    }
   },
   {
@@ -352,63 +352,13 @@
  "activePathways": [],
  "diagnostics": [
   {
-   "id": "GMAIL_AUTH",
-   "rank": 95,
-   "severity": "CRITICAL",
-   "stage": "GMAIL_DISPATCH",
-   "title": "Gmail authorization incomplete",
-   "evidence": [
-    "safety_control:"
-   ]
-  },
-  {
-   "id": "GMAIL_HISTORY_BLOCKED",
-   "rank": 94,
-   "severity": "CRITICAL",
-   "stage": "GMAIL_DISPATCH",
-   "title": "Historical Gmail reconciliation incomplete",
-   "evidence": [
-    "Both histories must be reconciled before cold dispatch"
-   ]
-  },
-  {
-   "id": "DISPATCH_ERRORS",
-   "rank": 90,
-   "severity": "CRITICAL",
-   "stage": "GMAIL_DISPATCH",
-   "title": "Dispatch window did not complete cleanly",
-   "evidence": [
-    "9:00 AM ET Dispatch: BLOCKED (0 sent, 1 blocker(s); gmail api and crm partial)"
-   ]
-  },
-  {
-   "id": "MISSED_PREP",
-   "rank": 80,
+   "id": "SLOW_VS_BASELINE",
+   "rank": 72,
    "severity": "WARNING",
-   "stage": "QUEUE_PREPARATION",
-   "title": "No preparation report today",
+   "title": "Step slower than its baseline",
    "evidence": [
-    "Expected by 8:40 AM ET; latest report 2026-12-22T22:00:12.298Z"
-   ]
-  },
-  {
-   "id": "STALE_LOCK",
-   "rank": 70,
-   "severity": "WARNING",
-   "stage": null,
-   "title": "Execution lock held outside any scheduled window",
-   "evidence": [
-    "foundry_execution.lock is held with no preparation or dispatch window active. Not cleared automatically."
-   ]
-  },
-  {
-   "id": "VALIDATION_FAILED",
-   "rank": 65,
-   "severity": "WARNING",
-   "stage": "VERIFICATION",
-   "title": "Daily audit failing",
-   "evidence": [
-    "foundry_daily_audit: SENT_HISTORY_NOT_RECONCILED_WITH_GMAIL"
+    "FoundryGmailReconcile.js: 109s vs median 15s (30 samples, threshold 2×)",
+    "FoundryAuditReadyIdentity.js: 45s vs median 2s (29 samples, threshold 2×)"
    ]
   },
   {
@@ -420,9 +370,9 @@
    "evidence": [
     "Interior detailing: 3 EMAIL-ready (CRITICAL < 150)",
     "Property services: 0 EMAIL-ready (CRITICAL < 150)",
-    "Website design: 4 EMAIL-ready (CRITICAL < 150)",
+    "Website design: 86 EMAIL-ready (CRITICAL < 150)",
     "Inquiry follow-up: 2 EMAIL-ready (CRITICAL < 150)",
-    "Estimate follow-up: 1 EMAIL-ready (CRITICAL < 150)"
+    "Estimate follow-up: 2 EMAIL-ready (CRITICAL < 150)"
    ]
   },
   {
@@ -432,8 +382,7 @@
    "stage": "VERIFICATION",
    "title": "CRM and Gmail ledger not reconciled",
    "evidence": [
-    "CRM READY 10 · handoff 0 · sent since 0",
-    "Gmail send history not reconciled; local zero sends is not proof of zero sent"
+    "CRM READY 93 · handoff 76 · sent since 0"
    ]
   },
   {
@@ -448,7 +397,7 @@
   }
  ],
  "metrics": {
-  "ready": 10,
+  "ready": 93,
   "sentToday": 0,
   "dailyCap": 50,
   "preparedSnapshots": 35,
@@ -456,8 +405,6 @@
  },
  "baselines": {
   "FoundryDailyAudit.js": [
-   5,
-   1,
    3,
    1,
    0,
@@ -485,7 +432,9 @@
    1,
    1,
    0,
-   0
+   0,
+   3,
+   2
   ],
   "FoundrySafetyAudit.js": [
    0,
@@ -514,10 +463,11 @@
    0,
    0,
    0,
-   1
+   1,
+   0,
+   0
   ],
   "FoundryGmailReconcile.js": [
-   31,
    36,
    44,
    22,
@@ -546,11 +496,10 @@
    5,
    7,
    4,
-   4
+   4,
+   109
   ],
   "FoundryRefillPlan.js": [
-   0,
-   0,
    1,
    0,
    2,
@@ -578,10 +527,11 @@
    148,
    1,
    251,
-   0
+   0,
+   1,
+   2
   ],
   "FastTargetedDiscovery.js": [
-   16,
    37,
    19,
    7,
@@ -610,10 +560,10 @@
    14,
    3,
    3,
-   3
+   3,
+   2
   ],
   "DiscoverNationwide.ps1": [
-   43,
    9,
    29,
    23,
@@ -642,10 +592,10 @@
    28,
    4,
    2,
-   2
+   2,
+   19
   ],
   "ImportDiscovery.js": [
-   29,
    35,
    22,
    9,
@@ -674,11 +624,10 @@
    107,
    21,
    17,
-   21
+   21,
+   4
   ],
   "ApplyLocalTargetLocations.js": [
-   0,
-   0,
    1,
    0,
    0,
@@ -706,12 +655,11 @@
    1,
    8,
    0,
-   4
+   4,
+   0,
+   0
   ],
   "CategorizeAllBusinesses.js": [
-   1,
-   24,
-   4,
    1,
    1,
    2,
@@ -738,12 +686,12 @@
    1,
    1,
    5,
-   9
+   9,
+   1,
+   1,
+   1
   ],
   "ApplyCampaignTargets.js": [
-   2,
-   3,
-   29,
    26,
    18,
    5,
@@ -770,10 +718,12 @@
    4,
    2,
    12,
-   8
+   8,
+   3,
+   3,
+   3
   ],
   "AuditWebsiteOpportunities.js": [
-   1,
    0,
    12,
    0,
@@ -802,10 +752,10 @@
    25,
    3,
    0,
-   3
+   3,
+   0
   ],
   "AuditWebsiteExpansion.js": [
-   0,
    0,
    7,
    0,
@@ -834,10 +784,10 @@
    2,
    4,
    0,
+   0,
    0
   ],
   "EnrichPublicContacts.js": [
-   42,
    62,
    65,
    0,
@@ -866,10 +816,10 @@
    83,
    88,
    70,
-   46
+   46,
+   0
   ],
   "LocalDigitalEnrich.js": [
-   0,
    0,
    0,
    0,
@@ -898,10 +848,10 @@
    3,
    1,
    0,
-   4
+   4,
+   0
   ],
   "PromoteWebsiteOpportunities.js": [
-   1,
    1,
    1,
    1,
@@ -930,10 +880,10 @@
    1,
    2,
    1,
+   1,
    1
   ],
   "FoundryProductionPipeline.js": [
-   22,
    34,
    98,
    60,
@@ -962,6 +912,7 @@
    98,
    39,
    35,
+   22,
    22
   ],
   "WebsiteFallbackReady.js": [
@@ -972,7 +923,6 @@
    6
   ],
   "FoundryFinalReconcile.js": [
-   0,
    1,
    0,
    1,
@@ -1001,43 +951,42 @@
    2,
    1,
    2,
-   0
-  ],
-  "FoundryQuarantine.js": [
    0,
-   1,
-   0,
-   0,
-   1,
-   0,
-   0,
-   0,
-   0,
-   1,
-   0,
-   2,
-   0,
-   1,
-   0,
-   1,
-   1,
-   0,
-   0,
-   2,
-   1,
-   0,
-   0,
-   0,
-   0,
-   1,
-   0,
-   0,
-   2,
    1
   ],
+  "FoundryQuarantine.js": [
+   1,
+   0,
+   0,
+   1,
+   0,
+   0,
+   0,
+   0,
+   1,
+   0,
+   2,
+   0,
+   1,
+   0,
+   1,
+   1,
+   0,
+   0,
+   2,
+   1,
+   0,
+   0,
+   0,
+   0,
+   1,
+   0,
+   0,
+   2,
+   1,
+   0
+  ],
   "FoundryFinalHandoffExport.js": [
-   0,
-   0,
    0,
    0,
    0,
@@ -1065,11 +1014,11 @@
    0,
    1,
    1,
-   1
+   1,
+   3,
+   3
   ],
   "FoundryLearningReport.js": [
-   0,
-   0,
    0,
    0,
    0,
@@ -1097,10 +1046,11 @@
    0,
    1,
    3,
+   0,
+   0,
    0
   ],
   "FoundryContactAudit.js": [
-   0,
    0,
    0,
    0,
@@ -1129,7 +1079,8 @@
    0,
    0,
    1,
-   0
+   0,
+   1
   ],
   "FoundryReady.js": [
    5,
@@ -1192,13 +1143,13 @@
    4,
    10,
    7,
+   4,
    4
   ],
   "FoundryRecoverDomains.js": [
    5
   ],
   "FoundryOfficialSiteDiscovery.js": [
-   35,
    39,
    22,
    1,
@@ -1227,10 +1178,10 @@
    48,
    77,
    32,
-   1
+   1,
+   0
   ],
   "FoundryVerifyOfficialContacts.js": [
-   2,
    1,
    0,
    0,
@@ -1259,10 +1210,10 @@
    0,
    70,
    0,
+   0,
    0
   ],
   "FoundryArchivePlaceholders.js": [
-   0,
    0,
    0,
    0,
@@ -1287,6 +1238,7 @@
    0,
    1,
    1,
+   0,
    0,
    0,
    0,
@@ -1320,10 +1272,10 @@
    1,
    2,
    5,
+   1,
    1
   ],
   "FoundryValidateDiscovery.js": [
-   24,
    22,
    24,
    13,
@@ -1352,11 +1304,10 @@
    65,
    16,
    16,
-   6
+   6,
+   9
   ],
   "FoundryRepairFalseLocal.js": [
-   1,
-   2,
    1,
    0,
    1,
@@ -1384,7 +1335,9 @@
    4,
    5,
    1,
-   3
+   3,
+   0,
+   0
   ],
   "FoundryAuditReadyIdentity.js": [
    1,
@@ -1414,7 +1367,8 @@
    2,
    2,
    5,
-   2
+   2,
+   45
   ],
   "ReconcileSuppression.js": [
    1030
@@ -1442,7 +1396,8 @@
   ],
   "FoundryCandidatePreview.js": [
    2,
-   3
+   3,
+   2
   ]
  }
 }

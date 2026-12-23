@@ -1,6 +1,6 @@
 {
  "schemaVersion": 1,
- "generatedAt": "2026-12-23T13:37:52.272Z",
+ "generatedAt": "2026-12-23T13:42:52.513Z",
  "lastLogAt": "2026-12-23T13:00:15.101Z",
  "thresholds": {
   "snapshotStaleMin": 75,
@@ -25,7 +25,7 @@
  "process": null,
  "heartbeats": {
   "exporter": {
-   "lastSuccessAt": "2026-12-23T13:37:52.272Z",
+   "lastSuccessAt": "2026-12-23T13:42:52.513Z",
    "lastError": null,
    "staleAfterMin": 75,
    "note": "Age is judged from this file’s publish time on GitHub Pages"
@@ -359,6 +359,16 @@
    "title": "Gmail authorization incomplete",
    "evidence": [
     "safety_control:"
+   ]
+  },
+  {
+   "id": "MISSED_PREP",
+   "rank": 80,
+   "severity": "WARNING",
+   "stage": "QUEUE_PREPARATION",
+   "title": "No preparation report today",
+   "evidence": [
+    "Expected by 8:40 AM ET; latest report 2026-12-22T22:00:12.298Z"
    ]
   },
   {

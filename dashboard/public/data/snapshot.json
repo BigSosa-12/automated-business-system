@@ -1,6 +1,6 @@
 {
  "schemaVersion": 1,
- "generatedAt": "2026-12-23T17:07:52.796Z",
+ "generatedAt": "2026-12-23T17:12:54.294Z",
  "sourceAsOf": "2026-12-23T15:20:50.229Z",
  "timezone": "America/New_York",
  "exporter": {
@@ -61,7 +61,7 @@
     "id": "preparation_fresh",
     "label": "Preparation freshness",
     "state": "OK",
-    "detail": "Last prepared 1.8h ago",
+    "detail": "Last prepared 1.9h ago",
     "blocking": false
    },
    {
@@ -677,8 +677,8 @@
   }
  ],
  "schedulerEvidence": {
-  "available": true,
-  "reason": null
+  "available": false,
+  "reason": "ETIMEDOUT"
  },
  "locks": {
   "production": "FREE",
@@ -1216,7 +1216,7 @@
    "title": "Dispatch blocked · 9:00 AM ET Full cycle",
    "detail": "0 sent, 1 blocker(s). Evidence: GMAIL_API_AND_CRM_PARTIAL.",
    "firstDetected": "2026-12-23T14:17:52.212Z",
-   "lastDetected": "2026-12-23T17:07:52.796Z",
+   "lastDetected": "2026-12-23T17:12:54.294Z",
    "state": "ACTIVE"
   },
   {
@@ -1225,7 +1225,7 @@
    "title": "EMAIL-ready inventory critical",
    "detail": "5 campaign(s) under 150 EMAIL-ready: Interior detailing, Property services, Website design, Inquiry follow-up, Estimate follow-up.",
    "firstDetected": "2026-11-04T17:56:36.760Z",
-   "lastDetected": "2026-12-23T17:07:52.796Z",
+   "lastDetected": "2026-12-23T17:12:54.294Z",
    "state": "ACTIVE"
   },
   {
@@ -1234,7 +1234,7 @@
    "title": "CRM / handoff mismatch",
    "detail": "READY count differs from the latest handoff export.",
    "firstDetected": "2026-12-19T19:50:15.332Z",
-   "lastDetected": "2026-12-23T17:07:52.796Z",
+   "lastDetected": "2026-12-23T17:12:54.294Z",
    "state": "ACTIVE"
   },
   {
@@ -1243,7 +1243,7 @@
    "title": "76 locally cleared prospects (provisional)",
    "detail": "Website 75 · Inquiry 0 · Estimate 1 · Property 0 · Detailing 0. Not send-authorized; Gmail history and final identity/dispatch checks still required.",
    "firstDetected": "2026-12-23T14:55:32.411Z",
-   "lastDetected": "2026-12-23T17:07:52.796Z",
+   "lastDetected": "2026-12-23T17:12:54.294Z",
    "state": "ACTIVE"
   },
   {
@@ -1252,7 +1252,7 @@
    "title": "Recovery report · 2026-12-19",
    "detail": "0 cold emails accepted; 2 inbound quote replies recorded; 10 prior-contact routes excluded. Separate from routine dispatch.",
    "firstDetected": "2026-12-19T19:53:56.857Z",
-   "lastDetected": "2026-12-23T17:07:52.796Z",
+   "lastDetected": "2026-12-23T17:12:54.294Z",
    "state": "ACTIVE"
   },
   {
@@ -1261,7 +1261,7 @@
    "title": "Recovery repairs verified",
    "detail": "4 engine modules repaired: refill exclusion, website candidate eligibility, audit accuracy, official-site discovery. 34 tests passed, 0 failed. Fixture inventory is not live.",
    "firstDetected": "2026-12-19T19:53:56.857Z",
-   "lastDetected": "2026-12-23T17:07:52.796Z",
+   "lastDetected": "2026-12-23T17:12:54.294Z",
    "state": "ACTIVE"
   }
  ],
@@ -1619,8 +1619,8 @@
     "note": "Sales/revenue not recorded"
    },
    "taskScheduler": {
-    "state": "AVAILABLE",
-    "note": "schtasks query"
+    "state": "UNAVAILABLE",
+    "note": "Task definitions only (no run results)"
    }
   },
   "crossChecks": [

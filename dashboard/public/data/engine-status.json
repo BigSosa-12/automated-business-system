@@ -1,6 +1,6 @@
 {
  "schemaVersion": 1,
- "generatedAt": "2026-12-23T20:07:52.174Z",
+ "generatedAt": "2026-12-23T20:12:52.127Z",
  "lastLogAt": "2026-12-23T19:57:10.265Z",
  "thresholds": {
   "snapshotStaleMin": 75,
@@ -21,19 +21,19 @@
  "state": "IDLE",
  "stoppedKind": null,
  "caution": true,
- "headline": "Send queue shortage",
+ "headline": "Execution lock held outside any scheduled window",
  "process": null,
  "heartbeats": {
   "exporter": {
-   "lastSuccessAt": "2026-12-23T20:07:52.174Z",
+   "lastSuccessAt": "2026-12-23T20:12:52.127Z",
    "lastError": null,
    "staleAfterMin": 75,
    "note": "Age is judged from this file’s publish time on GitHub Pages"
   },
   "pipeline": {
-   "state": "COMPLETED_TODAY",
+   "state": "LOCK_ANOMALY",
    "lastPreparationAt": "2026-12-23T19:57:02.116Z",
-   "lock": "FREE"
+   "lock": "HELD"
   },
   "dispatch": {
    "state": "GATES_OK",
@@ -121,7 +121,7 @@
    "activity": null,
    "errors": 0,
    "reason": "Last run completed",
-   "items": 5946,
+   "items": 5970,
    "detail": {
     "recent": [
      {
@@ -352,6 +352,16 @@
  "activePathways": [],
  "diagnostics": [
   {
+   "id": "STALE_LOCK",
+   "rank": 70,
+   "severity": "WARNING",
+   "stage": null,
+   "title": "Execution lock held outside any scheduled window",
+   "evidence": [
+    "foundry_execution.lock is held with no preparation or dispatch window active. Not cleared automatically."
+   ]
+  },
+  {
    "id": "QUEUE_SHORTAGE",
    "rank": 55,
    "severity": "WARNING",
@@ -381,7 +391,7 @@
   "sentToday": 50,
   "dailyCap": 50,
   "preparedSnapshots": 36,
-  "total": 5946
+  "total": 5970
  },
  "baselines": {
   "FoundryDailyAudit.js": [

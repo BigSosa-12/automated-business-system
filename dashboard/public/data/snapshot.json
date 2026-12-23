@@ -1,6 +1,6 @@
 {
  "schemaVersion": 1,
- "generatedAt": "2026-12-23T20:07:52.174Z",
+ "generatedAt": "2026-12-23T20:12:52.127Z",
  "sourceAsOf": "2026-12-23T19:57:10.224Z",
  "timezone": "America/New_York",
  "exporter": {
@@ -10,8 +10,10 @@
   "staleAfterMinutes": 75
  },
  "health": {
-  "status": "HEALTHY",
-  "reasons": [],
+  "status": "DEGRADED",
+  "reasons": [
+   "Execution lock: Held outside a scheduled window; possible overlap or stuck run"
+  ],
   "checks": [
    {
     "id": "sqlite_read",
@@ -59,7 +61,7 @@
     "id": "preparation_fresh",
     "label": "Preparation freshness",
     "state": "OK",
-    "detail": "Last prepared 0.2h ago",
+    "detail": "Last prepared 0.3h ago",
     "blocking": false
    },
    {
@@ -72,8 +74,8 @@
    {
     "id": "production_lock",
     "label": "Execution lock",
-    "state": "OK",
-    "detail": "Lock free",
+    "state": "WARN",
+    "detail": "Held outside a scheduled window; possible overlap or stuck run",
     "blocking": false
    },
    {
@@ -108,10 +110,10 @@
   "rule": "BLOCKED: a blocking check fails. UNKNOWN: critical evidence missing. DEGRADED: any warning. HEALTHY: all checks pass."
  },
  "leads": {
-  "total": 5946,
-  "classified": 5946,
+  "total": 5970,
+  "classified": 5970,
   "byQualification": {
-   "QUALIFIED": 2727,
+   "QUALIFIED": 2751,
    "READY": 96,
    "UNRESOLVED": 2880,
    "SUPPRESSED": 243
@@ -129,7 +131,7 @@
    {
     "channel": "EMAIL",
     "verification": "PUBLISHED_OFFICIAL_SITE",
-    "n": 740
+    "n": 764
    },
    {
     "channel": "FORM",
@@ -191,8 +193,8 @@
     "short": "Interior detailing",
     "territory": "BATTLE_CREEK_30MI",
     "target": 300,
-    "total": 58,
-    "qualified": 47,
+    "total": 59,
+    "qualified": 48,
     "ready": 6,
     "readyEmail": 6,
     "readyForm": 0,
@@ -206,8 +208,8 @@
     "short": "Property services",
     "territory": "LOCAL_APPROVED",
     "target": 300,
-    "total": 25,
-    "qualified": 9,
+    "total": 26,
+    "qualified": 10,
     "ready": 9,
     "readyEmail": 9,
     "readyForm": 0,
@@ -221,8 +223,8 @@
     "short": "Website design",
     "territory": "WORLDWIDE",
     "target": 300,
-    "total": 1066,
-    "qualified": 884,
+    "total": 1072,
+    "qualified": 890,
     "ready": 49,
     "readyEmail": 49,
     "readyForm": 0,
@@ -236,8 +238,8 @@
     "short": "Inquiry follow-up",
     "territory": "APPROVED_REMOTE",
     "target": 300,
-    "total": 1292,
-    "qualified": 1238,
+    "total": 1296,
+    "qualified": 1242,
     "ready": 16,
     "readyEmail": 16,
     "readyForm": 0,
@@ -251,8 +253,8 @@
     "short": "Estimate follow-up",
     "territory": "APPROVED_REMOTE",
     "target": 300,
-    "total": 748,
-    "qualified": 645,
+    "total": 760,
+    "qualified": 657,
     "ready": 16,
     "readyEmail": 16,
     "readyForm": 0,
@@ -280,13 +282,13 @@
    {
     "id": "DISCOVERED",
     "label": "Discovered",
-    "count": 5946,
+    "count": 5970,
     "note": "Business identities in the CRM"
    },
    {
     "id": "QUALIFIED",
     "label": "Qualified",
-    "count": 2823,
+    "count": 2847,
     "note": "QUALIFIED + READY classification"
    },
    {
@@ -298,7 +300,7 @@
    {
     "id": "VERIFIED_READY",
     "label": "Evidence-backed email routes",
-    "count": 1154,
+    "count": 1178,
     "note": "Current official-site or provider evidence; delivery is confirmed only after Gmail accepts a send"
    },
    {
@@ -675,7 +677,7 @@
   "reason": null
  },
  "locks": {
-  "production": "FREE",
+  "production": "HELD",
   "protectedWindowNow": false
  },
  "pipeline": [
@@ -708,7 +710,7 @@
    "lastSuccess": "2026-12-23T19:55:54.565Z",
    "durationSec": null,
    "status": "OK",
-   "items": 5946,
+   "items": 5970,
    "errors": 0,
    "note": null
   },
@@ -838,8 +840,8 @@
    },
    {
     "day": "2026-12-23",
-    "new": 58,
-    "cumulative": 5946
+    "new": 82,
+    "cumulative": 5970
    }
   ],
   "emailActivity": [
@@ -1215,7 +1217,7 @@
    "title": "Dispatch blocked · 9:00 AM ET Full cycle",
    "detail": "0 sent, 1 blocker(s). Evidence: GMAIL_API_AND_CRM_PARTIAL.",
    "firstDetected": "2026-12-23T14:17:52.212Z",
-   "lastDetected": "2026-12-23T20:07:52.174Z",
+   "lastDetected": "2026-12-23T20:12:52.127Z",
    "state": "ACTIVE"
   },
   {
@@ -1224,7 +1226,7 @@
    "title": "Dispatch failed · 1:00 PM ET Full cycle",
    "detail": "0 sent, 0 blocker(s). Evidence: TASK_SCHEDULER.",
    "firstDetected": "2026-12-23T19:57:28.110Z",
-   "lastDetected": "2026-12-23T20:07:52.174Z",
+   "lastDetected": "2026-12-23T20:12:52.127Z",
    "state": "ACTIVE"
   },
   {
@@ -1233,7 +1235,16 @@
    "title": "EMAIL-ready inventory critical",
    "detail": "5 campaign(s) under 150 EMAIL-ready: Interior detailing, Property services, Website design, Inquiry follow-up, Estimate follow-up.",
    "firstDetected": "2026-11-04T17:56:36.760Z",
-   "lastDetected": "2026-12-23T20:07:52.174Z",
+   "lastDetected": "2026-12-23T20:12:52.127Z",
+   "state": "ACTIVE"
+  },
+  {
+   "id": "LOCK_OUTSIDE_WINDOW",
+   "severity": "WARNING",
+   "title": "Execution lock held outside a window",
+   "detail": "Possible overlap or a stuck run. Not cleared automatically.",
+   "firstDetected": "2026-12-23T20:12:52.127Z",
+   "lastDetected": "2026-12-23T20:12:52.127Z",
    "state": "ACTIVE"
   },
   {
@@ -1242,7 +1253,7 @@
    "title": "79 locally cleared prospects (provisional)",
    "detail": "Website 38 · Inquiry 14 · Estimate 15 · Property 9 · Detailing 3. Not send-authorized; Gmail history and final identity/dispatch checks still required.",
    "firstDetected": "2026-12-23T14:55:32.411Z",
-   "lastDetected": "2026-12-23T20:07:52.174Z",
+   "lastDetected": "2026-12-23T20:12:52.127Z",
    "state": "ACTIVE"
   },
   {
@@ -1251,7 +1262,7 @@
    "title": "Recovery report · 2026-12-19",
    "detail": "0 cold emails accepted; 2 inbound quote replies recorded; 10 prior-contact routes excluded. Separate from routine dispatch.",
    "firstDetected": "2026-12-19T19:53:56.857Z",
-   "lastDetected": "2026-12-23T20:07:52.174Z",
+   "lastDetected": "2026-12-23T20:12:52.127Z",
    "state": "ACTIVE"
   },
   {
@@ -1260,7 +1271,7 @@
    "title": "Recovery repairs verified",
    "detail": "4 engine modules repaired: refill exclusion, website candidate eligibility, audit accuracy, official-site discovery. 34 tests passed, 0 failed. Fixture inventory is not live.",
    "firstDetected": "2026-12-19T19:53:56.857Z",
-   "lastDetected": "2026-12-23T20:07:52.174Z",
+   "lastDetected": "2026-12-23T20:12:52.127Z",
    "state": "ACTIVE"
   },
   {
@@ -1269,7 +1280,7 @@
    "title": "One-time recovery batch result",
    "detail": "50 accepted Gmail receipts matched to the CRM count today; status COMPLETE. Separate from the three scheduled cycles.",
    "firstDetected": "2026-12-23T19:11:21.508Z",
-   "lastDetected": "2026-12-23T20:07:52.174Z",
+   "lastDetected": "2026-12-23T20:12:52.127Z",
    "state": "ACTIVE"
   },
   {
@@ -1278,7 +1289,7 @@
    "title": "Daily limit reached",
    "detail": "50/50 confirmed sends today.",
    "firstDetected": "2026-12-23T19:11:21.508Z",
-   "lastDetected": "2026-12-23T20:07:52.174Z",
+   "lastDetected": "2026-12-23T20:12:52.127Z",
    "state": "ACTIVE"
   }
  ],
@@ -1595,11 +1606,11 @@
    },
    {
     "day": "2026-12-23",
-    "total": 5946,
-    "qualified": 2823,
+    "total": 5970,
+    "qualified": 2847,
     "ready": 96,
     "sent": 50,
-    "health": "HEALTHY",
+    "health": "DEGRADED",
     "windows": {
      "completed": 0,
      "failed": 1,
@@ -1659,7 +1670,7 @@
    {
     "id": "all_classified",
     "ok": true,
-    "detail": "5946 of 5946 businesses classified"
+    "detail": "5970 of 5970 businesses classified"
    }
   ],
   "sources": [

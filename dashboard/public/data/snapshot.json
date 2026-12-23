@@ -1,7 +1,7 @@
 {
  "schemaVersion": 1,
- "generatedAt": "2026-12-23T15:12:51.886Z",
- "sourceAsOf": "2026-12-23T15:02:48.814Z",
+ "generatedAt": "2026-12-23T15:17:52.233Z",
+ "sourceAsOf": "2026-12-23T15:16:42.995Z",
  "timezone": "America/New_York",
  "exporter": {
   "version": "1.0.0",
@@ -15,6 +15,8 @@
    "Gmail authorization: Configuration / authorization incomplete; sender is gated",
    "Daily quality audit: SENT_HISTORY_NOT_RECONCILED_WITH_GMAIL",
    "Gmail ↔ CRM ledger reconciliation: Historical Gmail sends not reconciled; zero local sends is not proof of zero sent",
+   "Dispatch schedule (3 windows): Windows 9:00 AM ET · 1:00 PM ET · 5:00 PM ET",
+   "Execution lock: Held outside a scheduled window; possible overlap or stuck run",
    "READY vs handoff export: CRM 10 · exported 0 · confirmed since export 0"
   ],
   "checks": [
@@ -64,21 +66,21 @@
     "id": "preparation_fresh",
     "label": "Preparation freshness",
     "state": "OK",
-    "detail": "Last prepared 17.2h ago",
+    "detail": "Last prepared 17.3h ago",
     "blocking": false
    },
    {
     "id": "dispatch_controls",
     "label": "Dispatch schedule (3 windows)",
-    "state": "OK",
+    "state": "WARN",
     "detail": "Windows 9:00 AM ET · 1:00 PM ET · 5:00 PM ET",
     "blocking": false
    },
    {
     "id": "production_lock",
     "label": "Execution lock",
-    "state": "OK",
-    "detail": "Lock free",
+    "state": "WARN",
+    "detail": "Held outside a scheduled window; possible overlap or stuck run",
     "blocking": false
    },
    {
@@ -593,7 +595,7 @@
   {
    "name": "BattleCreek_Prospect_Foundry_Controller",
    "mode": "Prepare",
-   "enabled": true,
+   "enabled": false,
    "times": [
     "8:00 AM ET",
     "12:00 PM ET",
@@ -605,8 +607,44 @@
    "taskStatus": null
   },
   {
+   "name": "BattleCreek_Prospect_Foundry_Discovery_10AM",
+   "mode": "Prepare",
+   "enabled": false,
+   "times": [
+    "10:00 AM ET"
+   ],
+   "lastRun": null,
+   "lastResult": null,
+   "nextRun": null,
+   "taskStatus": null
+  },
+  {
+   "name": "BattleCreek_Prospect_Foundry_Discovery_2PM",
+   "mode": "Prepare",
+   "enabled": false,
+   "times": [
+    "2:00 PM ET"
+   ],
+   "lastRun": null,
+   "lastResult": null,
+   "nextRun": null,
+   "taskStatus": null
+  },
+  {
+   "name": "BattleCreek_Prospect_Foundry_Discovery_6PM",
+   "mode": "Prepare",
+   "enabled": false,
+   "times": [
+    "6:00 PM ET"
+   ],
+   "lastRun": null,
+   "lastResult": null,
+   "nextRun": null,
+   "taskStatus": null
+  },
+  {
    "name": "BattleCreek_Prospect_Foundry_Dispatch",
-   "mode": "Dispatch",
+   "mode": null,
    "enabled": true,
    "times": [
     "9:00 AM ET",
@@ -629,6 +667,18 @@
    "lastResult": null,
    "nextRun": null,
    "taskStatus": null
+  },
+  {
+   "name": "ProspectFoundry_Held_Reply_Review",
+   "mode": null,
+   "enabled": false,
+   "times": [
+    "5:25 PM ET"
+   ],
+   "lastRun": null,
+   "lastResult": null,
+   "nextRun": null,
+   "taskStatus": null
   }
  ],
  "schedulerEvidence": {
@@ -636,7 +686,7 @@
   "reason": "ETIMEDOUT"
  },
  "locks": {
-  "production": "FREE",
+  "production": "HELD",
   "protectedWindowNow": false
  },
  "pipeline": [
@@ -687,7 +737,7 @@
   {
    "id": "RECONCILIATION",
    "label": "Reconciliation",
-   "lastRun": "2026-12-23T13:00:11.089Z",
+   "lastRun": "2026-12-23T15:16:42.995Z",
    "lastSuccess": null,
    "durationSec": null,
    "status": "DEGRADED",
@@ -1171,7 +1221,7 @@
    "title": "Gmail authorization missing",
    "detail": "Sending is gated until both Gmail accounts are authorized and history is reconciled.",
    "firstDetected": "2026-12-23T15:02:52.648Z",
-   "lastDetected": "2026-12-23T15:12:51.886Z",
+   "lastDetected": "2026-12-23T15:17:52.233Z",
    "state": "ACTIVE"
   },
   {
@@ -1180,7 +1230,7 @@
    "title": "Dispatch history gate blocked",
    "detail": "Reconcile both Gmail histories before any cold outreach. READY routes are candidate routes, not approved recipients.",
    "firstDetected": "2026-12-19T19:53:56.857Z",
-   "lastDetected": "2026-12-23T15:12:51.886Z",
+   "lastDetected": "2026-12-23T15:17:52.233Z",
    "state": "ACTIVE"
   },
   {
@@ -1189,7 +1239,7 @@
    "title": "Dispatch blocked · 9:00 AM ET Dispatch",
    "detail": "0 sent, 1 blocker(s). Evidence: GMAIL_API_AND_CRM_PARTIAL.",
    "firstDetected": "2026-12-23T14:17:52.212Z",
-   "lastDetected": "2026-12-23T15:12:51.886Z",
+   "lastDetected": "2026-12-23T15:17:52.233Z",
    "state": "ACTIVE"
   },
   {
@@ -1198,7 +1248,7 @@
    "title": "Zero send-eligible email routes",
    "detail": "10 candidate READY routes; 0 final send-eligible routes in the latest audit.",
    "firstDetected": "2026-12-19T19:53:56.857Z",
-   "lastDetected": "2026-12-23T15:12:51.886Z",
+   "lastDetected": "2026-12-23T15:17:52.233Z",
    "state": "ACTIVE"
   },
   {
@@ -1207,7 +1257,7 @@
    "title": "Daily audit failing",
    "detail": "sent history not reconciled with gmail",
    "firstDetected": "2026-12-19T19:50:15.332Z",
-   "lastDetected": "2026-12-23T15:12:51.886Z",
+   "lastDetected": "2026-12-23T15:17:52.233Z",
    "state": "ACTIVE"
   },
   {
@@ -1216,7 +1266,16 @@
    "title": "EMAIL-ready inventory critical",
    "detail": "5 campaign(s) under 150 EMAIL-ready: Interior detailing, Property services, Website design, Inquiry follow-up, Estimate follow-up.",
    "firstDetected": "2026-11-04T17:56:36.760Z",
-   "lastDetected": "2026-12-23T15:12:51.886Z",
+   "lastDetected": "2026-12-23T15:17:52.233Z",
+   "state": "ACTIVE"
+  },
+  {
+   "id": "LOCK_OUTSIDE_WINDOW",
+   "severity": "WARNING",
+   "title": "Execution lock held outside a window",
+   "detail": "Possible overlap or a stuck run. Not cleared automatically.",
+   "firstDetected": "2026-12-23T15:17:52.233Z",
+   "lastDetected": "2026-12-23T15:17:52.233Z",
    "state": "ACTIVE"
   },
   {
@@ -1225,7 +1284,7 @@
    "title": "CRM / handoff mismatch",
    "detail": "READY count differs from the latest handoff export.",
    "firstDetected": "2026-12-19T19:50:15.332Z",
-   "lastDetected": "2026-12-23T15:12:51.886Z",
+   "lastDetected": "2026-12-23T15:17:52.233Z",
    "state": "ACTIVE"
   },
   {
@@ -1234,7 +1293,7 @@
    "title": "91 locally cleared prospects (provisional)",
    "detail": "Website 90 · Inquiry 0 · Estimate 1 · Property 0 · Detailing 0. Not send-authorized; Gmail history and final identity/dispatch checks still required.",
    "firstDetected": "2026-12-23T14:55:32.411Z",
-   "lastDetected": "2026-12-23T15:12:51.886Z",
+   "lastDetected": "2026-12-23T15:17:52.233Z",
    "state": "ACTIVE"
   },
   {
@@ -1243,7 +1302,7 @@
    "title": "Recovery report · 2026-12-19",
    "detail": "0 cold emails accepted; 2 inbound quote replies recorded; 10 prior-contact routes excluded. Separate from routine dispatch.",
    "firstDetected": "2026-12-19T19:53:56.857Z",
-   "lastDetected": "2026-12-23T15:12:51.886Z",
+   "lastDetected": "2026-12-23T15:17:52.233Z",
    "state": "ACTIVE"
   },
   {
@@ -1252,7 +1311,7 @@
    "title": "Recovery repairs verified",
    "detail": "4 engine modules repaired: refill exclusion, website candidate eligibility, audit accuracy, official-site discovery. 34 tests passed, 0 failed. Fixture inventory is not live.",
    "firstDetected": "2026-12-19T19:53:56.857Z",
-   "lastDetected": "2026-12-23T15:12:51.886Z",
+   "lastDetected": "2026-12-23T15:17:52.233Z",
    "state": "ACTIVE"
   }
  ],
@@ -1705,7 +1764,7 @@
    {
     "name": "suppression_reconcile_report",
     "present": true,
-    "asOf": "2026-12-23T13:00:11.089Z"
+    "asOf": "2026-12-23T15:16:42.995Z"
    },
    {
     "name": "foundry_gmail_reconcile_report",

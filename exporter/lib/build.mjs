@@ -117,6 +117,14 @@ export function buildSnapshot(ctx) {
   const verifiedFifty = readJson(dir, 'foundry_post_dispatch_50_report.json');
   if (verifiedFifty.ok && verifiedFifty.data?.status === 'PASS' && verifiedFifty.data?.day === today && verifiedFifty.data?.slot?.startsWith(today + 'T') && verifiedFifty.data?.confirmed === 50 && verifiedFifty.data?.gmail_receipts === 50 && verifiedFifty.data?.crm_records === 50 && verifiedFifty.data?.suppressed === 50 && verifiedFifty.data?.excluded_from_ready === 50) safeArchives.push({slot: verifiedFifty.data.slot, at: verifiedFifty.data.at, status: 'COMPLETE', confirmed: 50});
   const crmSendsToday = new Set((db?.outreachSends ?? []).filter((e) => { const at = parseDbTime(e.at); return at && etDay(at) === today; }).map((e) => e.id).filter(Boolean)).size;
+  const recoveryMarker=readJson(dir,'foundry_recovery_'+today.replaceAll('-','')+'.json').data;
+  const recoverySlot=typeof recoveryMarker?.slot==='string'&&recoveryMarker.slot.startsWith(today+'T')&&/T\d{2}:\d{2}$/.test(recoveryMarker.slot)?recoveryMarker.slot:null;
+  const recoveryCycle=recoverySlot?readJson(dir,'foundry_cycle_'+recoverySlot.replace(/[^0-9]/g,'')+'.json').data:null;
+  const recoveryValid=recoveryCycle?.mode==='Recovery'&&recoveryCycle?.slot===recoverySlot&&recoveryCycle?.run_id===recoveryMarker?.run_id&&recoveryMarker?.max_daily===50;
+  const recoveryStart=recoveryValid?parseTime(recoveryCycle.started_at):null;
+  const recoveryActive=!!(recoveryValid&&recoveryMarker.status==='STARTED'&&recoveryCycle.status==='RUNNING'&&recoveryStart&&now>=recoveryStart&&now-recoveryStart<50*60000&&lock.state==='HELD');
+  const recoverySend=recoveryValid?safeArchives.find(r=>r.slot===recoverySlot&&r.snapshot_id&&r.snapshot_id===recoveryCycle.snapshot_id):null;
+  const recoveryResult=recoverySend&&Number.isInteger(recoverySend.confirmed)&&recoverySend.confirmed>=0&&recoverySend.confirmed<=crmSendsToday?recoverySend:null;
   const safeConfirmed = safeReport?.status === 'COMPLETE' && Number.isInteger(safeReport.confirmed) && safeReport.confirmed > 0 && safeAt && etDay(safeAt) === today && crmSendsToday >= safeReport.confirmed;
   const safePartial = safeReport?.status === 'BLOCKED' && Number.isInteger(safeReport.confirmed) && safeReport.confirmed > 0 && safeAt && etDay(safeAt) === today && crmSendsToday >= safeReport.confirmed;
   const taskFor = (mode, min) => scheduler?.tasks?.find((tk) => tk.name.replaceAll('_',' ') === defs.find((d) => d.mode === mode && d.minutes.includes(min))?.name?.replaceAll('_',' '));
@@ -157,7 +165,8 @@ export function buildSnapshot(ctx) {
     blockers: (lastReport.r.data.blockers ?? []).slice(0, 4).map((b) => scrub(b, 200)),
   } : null;
   const safeDispatch = safeConfirmed ? { at: toIso(safeAt), runId: 'foundry_safe_dispatch', sent: safeReport.confirmed, state: 'COMPLETED', blockers: [] } : safePartial ? { at: toIso(safeAt), runId: 'foundry_safe_dispatch', sent: safeReport.confirmed, state: 'FAILED', blockers: ['Gmail send stopped after partial acceptance'] } : null;
-  const lastDispatch = safeDispatch && (!legacyDispatch || safeDispatch.at >= legacyDispatch.at) ? safeDispatch : legacyDispatch;
+  const recoveryDispatch=recoveryResult?.confirmed>0?{at:toIso(parseTime(recoveryResult.at)),runId:'foundry_recovery',sent:recoveryResult.confirmed,state:recoveryResult.status==='COMPLETE'?'COMPLETED':'FAILED',blockers:recoveryResult.status==='COMPLETE'?[]:['Recovery dispatch stopped after partial acceptance']}:null;
+  const lastDispatch=[safeDispatch,legacyDispatch,recoveryDispatch].filter(Boolean).sort((a,b)=>String(a.at).localeCompare(String(b.at))).at(-1)??null;
 
   // ---- replies ---------------------------------------------------------------------------------
   const CLASSES = ['POSITIVE', 'QUESTION', 'NOT_NOW', 'DECLINE', 'STOP', 'AUTO_REPLY', 'BOUNCE', 'UNKNOWN'];
@@ -210,7 +219,7 @@ export function buildSnapshot(ctx) {
   add('preparation_fresh', 'Preparation freshness', prepAt ? (prepAge <= 26 ? 'OK' : 'WARN') : 'UNKNOWN', prepAt ? `Last prepared ${prepAge.toFixed(1)}h ago` : 'No preparation report');
   const sched3 = defs.some((d) => d.mode === scheduleMode && d.minutes.slice().sort((a,b)=>a-b).join(',') === DEFAULT_DISPATCH_MINUTES.join(','));
   add('dispatch_controls', unified?'Unified outreach (3 full cycles)':'Dispatch schedule (3 windows)', defs.length ? (sched3 ? 'OK' : 'WARN') : 'UNKNOWN', defs.length ? `Windows ${slots.map(fmtHm).join(' · ')}` : 'Task definitions not found');
-  const lockExpected = inProtectedWindow(now, slots, windowMinutes) || (!unified&&[480,720,960].some(start => nowMin >= start && nowMin < start+25));
+  const lockExpected = recoveryActive || inProtectedWindow(now, slots, windowMinutes) || (!unified&&[480,720,960].some(start => nowMin >= start && nowMin < start+25));
   add('production_lock', 'Execution lock', lock.state === 'HELD' && !lockExpected ? 'WARN' : lock.state === 'UNKNOWN' ? 'UNKNOWN' : 'OK', lock.state === 'HELD' ? (lockExpected ? 'Held by an active run' : 'Held outside a scheduled window; possible overlap or stuck run') : `Lock ${lock.state.toLowerCase()}`);
   add('duplicate_risk', 'One READY campaign per business', db ? (db.readyMultiService ? 'WARN' : 'OK') : 'UNKNOWN', db ? `${db.readyMultiService} business(es) READY in more than one campaign` : 'Unavailable');
   add('suppression_integrity', 'Suppression integrity', db ? (db.readySuppressed ? 'FAIL' : 'OK') : 'UNKNOWN', db ? `${db.readySuppressed} suppressed contact(s) in READY routes` : 'Unavailable', true);
@@ -249,8 +258,11 @@ export function buildSnapshot(ctx) {
     if (Array.isArray(recovery.repairs) && Number.isSafeInteger(fix?.existing_regression_tests_passed) && Number.isSafeInteger(fix?.existing_regression_tests_failed)) A('SATURDAY_RECOVERY_REPAIRS', 'INFO', 'Recovery repairs verified', `${recovery.repairs.length} engine modules repaired: refill exclusion, website candidate eligibility, audit accuracy, official-site discovery. ${fix.existing_regression_tests_passed} tests passed, ${fix.existing_regression_tests_failed} failed. Fixture inventory is not live.`);
   }
   if (db?.readySuppressed) A('SUPPRESSED_IN_READY', 'CRITICAL', 'Suppressed contacts in READY routes', `${db.readySuppressed} suppressed contact(s) appear in READY.`);
+  if(recoveryActive) A('ONE_TIME_RECOVERY_ACTIVE','INFO','Authorized recovery cycle running','A missed scheduled run is being recovered with the normal 50-total daily cap and live Gmail/CRM checks. Not a recurring send window.');
+  if(recoveryResult) A('ONE_TIME_RECOVERY_RESULT',recoveryResult.status==='COMPLETE'?'INFO':'WARNING','One-time recovery batch result',String(recoveryResult.confirmed)+' accepted Gmail receipts matched to the CRM count today; status '+recoveryResult.status+'. Separate from the three scheduled cycles.');
+  else if(recoveryValid&&recoveryCycle.status==='BLOCKED') A('ONE_TIME_RECOVERY_BLOCKED','WARNING','One-time recovery blocked','Recovery did not produce a verified send report. Inspect the local cycle audit.');
   const todayBlocked = windows.filter((w) => ['BLOCKED', 'FAILED', 'MISSED'].includes(w.state));
-  const latestCleanSuccess = windows.filter((w) => w.state === 'COMPLETED' && w.sent > 0 && !w.errors).map((w) => w.scheduledAt).sort().at(-1);
+  const latestCleanSuccess = [...windows.filter((w) => w.state === 'COMPLETED' && w.sent > 0 && !w.errors).map((w) => w.scheduledAt),...(recoveryDispatch?.state==='COMPLETED'?[recoveryDispatch.at]:[])].sort().at(-1);
   const futureReady = !gmailBlocked && !historyExplicitlyBlocked && safety?.status === 'PASS' && defs.some((d) => d.mode === scheduleMode && d.enabled) && windows.some((w) => w.state === 'SCHEDULED' && w.scheduledAt > toIso(now));
   for (const w of todayBlocked) A(`DISPATCH_${w.state}_${w.id}`, (latestCleanSuccess && w.scheduledAt < latestCleanSuccess) || futureReady ? 'WARNING' : 'CRITICAL', `Dispatch ${w.state.toLowerCase()} · ${w.label}`, `${w.sent ?? 0} sent, ${w.errors ?? 0} blocker(s). Evidence: ${w.evidence}.`);
   if (db && (db.preparedSnapshots ?? 0) === 0 && (db.queueRows ?? 0) === 0) A('QUEUE_SNAPSHOT_EMPTY', 'WARNING', 'No prepared send queue', 'No immutable send snapshot or queued messages exist yet.');
@@ -340,7 +352,7 @@ export function buildSnapshot(ctx) {
     dataQuality: {
       availability: {
         leads: { state: db ? 'AVAILABLE' : 'UNAVAILABLE', note: db ? 'SQLite authoritative' : 'SQLite read failed' },
-        sends: { state: 'PARTIAL', note: 'Ledger CSV + CRM events; Gmail reconciliation incomplete' },
+        sends: { state: 'PARTIAL', note: historyUnreconciled?'Ledger CSV + CRM events; Gmail reconciliation incomplete':'Gmail histories reconciled; confirmed API receipts and CRM events, not inbox delivery' },
         deliveries: { state: 'NOT_TRACKED', note: 'No inbox-delivery evidence; only Gmail API acceptance' },
         replies: { state: replyCoverage === 'UNKNOWN' ? 'UNAVAILABLE' : 'PARTIAL', note: 'Reply coverage ' + replyCoverage.toLowerCase() },
         conversions: { state: 'NOT_TRACKED', note: 'No confirmed conversion events' },
@@ -351,7 +363,7 @@ export function buildSnapshot(ctx) {
       sources: names.map((n) => ({ name: n, present: src[n].ok, asOf: toIso(t(n)) })),
     },
   };
-  if (ctx.collect) Object.assign(ctx.collect, { db, dbError, lock, slots, defs, runReports, gmailBlocked, historyExplicitlyBlocked, auditFailures, replyCoverage, historyUnreconciled, windows, checks, src, lastDispatch, prepAt });
+  if (ctx.collect) Object.assign(ctx.collect, { db, dbError, lock, slots, defs, runReports, gmailBlocked, historyExplicitlyBlocked, auditFailures, replyCoverage, historyUnreconciled, windows, checks, src, lastDispatch, prepAt, recoveryActive, recoveryStart, recoveryDispatch });
   return snapshot;
 }
 

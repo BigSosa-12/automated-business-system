@@ -32,7 +32,7 @@ export function readSafetyLog(dir) {
   try { txt = fs.readFileSync(path.join(dir, 'foundry_safety.log'), 'utf8'); } catch { return []; }
   const out = [];
   for (const line of txt.split(/\r?\n/)) {
-    const m = /^(\d{4}-\d{2}-\d{2}T[\d:.]+Z?)\s+(Prepare|Dispatch|Audit|Cycle|Diagnostic)\s+(.*)$/.exec(line.trim());
+    const m = /^(\d{4}-\d{2}-\d{2}T[\d:.]+Z?)\s+(Prepare|Dispatch|Audit|Cycle|Diagnostic|Recovery)\s+(.*)$/.exec(line.trim());
     if (!m) continue;
     const at = new Date(m[1].replace(/(\.\d{3})\d+/, '$1'));
     if (Number.isNaN(at.getTime())) continue;
@@ -50,7 +50,7 @@ export function buildEngine({ now, snap, c, dir, prevEngine, exporterRun, thresh
   const log = readSafetyLog(dir);
   const pipe = Object.fromEntries(snap.pipeline.map((p) => [p.id, p]));
   const db = c.db, lock = c.lock, gmailBlocked = c.gmailBlocked;
-  const unified=c.defs.some(d=>d.mode==='Cycle'&&d.enabled);const scheduleMode=unified?'Cycle':'Dispatch';const cycleDeadline=unified?50:T.dispatchDeadlineMin; const latestCleanSuccess = c.windows.filter((w) => w.state === 'COMPLETED' && w.sent > 0 && !w.errors).map((w) => w.scheduledAt).sort().at(-1);
+  const unified=c.defs.some(d=>d.mode==='Cycle'&&d.enabled);const scheduleMode=unified?'Cycle':'Dispatch';const cycleDeadline=unified?50:T.dispatchDeadlineMin; const latestCleanSuccess = [...c.windows.filter((w) => w.state === 'COMPLETED' && w.sent > 0 && !w.errors).map((w) => w.scheduledAt),...(c.recoveryDispatch?.state==='COMPLETED'?[c.recoveryDispatch.at]:[])].sort().at(-1);
   const futureReady = !gmailBlocked && !c.historyExplicitlyBlocked && c.src.foundry_safety_audit.data?.status === 'PASS' &&
     c.defs.some((d) => d.mode === scheduleMode && d.enabled) &&
     c.windows.some((w) => w.state === 'SCHEDULED' && w.scheduledAt > nowIso);
@@ -77,10 +77,10 @@ export function buildEngine({ now, snap, c, dir, prevEngine, exporterRun, thresh
   const prepStart = unified?undefined:(c.defs.find(d=>d.mode==='Prepare')?.minutes ?? [480,720,960]).find(m=>nowMin>=m && nowMin<m+T.prepDeadlineMin+5);
   const inPrep = prepStart != null;
   const slot = c.slots.find((s) => nowMin >= s && nowMin < s + cycleDeadline + (unified?0:5));
-  const running = lock.state === 'HELD' && (inPrep || slot != null);
-  const mode = running ? (slot != null ? scheduleMode : 'Prepare') : null;
-  const windowStartMin = running ? (slot ?? prepStart) : null;
-  const deadlineMin = running ? (slot != null ? slot + cycleDeadline : prepStart + T.prepDeadlineMin) : null;
+  const running = lock.state === 'HELD' && (inPrep || slot != null || c.recoveryActive);
+  const mode = running ? (c.recoveryActive?'Recovery':slot != null ? scheduleMode : 'Prepare') : null;
+  const windowStartMin = running ? (c.recoveryActive?etMinutes(c.recoveryStart):slot ?? prepStart) : null;
+  const deadlineMin = running ? (c.recoveryActive?windowStartMin+50:slot != null ? slot + cycleDeadline : prepStart + T.prepDeadlineMin) : null;
   const runLog = running ? log.filter((l) => etDay(l.at) === day && l.mode === mode && etMinutes(l.at) >= windowStartMin - 1) : [];
   const lastStep = [...runLog].reverse().find((l) => l.kind === 'STEP');
   const startedLowerBound = runLog[0]?.at ?? etWallToUtc(day, windowStartMin ?? 0);
@@ -113,7 +113,7 @@ export function buildEngine({ now, snap, c, dir, prevEngine, exporterRun, thresh
     if (st.id === 'VERIFICATION' && p?.status === 'FAILED') reason = `Audit failing: ${(c.auditFailures[0] ?? 'see audit').toLowerCase().replace(/_/g, ' ')}`;
     const active = activeStage === st.id;
     let activity = null;
-    if (active) { state = overdue ? 'SLOW' : 'ACTIVE'; activity = `${mode === 'Cycle'?'Full outreach cycle':mode === 'Dispatch' ? 'Dispatch window' : 'Preparation run'} holds the execution lock`; reason = overdue ? `Run exceeded its ${mode === 'Cycle'?cycleDeadline:mode === 'Dispatch' ? T.dispatchDeadlineMin : T.prepDeadlineMin}-minute limit` : reason; }
+    if (active) { state = overdue ? 'SLOW' : 'ACTIVE'; activity = `${mode === 'Recovery'?'Authorized recovery cycle':mode === 'Cycle'?'Full outreach cycle':mode === 'Dispatch' ? 'Dispatch window' : 'Preparation run'} holds the execution lock`; reason = overdue ? `Run exceeded its ${mode === 'Recovery'?50:mode === 'Cycle'?cycleDeadline:mode === 'Dispatch' ? T.dispatchDeadlineMin : T.prepDeadlineMin}-minute limit` : reason; }
     const recent = [...steps.slice(-5).map((l) => ({ at: toIso(l.at), text: `${l.file} ${l.exit === 0 ? 'completed' : `exit ${l.exit ?? '?'}`}`, ok: l.exit === 0 })),
       ...(p?.lastRun ? [{ at: p.lastRun, text: `Report written (${p.status.toLowerCase()})`, ok: p.status === 'OK' }] : [])].sort((a, b) => b.at.localeCompare(a.at)).slice(0, 6);
     const base = steps.length ? baselines[steps.at(-1).file] : null;

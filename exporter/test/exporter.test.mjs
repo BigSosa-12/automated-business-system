@@ -368,3 +368,27 @@ test('unified cycle protected range lasts until fifty minutes after start',()=>{
  assert.equal(inProtectedWindow(at(9,49),undefined,50),true);
  assert.equal(inProtectedWindow(at(9,50),undefined,50),false);
 });
+
+test('authorized recovery is reported independently from the three scheduled cycles',()=>{
+ const slot='2026-11-04T14:02',run='recovery-test',snapshot='frozen-test';
+ const dir=fixture({gmailBlocked:false,confirmedDbSends:3,reports:{
+  'foundry_recovery_20261104.json':{slot,run_id:run,status:'FINISHED',max_daily:50},
+  'foundry_cycle_202611041402.json':{slot,mode:'Recovery',run_id:run,snapshot_id:snapshot,status:'COMPLETE_SENT',started_at:'2026-11-04T19:02:00Z',confirmed:3},
+  'foundry_safe_dispatch_202611041402.json':{slot,snapshot_id:snapshot,at:'2026-11-04T22:05:00Z',confirmed:3,status:'COMPLETE'},
+  'foundry_safe_dispatch_report.json':{at:'2026-11-04T22:45:00Z',status:'SKIPPED_SLOT_CAP',confirmed:0}
+ }});
+ const s=build(dir,new Date('2026-11-04T23:00:00Z'));
+ assert.deepEqual(validateSnapshot(s),[]);assert.equal(s.outreach.windows.length,3);
+ assert.ok(s.alerts.some(a=>a.id==='ONE_TIME_RECOVERY_RESULT'&&a.detail.includes('3 accepted Gmail receipts')));
+ assertPublicSafe(s);
+});
+test('recovery does not claim receipt evidence without matching CRM count',()=>{
+ const slot='2026-11-04T14:02',run='recovery-test',snapshot='frozen-test';
+ const dir=fixture({gmailBlocked:false,reports:{
+  'foundry_recovery_20261104.json':{slot,run_id:run,status:'FINISHED',max_daily:50},
+  'foundry_cycle_202611041402.json':{slot,mode:'Recovery',run_id:run,snapshot_id:snapshot,status:'COMPLETE_SENT',started_at:'2026-11-04T19:02:00Z',confirmed:3},
+  'foundry_safe_dispatch_202611041402.json':{slot,snapshot_id:snapshot,at:'2026-11-04T19:05:00Z',confirmed:3,status:'COMPLETE'}
+ }});
+ const s=build(dir,new Date('2026-11-04T20:00:00Z'));
+ assert.equal(s.alerts.some(a=>a.id==='ONE_TIME_RECOVERY_RESULT'),false);
+});

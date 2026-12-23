@@ -1,6 +1,6 @@
 {
  "schemaVersion": 1,
- "generatedAt": "2026-12-23T15:22:51.847Z",
+ "generatedAt": "2026-12-23T15:28:24.315Z",
  "lastLogAt": "2026-12-23T15:20:50.267Z",
  "thresholds": {
   "snapshotStaleMin": 75,
@@ -18,14 +18,14 @@
   "slowMinExtraSec": 30,
   "minBaselineSamples": 5
  },
- "state": "SLOW",
+ "state": "IDLE",
  "stoppedKind": null,
- "caution": false,
- "headline": "Step slower than its baseline",
+ "caution": true,
+ "headline": "Send queue shortage",
  "process": null,
  "heartbeats": {
   "exporter": {
-   "lastSuccessAt": "2026-12-23T15:22:51.847Z",
+   "lastSuccessAt": "2026-12-23T15:28:24.315Z",
    "lastError": null,
    "staleAfterMin": 75,
    "note": "Age is judged from this file’s publish time on GitHub Pages"
@@ -351,16 +351,6 @@
  ],
  "activePathways": [],
  "diagnostics": [
-  {
-   "id": "SLOW_VS_BASELINE",
-   "rank": 72,
-   "severity": "WARNING",
-   "title": "Step slower than its baseline",
-   "evidence": [
-    "FoundryGmailReconcile.js: 109s vs median 15s (30 samples, threshold 2×)",
-    "FoundryAuditReadyIdentity.js: 45s vs median 2s (29 samples, threshold 2×)"
-   ]
-  },
   {
    "id": "QUEUE_SHORTAGE",
    "rank": 55,

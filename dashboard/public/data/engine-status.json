@@ -1,6 +1,6 @@
 {
  "schemaVersion": 1,
- "generatedAt": "2026-12-23T20:22:52.867Z",
+ "generatedAt": "2026-12-23T20:25:24.188Z",
  "lastLogAt": "2026-12-23T19:57:10.265Z",
  "thresholds": {
   "snapshotStaleMin": 75,
@@ -21,19 +21,19 @@
  "state": "IDLE",
  "stoppedKind": null,
  "caution": true,
- "headline": "Execution lock held outside any scheduled window",
+ "headline": "Send queue shortage",
  "process": null,
  "heartbeats": {
   "exporter": {
-   "lastSuccessAt": "2026-12-23T20:22:52.867Z",
+   "lastSuccessAt": "2026-12-23T20:25:24.188Z",
    "lastError": null,
    "staleAfterMin": 75,
    "note": "Age is judged from this file’s publish time on GitHub Pages"
   },
   "pipeline": {
-   "state": "LOCK_ANOMALY",
-   "lastPreparationAt": "2026-12-23T20:21:42.265Z",
-   "lock": "HELD"
+   "state": "COMPLETED_TODAY",
+   "lastPreparationAt": "2026-12-23T20:24:13.811Z",
+   "lock": "FREE"
   },
   "dispatch": {
    "state": "GATES_OK",
@@ -51,7 +51,7 @@
     {
      "id": "MIDDAY",
      "label": "1:00 PM ET Full cycle",
-     "state": "UNKNOWN"
+     "state": "FAILED"
     },
     {
      "id": "AFTERNOON",
@@ -117,15 +117,15 @@
    "id": "CLASSIFICATION",
    "label": "Classification",
    "state": "OK",
-   "lastSuccess": "2026-12-23T20:20:55.323Z",
+   "lastSuccess": "2026-12-23T20:23:23.213Z",
    "activity": null,
    "errors": 0,
    "reason": "Last run completed",
-   "items": 6137,
+   "items": 6151,
    "detail": {
     "recent": [
      {
-      "at": "2026-12-23T20:20:55.323Z",
+      "at": "2026-12-23T20:23:23.213Z",
       "text": "Report written (ok)",
       "ok": true
      },
@@ -164,15 +164,15 @@
    "id": "VERIFICATION",
    "label": "Verification",
    "state": "OK",
-   "lastSuccess": "2026-12-23T20:21:46.103Z",
+   "lastSuccess": "2026-12-23T20:24:17.418Z",
    "activity": null,
    "errors": 0,
    "reason": "Last run completed",
-   "items": 267,
+   "items": 308,
    "detail": {
     "recent": [
      {
-      "at": "2026-12-23T20:21:46.103Z",
+      "at": "2026-12-23T20:24:17.418Z",
       "text": "Report written (ok)",
       "ok": true
      },
@@ -211,15 +211,15 @@
    "id": "QUEUE_PREPARATION",
    "label": "Queue Prep",
    "state": "OK",
-   "lastSuccess": "2026-12-23T20:21:42.265Z",
+   "lastSuccess": "2026-12-23T20:24:13.811Z",
    "activity": null,
    "errors": 0,
    "reason": "Last run completed",
-   "items": 250,
+   "items": 291,
    "detail": {
     "recent": [
      {
-      "at": "2026-12-23T20:21:42.265Z",
+      "at": "2026-12-23T20:24:13.811Z",
       "text": "Report written (ok)",
       "ok": true
      },
@@ -352,27 +352,17 @@
  "activePathways": [],
  "diagnostics": [
   {
-   "id": "STALE_LOCK",
-   "rank": 70,
-   "severity": "WARNING",
-   "stage": null,
-   "title": "Execution lock held outside any scheduled window",
-   "evidence": [
-    "foundry_execution.lock is held with no preparation or dispatch window active. Not cleared automatically."
-   ]
-  },
-  {
    "id": "QUEUE_SHORTAGE",
    "rank": 55,
    "severity": "WARNING",
    "stage": "QUEUE_PREPARATION",
    "title": "Send queue shortage",
    "evidence": [
-    "Interior detailing: 7 EMAIL-ready (CRITICAL < 150)",
+    "Interior detailing: 9 EMAIL-ready (CRITICAL < 150)",
     "Property services: 10 EMAIL-ready (CRITICAL < 150)",
-    "Website design: 89 EMAIL-ready (CRITICAL < 150)",
-    "Inquiry follow-up: 42 EMAIL-ready (CRITICAL < 150)",
-    "Estimate follow-up: 119 EMAIL-ready (CRITICAL < 150)"
+    "Website design: 110 EMAIL-ready (CRITICAL < 150)",
+    "Inquiry follow-up: 56 EMAIL-ready (CRITICAL < 150)",
+    "Estimate follow-up: 123 EMAIL-ready (CRITICAL < 150)"
    ]
   },
   {
@@ -387,11 +377,11 @@
   }
  ],
  "metrics": {
-  "ready": 267,
+  "ready": 308,
   "sentToday": 50,
   "dailyCap": 50,
   "preparedSnapshots": 36,
-  "total": 6137
+  "total": 6151
  },
  "baselines": {
   "FoundryDailyAudit.js": [

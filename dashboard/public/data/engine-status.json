@@ -1,6 +1,6 @@
 {
  "schemaVersion": 1,
- "generatedAt": "2026-12-24T04:58:06.878Z",
+ "generatedAt": "2026-12-24T05:02:52.044Z",
  "lastLogAt": "2026-12-23T22:08:49.632Z",
  "thresholds": {
   "snapshotStaleMin": 75,
@@ -25,13 +25,13 @@
  "process": null,
  "heartbeats": {
   "exporter": {
-   "lastSuccessAt": "2026-12-24T04:58:06.878Z",
+   "lastSuccessAt": "2026-12-24T05:02:52.044Z",
    "lastError": null,
    "staleAfterMin": 75,
    "note": "Age is judged from this file’s publish time on GitHub Pages"
   },
   "pipeline": {
-   "state": "COMPLETED_TODAY",
+   "state": "NO_RUN_EVIDENCE_TODAY",
    "lastPreparationAt": "2026-12-23T22:08:07.443Z",
    "lock": "FREE"
   },
@@ -46,20 +46,23 @@
     {
      "id": "MORNING",
      "label": "9:00 AM ET Full cycle",
-     "state": "BLOCKED"
+     "state": "SCHEDULED"
     },
     {
      "id": "MIDDAY",
      "label": "1:00 PM ET Full cycle",
-     "state": "UNKNOWN"
+     "state": "SCHEDULED"
     },
     {
      "id": "AFTERNOON",
      "label": "5:00 PM ET Full cycle",
-     "state": "SKIPPED"
+     "state": "SCHEDULED"
     }
    ],
-   "next": null
+   "next": {
+    "label": "9:00 AM ET Full cycle",
+    "at": "2026-12-24T14:00:00.000Z"
+   }
   }
  },
  "indicators": [
@@ -259,7 +262,7 @@
    "activity": null,
    "errors": 1,
    "reason": "Cumulative cycle or daily cap reached; window skipped safely",
-   "items": 50,
+   "items": 0,
    "detail": {
     "recent": [
      {
@@ -268,7 +271,7 @@
       "ok": true
      },
      {
-      "at": "2026-12-23T19:10:22.949Z",
+      "at": "2026-12-23T22:06:53.648Z",
       "text": "Report written (ok)",
       "ok": true
      },
@@ -374,7 +377,7 @@
  ],
  "metrics": {
   "ready": 370,
-  "sentToday": 50,
+  "sentToday": 0,
   "dailyCap": 50,
   "preparedSnapshots": 37,
   "total": 6224

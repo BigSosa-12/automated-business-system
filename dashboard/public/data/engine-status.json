@@ -1,6 +1,6 @@
 {
  "schemaVersion": 1,
- "generatedAt": "2026-12-24T16:42:51.768Z",
+ "generatedAt": "2026-12-24T16:47:51.867Z",
  "lastLogAt": "2026-12-24T15:52:06.255Z",
  "thresholds": {
   "snapshotStaleMin": 75,
@@ -25,7 +25,7 @@
  "process": null,
  "heartbeats": {
   "exporter": {
-   "lastSuccessAt": "2026-12-24T16:42:51.768Z",
+   "lastSuccessAt": "2026-12-24T16:47:51.867Z",
    "lastError": null,
    "staleAfterMin": 75,
    "note": "Age is judged from this file’s publish time on GitHub Pages"

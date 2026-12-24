@@ -1,7 +1,7 @@
 {
  "schemaVersion": 1,
- "generatedAt": "2026-12-24T12:57:52.420Z",
- "lastLogAt": "2026-12-23T22:08:49.632Z",
+ "generatedAt": "2026-12-24T15:51:47.881Z",
+ "lastLogAt": "2026-12-24T15:52:06.255Z",
  "thresholds": {
   "snapshotStaleMin": 75,
   "processingTtlMin": 6,
@@ -25,7 +25,7 @@
  "process": null,
  "heartbeats": {
   "exporter": {
-   "lastSuccessAt": "2026-12-24T12:57:52.420Z",
+   "lastSuccessAt": "2026-12-24T15:51:47.881Z",
    "lastError": null,
    "staleAfterMin": 75,
    "note": "Age is judged from this file’s publish time on GitHub Pages"
@@ -46,7 +46,7 @@
     {
      "id": "MORNING",
      "label": "9:00 AM ET Full cycle",
-     "state": "SCHEDULED"
+     "state": "BLOCKED"
     },
     {
      "id": "MIDDAY",
@@ -60,8 +60,8 @@
     }
    ],
    "next": {
-    "label": "9:00 AM ET Full cycle",
-    "at": "2026-12-24T14:00:00.000Z"
+    "label": "1:00 PM ET Full cycle",
+    "at": "2026-12-24T18:00:00.000Z"
    }
   }
  },
@@ -260,7 +260,7 @@
    "state": "OK",
    "lastSuccess": "2026-12-23T22:07:07.635Z",
    "activity": null,
-   "errors": 1,
+   "errors": 0,
    "reason": "Cumulative cycle or daily cap reached; window skipped safely",
    "items": 0,
    "detail": {

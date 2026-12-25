@@ -1,6 +1,6 @@
 {
  "schemaVersion": 1,
- "generatedAt": "2026-12-25T16:37:52.769Z",
+ "generatedAt": "2026-12-25T16:42:52.800Z",
  "sourceAsOf": "2026-12-25T14:24:30.361Z",
  "timezone": "America/New_York",
  "exporter": {
@@ -59,7 +59,7 @@
     "id": "preparation_fresh",
     "label": "Preparation freshness",
     "state": "OK",
-    "detail": "Last prepared 2.2h ago",
+    "detail": "Last prepared 2.3h ago",
     "blocking": false
    },
    {
@@ -1238,7 +1238,7 @@
    "title": "EMAIL-ready inventory critical",
    "detail": "4 campaign(s) under 150 EMAIL-ready: Interior detailing, Property services, Website design, Inquiry follow-up.",
    "firstDetected": "2026-11-04T17:56:36.760Z",
-   "lastDetected": "2026-12-25T16:37:52.769Z",
+   "lastDetected": "2026-12-25T16:42:52.800Z",
    "state": "ACTIVE"
   },
   {
@@ -1247,7 +1247,7 @@
    "title": "377 locally cleared prospects (provisional)",
    "detail": "Website 126 · Inquiry 81 · Estimate 170 · Property 0 · Detailing 0. Not send-authorized; Gmail history and final identity/dispatch checks still required.",
    "firstDetected": "2026-12-25T14:52:53.038Z",
-   "lastDetected": "2026-12-25T16:37:52.769Z",
+   "lastDetected": "2026-12-25T16:42:52.800Z",
    "state": "ACTIVE"
   },
   {
@@ -1256,7 +1256,7 @@
    "title": "Recovery report · 2026-12-19",
    "detail": "0 cold emails accepted; 2 inbound quote replies recorded; 10 prior-contact routes excluded. Separate from routine dispatch.",
    "firstDetected": "2026-12-19T19:53:56.857Z",
-   "lastDetected": "2026-12-25T16:37:52.769Z",
+   "lastDetected": "2026-12-25T16:42:52.800Z",
    "state": "ACTIVE"
   },
   {
@@ -1265,7 +1265,7 @@
    "title": "Recovery repairs verified",
    "detail": "4 engine modules repaired: refill exclusion, website candidate eligibility, audit accuracy, official-site discovery. 34 tests passed, 0 failed. Fixture inventory is not live.",
    "firstDetected": "2026-12-19T19:53:56.857Z",
-   "lastDetected": "2026-12-25T16:37:52.769Z",
+   "lastDetected": "2026-12-25T16:42:52.800Z",
    "state": "ACTIVE"
   }
  ],

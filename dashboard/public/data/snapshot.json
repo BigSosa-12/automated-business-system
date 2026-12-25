@@ -1,6 +1,6 @@
 {
  "schemaVersion": 1,
- "generatedAt": "2026-12-25T07:27:51.798Z",
+ "generatedAt": "2026-12-25T07:32:51.888Z",
  "sourceAsOf": "2026-12-24T22:12:03.282Z",
  "timezone": "America/New_York",
  "exporter": {
@@ -59,7 +59,7 @@
     "id": "preparation_fresh",
     "label": "Preparation freshness",
     "state": "OK",
-    "detail": "Last prepared 9.3h ago",
+    "detail": "Last prepared 9.4h ago",
     "blocking": false
    },
    {
@@ -1238,7 +1238,7 @@
    "title": "EMAIL-ready inventory critical",
    "detail": "4 campaign(s) under 150 EMAIL-ready: Interior detailing, Property services, Website design, Inquiry follow-up.",
    "firstDetected": "2026-11-04T17:56:36.760Z",
-   "lastDetected": "2026-12-25T07:27:51.798Z",
+   "lastDetected": "2026-12-25T07:32:51.888Z",
    "state": "ACTIVE"
   },
   {
@@ -1247,7 +1247,7 @@
    "title": "Recovery report · 2026-12-19",
    "detail": "0 cold emails accepted; 2 inbound quote replies recorded; 10 prior-contact routes excluded. Separate from routine dispatch.",
    "firstDetected": "2026-12-19T19:53:56.857Z",
-   "lastDetected": "2026-12-25T07:27:51.798Z",
+   "lastDetected": "2026-12-25T07:32:51.888Z",
    "state": "ACTIVE"
   },
   {
@@ -1256,7 +1256,7 @@
    "title": "Recovery repairs verified",
    "detail": "4 engine modules repaired: refill exclusion, website candidate eligibility, audit accuracy, official-site discovery. 34 tests passed, 0 failed. Fixture inventory is not live.",
    "firstDetected": "2026-12-19T19:53:56.857Z",
-   "lastDetected": "2026-12-25T07:27:51.798Z",
+   "lastDetected": "2026-12-25T07:32:51.888Z",
    "state": "ACTIVE"
   }
  ],

@@ -1,6 +1,6 @@
 {
  "schemaVersion": 1,
- "generatedAt": "2026-12-25T04:57:52.531Z",
+ "generatedAt": "2026-12-25T05:02:52.420Z",
  "lastLogAt": "2026-12-24T22:12:03.332Z",
  "thresholds": {
   "snapshotStaleMin": 75,
@@ -25,13 +25,13 @@
  "process": null,
  "heartbeats": {
   "exporter": {
-   "lastSuccessAt": "2026-12-25T04:57:52.531Z",
+   "lastSuccessAt": "2026-12-25T05:02:52.420Z",
    "lastError": null,
    "staleAfterMin": 75,
    "note": "Age is judged from this file’s publish time on GitHub Pages"
   },
   "pipeline": {
-   "state": "COMPLETED_TODAY",
+   "state": "NO_RUN_EVIDENCE_TODAY",
    "lastPreparationAt": "2026-12-24T22:11:28.997Z",
    "lock": "FREE"
   },
@@ -46,20 +46,23 @@
     {
      "id": "MORNING",
      "label": "9:00 AM ET Full cycle",
-     "state": "BLOCKED"
+     "state": "SCHEDULED"
     },
     {
      "id": "MIDDAY",
      "label": "1:00 PM ET Full cycle",
-     "state": "COMPLETED"
+     "state": "SCHEDULED"
     },
     {
      "id": "AFTERNOON",
      "label": "5:00 PM ET Full cycle",
-     "state": "COMPLETED"
+     "state": "SCHEDULED"
     }
    ],
-   "next": null
+   "next": {
+    "label": "9:00 AM ET Full cycle",
+    "at": "2026-12-25T14:00:00.000Z"
+   }
   }
  },
  "indicators": [
@@ -259,7 +262,7 @@
    "activity": null,
    "errors": 0,
    "reason": "Last run completed",
-   "items": 16,
+   "items": 0,
    "detail": {
     "recent": [
      {
@@ -374,7 +377,7 @@
  ],
  "metrics": {
   "ready": 411,
-  "sentToday": 50,
+  "sentToday": 0,
   "dailyCap": 50,
   "preparedSnapshots": 39,
   "total": 6319

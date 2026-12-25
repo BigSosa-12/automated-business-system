@@ -1,7 +1,7 @@
 {
  "schemaVersion": 1,
- "generatedAt": "2026-12-25T17:52:52.447Z",
- "sourceAsOf": "2026-12-25T14:24:30.361Z",
+ "generatedAt": "2026-12-25T18:52:51.677Z",
+ "sourceAsOf": "2026-12-25T18:06:49.546Z",
  "timezone": "America/New_York",
  "exporter": {
   "version": "1.0.0",
@@ -24,7 +24,7 @@
     "id": "contact_evidence",
     "label": "Evidence-backed email routes",
     "state": "OK",
-    "detail": "411 of 411 routes pass the contact source check",
+    "detail": "397 of 397 routes pass the contact source check",
     "blocking": true
    },
    {
@@ -59,7 +59,7 @@
     "id": "preparation_fresh",
     "label": "Preparation freshness",
     "state": "OK",
-    "detail": "Last prepared 3.5h ago",
+    "detail": "Last prepared 0.8h ago",
     "blocking": false
    },
    {
@@ -94,7 +94,7 @@
     "id": "handoff_consistency",
     "label": "READY vs handoff export",
     "state": "OK",
-    "detail": "CRM email candidates 394; exported 377; excluded prior 17; excluded invalid 0; confirmed since export 0",
+    "detail": "CRM email candidates 380; exported 363; excluded prior 17; excluded invalid 0; confirmed since export 0",
     "blocking": false
    },
    {
@@ -112,12 +112,12 @@
   "classified": 6319,
   "byQualification": {
    "QUALIFIED": 2751,
-   "READY": 394,
-   "UNRESOLVED": 2601,
-   "SUPPRESSED": 573
+   "READY": 380,
+   "UNRESOLVED": 2598,
+   "SUPPRESSED": 590
   },
   "readyByRoute": {
-   "EMAIL": 394,
+   "EMAIL": 380,
    "FORM": 0
   },
   "contactChannels": [
@@ -129,7 +129,7 @@
    {
     "channel": "EMAIL",
     "verification": "PUBLISHED_OFFICIAL_SITE",
-    "n": 1161
+    "n": 1165
    },
    {
     "channel": "FORM",
@@ -148,10 +148,10 @@
    }
   ],
   "potentialDuplicates": 29,
-  "unassigned": 2741,
+  "unassigned": 2738,
   "routeQueue": {
-   "ready": 394,
-   "blocked": 3629
+   "ready": 380,
+   "blocked": 3643
   },
   "blockedReasons": [
    {
@@ -160,11 +160,11 @@
    },
    {
     "reason": "Superseded campaign assignment",
-    "n": 1144
+    "n": 1141
    },
    {
     "reason": "Matched local suppression index",
-    "n": 293
+    "n": 310
    },
    {
     "reason": "Business identity is a page/article title or requires normalization",
@@ -187,7 +187,7 @@
     "n": 2
    }
   ],
-  "quarantined": 2918,
+  "quarantined": 3023,
   "byCampaign": [
    {
     "id": "LOCAL_DETAILING",
@@ -240,13 +240,13 @@
     "short": "Inquiry follow-up",
     "territory": "APPROVED_REMOTE",
     "target": 300,
-    "total": 1399,
-    "qualified": 1321,
-    "ready": 83,
-    "readyEmail": 83,
+    "total": 1400,
+    "qualified": 1314,
+    "ready": 76,
+    "readyEmail": 76,
     "readyForm": 0,
     "unresolved": 12,
-    "suppressed": 66,
+    "suppressed": 74,
     "inventoryState": "CRITICAL"
    },
    {
@@ -255,13 +255,13 @@
     "short": "Estimate follow-up",
     "territory": "APPROVED_REMOTE",
     "target": 300,
-    "total": 937,
-    "qualified": 808,
-    "ready": 171,
-    "readyEmail": 171,
+    "total": 939,
+    "qualified": 801,
+    "ready": 164,
+    "readyEmail": 164,
     "readyForm": 0,
     "unresolved": 29,
-    "suppressed": 100,
+    "suppressed": 109,
     "inventoryState": "LOW"
    },
    {
@@ -270,12 +270,12 @@
     "short": "Needs evidence",
     "territory": null,
     "target": null,
-    "total": 2741,
+    "total": 2738,
     "qualified": 0,
     "ready": 0,
     "readyEmail": 0,
     "readyForm": 0,
-    "unresolved": 2478,
+    "unresolved": 2475,
     "suppressed": 263,
     "inventoryState": null
    }
@@ -290,25 +290,25 @@
    {
     "id": "QUALIFIED",
     "label": "Qualified",
-    "count": 3145,
+    "count": 3131,
     "note": "QUALIFIED + READY classification"
    },
    {
     "id": "ROUTE_READY",
     "label": "Route-ready",
-    "count": 394,
+    "count": 380,
     "note": "READY = handoff eligible, not safe to email yet"
    },
    {
     "id": "VERIFIED_READY",
     "label": "Evidence-backed email routes",
-    "count": 1558,
+    "count": 1562,
     "note": "Current official-site or provider evidence; delivery is confirmed only after Gmail accepts a send"
    },
    {
     "id": "CONTACTED",
     "label": "Confirmed sends",
-    "count": 308,
+    "count": 325,
     "note": "Gmail API accepted (ledger); coverage partial"
    },
    {
@@ -327,12 +327,12 @@
  },
  "outreach": {
   "dailyCap": 50,
-  "sentToday": 17,
-  "remainingToday": 33,
-  "sentThisWeek": 117,
-  "sentThisMonth": 120,
-  "sent7d": 117,
-  "sent30d": 127,
+  "sentToday": 34,
+  "remainingToday": 16,
+  "sentThisWeek": 134,
+  "sentThisMonth": 137,
+  "sent7d": 134,
+  "sent30d": 144,
   "capacityNote": "50 total across all three windows.",
   "coverage": {
    "status": "FULL",
@@ -459,7 +459,7 @@
    },
    {
     "day": "2026-12-25",
-    "count": 17
+    "count": 34
    }
   ],
   "byCampaign": [
@@ -477,11 +477,11 @@
    },
    {
     "campaign": "DIGITAL_INQUIRY",
-    "count": 63
+    "count": 71
    },
    {
     "campaign": "DIGITAL_ESTIMATES",
-    "count": 93
+    "count": 102
    },
    {
     "campaign": "LOCAL_DETAILING",
@@ -495,12 +495,12 @@
    }
   ],
   "failedAttempts": 0,
-  "suppressedContacts": 592,
+  "suppressedContacts": 609,
   "bounces": null,
   "duplicatesPrevented": null,
   "queued": {
-   "routeReady": 394,
-   "preparedSnapshots": 40,
+   "routeReady": 380,
+   "preparedSnapshots": 41,
    "queueRows": 0,
    "agingHours": null
   },
@@ -522,12 +522,12 @@
     "label": "1:00 PM ET Full cycle",
     "scheduledAt": "2026-12-25T18:00:00.000Z",
     "startedAt": null,
-    "finishedAt": null,
-    "sent": null,
-    "errors": null,
-    "runId": null,
-    "evidence": "NONE",
-    "state": "SCHEDULED"
+    "finishedAt": "2026-12-25T18:03:19.098Z",
+    "sent": 17,
+    "errors": 0,
+    "runId": "foundry_safe_dispatch",
+    "evidence": "GMAIL_API_AND_CRM",
+    "state": "COMPLETED"
    },
    {
     "id": "AFTERNOON",
@@ -543,16 +543,16 @@
    }
   ],
   "lastDispatch": {
-   "at": "2026-12-25T14:20:53.538Z",
+   "at": "2026-12-25T18:03:19.098Z",
    "runId": "foundry_safe_dispatch",
    "sent": 17,
    "state": "COMPLETED",
    "blockers": []
   },
-  "nextDispatchAt": "2026-12-25T18:00:00.000Z",
+  "nextDispatchAt": "2026-12-25T22:00:00.000Z",
   "lastPreparation": {
-   "at": "2026-12-25T14:24:10.282Z",
-   "rows": 377,
+   "at": "2026-12-25T18:06:24.578Z",
+   "rows": 363,
    "state": "COMPLETED"
   }
  },
@@ -686,19 +686,19 @@
   {
    "id": "DISCOVERY",
    "label": "Discovery",
-   "lastRun": "2026-12-24T22:04:14.076Z",
+   "lastRun": "2026-12-25T18:01:17.100Z",
    "lastSuccess": null,
    "durationSec": null,
    "status": "DEGRADED",
-   "items": 4940,
+   "items": 5162,
    "errors": 1,
    "note": "1 source job(s) unavailable"
   },
   {
    "id": "ENRICHMENT",
    "label": "Enrichment",
-   "lastRun": "2026-12-24T22:05:17.103Z",
-   "lastSuccess": "2026-12-24T22:05:17.103Z",
+   "lastRun": "2026-12-25T18:01:46.663Z",
+   "lastSuccess": "2026-12-25T18:01:46.663Z",
    "durationSec": null,
    "status": "OK",
    "items": 0,
@@ -708,8 +708,8 @@
   {
    "id": "CLASSIFICATION",
    "label": "Classification",
-   "lastRun": "2026-12-25T14:18:35.861Z",
-   "lastSuccess": "2026-12-25T14:18:35.861Z",
+   "lastRun": "2026-12-25T18:02:05.512Z",
+   "lastSuccess": "2026-12-25T18:02:05.512Z",
    "durationSec": null,
    "status": "OK",
    "items": 6319,
@@ -719,41 +719,41 @@
   {
    "id": "VALIDATION",
    "label": "Validation",
-   "lastRun": "2026-12-25T14:24:16.070Z",
-   "lastSuccess": "2026-12-25T14:24:16.070Z",
+   "lastRun": "2026-12-25T18:06:29.243Z",
+   "lastSuccess": "2026-12-25T18:06:29.243Z",
    "durationSec": null,
    "status": "OK",
-   "items": 394,
+   "items": 380,
    "errors": 0,
    "note": null
   },
   {
    "id": "RECONCILIATION",
    "label": "Reconciliation",
-   "lastRun": "2026-12-25T14:17:34.962Z",
-   "lastSuccess": "2026-12-25T14:17:34.962Z",
+   "lastRun": "2026-12-25T18:00:06.984Z",
+   "lastSuccess": "2026-12-25T18:00:06.984Z",
    "durationSec": null,
    "status": "OK",
-   "items": 574,
+   "items": 592,
    "errors": 0,
    "note": null
   },
   {
    "id": "QUEUE_PREPARATION",
    "label": "Queue Prep",
-   "lastRun": "2026-12-25T14:24:10.282Z",
-   "lastSuccess": "2026-12-25T14:24:10.282Z",
+   "lastRun": "2026-12-25T18:06:24.578Z",
+   "lastSuccess": "2026-12-25T18:06:24.578Z",
    "durationSec": null,
    "status": "OK",
-   "items": 377,
+   "items": 363,
    "errors": 0,
    "note": null
   },
   {
    "id": "DISPATCH",
    "label": "Dispatch",
-   "lastRun": "2026-12-25T14:20:53.538Z",
-   "lastSuccess": "2026-12-25T14:20:53.538Z",
+   "lastRun": "2026-12-25T18:03:19.098Z",
+   "lastSuccess": "2026-12-25T18:03:19.098Z",
    "durationSec": null,
    "status": "OK",
    "items": 17,
@@ -763,8 +763,8 @@
   {
    "id": "REPLY_PROCESSING",
    "label": "Replies",
-   "lastRun": "2026-12-25T14:24:00.236Z",
-   "lastSuccess": "2026-12-25T14:24:00.236Z",
+   "lastRun": "2026-12-25T18:06:15.129Z",
+   "lastSuccess": "2026-12-25T18:06:15.129Z",
    "durationSec": null,
    "status": "OK",
    "items": null,
@@ -774,8 +774,8 @@
   {
    "id": "LEARNING",
    "label": "Learning",
-   "lastRun": "2026-12-25T14:24:30.361Z",
-   "lastSuccess": "2026-12-25T14:24:30.361Z",
+   "lastRun": "2026-12-25T18:06:49.546Z",
+   "lastSuccess": "2026-12-25T18:06:49.546Z",
    "durationSec": null,
    "status": "OK",
    "items": 6,
@@ -970,7 +970,7 @@
    },
    {
     "day": "2026-12-25",
-    "count": 17
+    "count": 34
    }
   ],
   "campaignPerformance": [
@@ -1004,8 +1004,8 @@
    {
     "id": "DIGITAL_INQUIRY",
     "label": "Inquiry follow-up",
-    "sent": 63,
-    "ready": 83,
+    "sent": 71,
+    "ready": 76,
     "replies": null,
     "positive": null,
     "converted": null
@@ -1013,8 +1013,8 @@
    {
     "id": "DIGITAL_ESTIMATES",
     "label": "Estimate follow-up",
-    "sent": 93,
-    "ready": 171,
+    "sent": 102,
+    "ready": 164,
     "replies": null,
     "positive": null,
     "converted": null
@@ -1042,14 +1042,14 @@
    {
     "id": "DIGITAL_INQUIRY",
     "label": "Inquiry follow-up",
-    "ready": 83,
-    "blocked": 1270
+    "ready": 76,
+    "blocked": 1277
    },
    {
     "id": "DIGITAL_ESTIMATES",
     "label": "Estimate follow-up",
-    "ready": 171,
-    "blocked": 733
+    "ready": 164,
+    "blocked": 740
    }
   ],
   "reliability": [
@@ -1223,7 +1223,7 @@
    },
    {
     "day": "2026-12-25",
-    "completed": 1,
+    "completed": 2,
     "failed": 0,
     "blocked": 0,
     "unknown": 0
@@ -1238,16 +1238,25 @@
    "title": "EMAIL-ready inventory critical",
    "detail": "4 campaign(s) under 150 EMAIL-ready: Interior detailing, Property services, Website design, Inquiry follow-up.",
    "firstDetected": "2026-11-04T17:56:36.760Z",
-   "lastDetected": "2026-12-25T17:52:52.447Z",
+   "lastDetected": "2026-12-25T18:52:51.677Z",
+   "state": "ACTIVE"
+  },
+  {
+   "id": "BULK_REFILL_20261223",
+   "severity": "INFO",
+   "title": "Bulk prospect recovery completed",
+   "detail": "1609 company domains reviewed; 373 newly documented emails. 536 historical identities reviewed; 29 restored. Final eligible inventory is shown in Queue Prep.",
+   "firstDetected": "2026-12-25T18:52:51.677Z",
+   "lastDetected": "2026-12-25T18:52:51.677Z",
    "state": "ACTIVE"
   },
   {
    "id": "PROVISIONAL_CONTACT_INVENTORY",
    "severity": "INFO",
-   "title": "377 locally cleared prospects (provisional)",
-   "detail": "Website 126 · Inquiry 81 · Estimate 170 · Property 0 · Detailing 0. Not send-authorized; Gmail history and final identity/dispatch checks still required.",
+   "title": "363 locally cleared prospects (provisional)",
+   "detail": "Website 126 · Inquiry 74 · Estimate 163 · Property 0 · Detailing 0. Not send-authorized; Gmail history and final identity/dispatch checks still required.",
    "firstDetected": "2026-12-25T14:52:53.038Z",
-   "lastDetected": "2026-12-25T17:52:52.447Z",
+   "lastDetected": "2026-12-25T18:52:51.677Z",
    "state": "ACTIVE"
   },
   {
@@ -1256,7 +1265,7 @@
    "title": "Recovery report · 2026-12-19",
    "detail": "0 cold emails accepted; 2 inbound quote replies recorded; 10 prior-contact routes excluded. Separate from routine dispatch.",
    "firstDetected": "2026-12-19T19:53:56.857Z",
-   "lastDetected": "2026-12-25T17:52:52.447Z",
+   "lastDetected": "2026-12-25T18:52:51.677Z",
    "state": "ACTIVE"
   },
   {
@@ -1265,7 +1274,7 @@
    "title": "Recovery repairs verified",
    "detail": "4 engine modules repaired: refill exclusion, website candidate eligibility, audit accuracy, official-site discovery. 34 tests passed, 0 failed. Fixture inventory is not live.",
    "firstDetected": "2026-12-19T19:53:56.857Z",
-   "lastDetected": "2026-12-25T17:52:52.447Z",
+   "lastDetected": "2026-12-25T18:52:51.677Z",
    "state": "ACTIVE"
   }
  ],
@@ -1611,12 +1620,12 @@
    {
     "day": "2026-12-25",
     "total": 6319,
-    "qualified": 3145,
-    "ready": 394,
-    "sent": 17,
+    "qualified": 3131,
+    "ready": 380,
+    "sent": 34,
     "health": "HEALTHY",
     "windows": {
-     "completed": 1,
+     "completed": 2,
      "failed": 0,
      "blocked": 0,
      "unknown": 0
@@ -1659,17 +1668,17 @@
    {
     "id": "crm_vs_handoff",
     "ok": true,
-    "detail": "CRM email candidates 394; exported 377; excluded prior 17; excluded invalid 0; confirmed since export 0"
+    "detail": "CRM email candidates 380; exported 363; excluded prior 17; excluded invalid 0; confirmed since export 0"
    },
    {
     "id": "crm_vs_audit",
     "ok": true,
-    "detail": "CRM READY 394 · audit 394 · sent since 0"
+    "detail": "CRM READY 380 · audit 380 · sent since 0"
    },
    {
     "id": "crm_vs_production_report",
     "ok": false,
-    "detail": "CRM READY 394 · older production report 516 (report predates latest cleanup)"
+    "detail": "CRM READY 380 · older production report 502 (report predates latest cleanup)"
    },
    {
     "id": "all_classified",
@@ -1681,87 +1690,87 @@
    {
     "name": "foundry_contact_evidence_audit",
     "present": true,
-    "asOf": "2026-12-25T14:20:28.073Z"
+    "asOf": "2026-12-25T18:03:01.986Z"
    },
    {
     "name": "foundry_health_report",
     "present": true,
-    "asOf": "2026-12-25T14:20:04.805Z"
+    "asOf": "2026-12-25T18:02:42.658Z"
    },
    {
     "name": "foundry_daily_audit",
     "present": true,
-    "asOf": "2026-12-25T14:24:16.070Z"
+    "asOf": "2026-12-25T18:06:29.243Z"
    },
    {
     "name": "foundry_day_review",
     "present": true,
-    "asOf": "2026-12-25T14:24:00.236Z"
+    "asOf": "2026-12-25T18:06:15.129Z"
    },
    {
     "name": "foundry_safety_audit",
     "present": true,
-    "asOf": "2026-12-25T14:24:16.430Z"
+    "asOf": "2026-12-25T18:06:29.784Z"
    },
    {
     "name": "foundry_safe_dispatch_report",
     "present": true,
-    "asOf": "2026-12-25T14:20:53.538Z"
+    "asOf": "2026-12-25T18:03:19.098Z"
    },
    {
     "name": "foundry_final_handoff_report",
     "present": true,
-    "asOf": "2026-12-25T14:24:10.282Z"
+    "asOf": "2026-12-25T18:06:24.578Z"
    },
    {
     "name": "foundry_production_report",
     "present": true,
-    "asOf": "2026-12-25T14:19:59.376Z"
+    "asOf": "2026-12-25T18:02:39.819Z"
    },
    {
     "name": "foundry_learning_report",
     "present": true,
-    "asOf": "2026-12-25T14:24:30.361Z"
+    "asOf": "2026-12-25T18:06:49.546Z"
    },
    {
     "name": "foundry_targeted_discovery_report",
     "present": true,
-    "asOf": "2026-12-24T22:04:14.076Z"
+    "asOf": "2026-12-25T18:01:17.100Z"
    },
    {
     "name": "foundry_bulk_company_refill_20261223",
     "present": true,
-    "asOf": "2026-12-24T22:03:38.662Z"
+    "asOf": "2026-12-25T18:00:56.661Z"
    },
    {
     "name": "foundry_identity_recovery_20261223",
     "present": true,
-    "asOf": "2026-12-24T22:03:56.941Z"
+    "asOf": "2026-12-25T18:00:59.235Z"
    },
    {
     "name": "foundry_contact_enrichment_report",
     "present": true,
-    "asOf": "2026-12-24T22:05:15.252Z"
+    "asOf": "2026-12-25T18:01:45.809Z"
    },
    {
     "name": "foundry_local_digital_enrichment_report",
     "present": true,
-    "asOf": "2026-12-24T22:05:17.103Z"
+    "asOf": "2026-12-25T18:01:46.663Z"
    },
    {
     "name": "foundry_full_classification_report",
     "present": true,
-    "asOf": "2026-12-25T14:18:35.861Z"
+    "asOf": "2026-12-25T18:02:05.512Z"
    },
    {
     "name": "suppression_reconcile_report",
     "present": true,
-    "asOf": "2026-12-25T14:17:34.962Z"
+    "asOf": "2026-12-25T18:00:06.984Z"
    },
    {
     "name": "foundry_gmail_reconcile_report",
     "present": true,
-    "asOf": "2026-12-25T14:17:37.971Z"
+    "asOf": "2026-12-25T18:00:17.710Z"
    },
    {
     "name": "foundry_gmail_authorization_status",
@@ -1771,17 +1780,17 @@
    {
     "name": "foundry_candidate_preview_report",
     "present": true,
-    "asOf": "2026-12-25T14:24:21.081Z"
+    "asOf": "2026-12-25T18:06:39.991Z"
    },
    {
     "name": "foundry_discovery_import_report",
     "present": true,
-    "asOf": "2026-12-24T22:04:39.655Z"
+    "asOf": "2026-12-25T18:01:24.900Z"
    },
    {
     "name": "foundry_quarantine_report",
     "present": true,
-    "asOf": "2026-12-25T14:20:05.566Z"
+    "asOf": "2026-12-25T18:02:43.903Z"
    }
   ]
  }

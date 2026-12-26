@@ -1,6 +1,6 @@
 {
  "schemaVersion": 1,
- "generatedAt": "2026-12-26T16:22:52.432Z",
+ "generatedAt": "2026-12-26T16:27:52.403Z",
  "sourceAsOf": "2026-12-25T22:09:00.191Z",
  "timezone": "America/New_York",
  "exporter": {
@@ -59,7 +59,7 @@
     "id": "preparation_fresh",
     "label": "Preparation freshness",
     "state": "OK",
-    "detail": "Last prepared 18.2h ago",
+    "detail": "Last prepared 18.3h ago",
     "blocking": false
    },
    {
@@ -1245,7 +1245,7 @@
    "title": "Dispatch missed · 9:00 AM ET Full cycle",
    "detail": "0 sent, 0 blocker(s). Evidence: TASK_SCHEDULER.",
    "firstDetected": "2026-12-26T16:02:52.110Z",
-   "lastDetected": "2026-12-26T16:22:52.432Z",
+   "lastDetected": "2026-12-26T16:27:52.403Z",
    "state": "ACTIVE"
   },
   {
@@ -1254,7 +1254,7 @@
    "title": "EMAIL-ready inventory critical",
    "detail": "4 campaign(s) under 150 EMAIL-ready: Interior detailing, Property services, Website design, Inquiry follow-up.",
    "firstDetected": "2026-11-04T17:56:36.760Z",
-   "lastDetected": "2026-12-26T16:22:52.432Z",
+   "lastDetected": "2026-12-26T16:27:52.403Z",
    "state": "ACTIVE"
   },
   {
@@ -1263,7 +1263,7 @@
    "title": "Bulk prospect recovery completed",
    "detail": "1609 company domains reviewed; 373 newly documented emails. 536 historical identities reviewed; 29 restored. Final eligible inventory is shown in Queue Prep.",
    "firstDetected": "2026-12-25T18:52:51.677Z",
-   "lastDetected": "2026-12-26T16:22:52.432Z",
+   "lastDetected": "2026-12-26T16:27:52.403Z",
    "state": "ACTIVE"
   },
   {
@@ -1272,7 +1272,7 @@
    "title": "Recovery report · 2026-12-19",
    "detail": "0 cold emails accepted; 2 inbound quote replies recorded; 10 prior-contact routes excluded. Separate from routine dispatch.",
    "firstDetected": "2026-12-19T19:53:56.857Z",
-   "lastDetected": "2026-12-26T16:22:52.432Z",
+   "lastDetected": "2026-12-26T16:27:52.403Z",
    "state": "ACTIVE"
   },
   {
@@ -1281,7 +1281,7 @@
    "title": "Recovery repairs verified",
    "detail": "4 engine modules repaired: refill exclusion, website candidate eligibility, audit accuracy, official-site discovery. 34 tests passed, 0 failed. Fixture inventory is not live.",
    "firstDetected": "2026-12-19T19:53:56.857Z",
-   "lastDetected": "2026-12-26T16:22:52.432Z",
+   "lastDetected": "2026-12-26T16:27:52.403Z",
    "state": "ACTIVE"
   }
  ],

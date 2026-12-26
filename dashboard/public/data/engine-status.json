@@ -1,6 +1,6 @@
 {
  "schemaVersion": 1,
- "generatedAt": "2026-12-26T15:59:50.872Z",
+ "generatedAt": "2026-12-26T16:02:52.110Z",
  "lastLogAt": "2026-12-25T22:09:00.275Z",
  "thresholds": {
   "snapshotStaleMin": 75,
@@ -25,7 +25,7 @@
  "process": null,
  "heartbeats": {
   "exporter": {
-   "lastSuccessAt": "2026-12-26T15:59:50.872Z",
+   "lastSuccessAt": "2026-12-26T16:02:52.110Z",
    "lastError": null,
    "staleAfterMin": 75,
    "note": "Age is judged from this file’s publish time on GitHub Pages"
@@ -46,7 +46,7 @@
     {
      "id": "MORNING",
      "label": "9:00 AM ET Full cycle",
-     "state": "UNKNOWN"
+     "state": "MISSED"
     },
     {
      "id": "MIDDAY",

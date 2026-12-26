@@ -1,6 +1,6 @@
 {
  "schemaVersion": 1,
- "generatedAt": "2026-12-26T20:59:49.825Z",
+ "generatedAt": "2026-12-26T21:02:54.160Z",
  "lastLogAt": "2026-12-25T22:09:00.275Z",
  "thresholds": {
   "snapshotStaleMin": 75,
@@ -21,12 +21,12 @@
  "state": "IDLE",
  "stoppedKind": null,
  "caution": true,
- "headline": "Send queue shortage",
+ "headline": "Snapshot publishing failed",
  "process": null,
  "heartbeats": {
   "exporter": {
-   "lastSuccessAt": "2026-12-26T20:59:49.825Z",
-   "lastError": null,
+   "lastSuccessAt": "2026-12-26T21:02:54.160Z",
+   "lastError": "spawnSync git ETIMEDOUT",
    "staleAfterMin": 75,
    "note": "Age is judged from this file’s publish time on GitHub Pages"
   },
@@ -46,12 +46,12 @@
     {
      "id": "MORNING",
      "label": "9:00 AM ET Full cycle",
-     "state": "UNKNOWN"
+     "state": "MISSED"
     },
     {
      "id": "MIDDAY",
      "label": "1:00 PM ET Full cycle",
-     "state": "UNKNOWN"
+     "state": "MISSED"
     },
     {
      "id": "AFTERNOON",
@@ -351,6 +351,16 @@
  ],
  "activePathways": [],
  "diagnostics": [
+  {
+   "id": "PUBLISH_FAILURE",
+   "rank": 85,
+   "severity": "WARNING",
+   "stage": null,
+   "title": "Snapshot publishing failed",
+   "evidence": [
+    "spawnSync git ETIMEDOUT"
+   ]
+  },
   {
    "id": "QUEUE_SHORTAGE",
    "rank": 55,

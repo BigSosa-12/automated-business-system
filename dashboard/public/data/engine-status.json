@@ -1,6 +1,6 @@
 {
  "schemaVersion": 1,
- "generatedAt": "2026-12-27T09:57:52.620Z",
+ "generatedAt": "2026-12-27T14:52:51.937Z",
  "lastLogAt": "2026-12-25T22:09:00.275Z",
  "thresholds": {
   "snapshotStaleMin": 75,
@@ -25,7 +25,7 @@
  "process": null,
  "heartbeats": {
   "exporter": {
-   "lastSuccessAt": "2026-12-27T09:57:52.620Z",
+   "lastSuccessAt": "2026-12-27T14:52:51.937Z",
    "lastError": null,
    "staleAfterMin": 75,
    "note": "Age is judged from this file’s publish time on GitHub Pages"
@@ -46,7 +46,7 @@
     {
      "id": "MORNING",
      "label": "9:00 AM ET Full cycle",
-     "state": "SCHEDULED"
+     "state": "MISSED"
     },
     {
      "id": "MIDDAY",
@@ -60,8 +60,8 @@
     }
    ],
    "next": {
-    "label": "9:00 AM ET Full cycle",
-    "at": "2026-12-27T14:00:00.000Z"
+    "label": "1:00 PM ET Full cycle",
+    "at": "2026-12-27T18:00:00.000Z"
    }
   }
  },
@@ -116,11 +116,11 @@
   {
    "id": "CLASSIFICATION",
    "label": "Classification",
-   "state": "OK",
+   "state": "WARN",
    "lastSuccess": "2026-12-25T22:03:05.029Z",
    "activity": null,
    "errors": 0,
-   "reason": "Last run completed",
+   "reason": "Stage stale",
    "items": 6319,
    "detail": {
     "recent": [
@@ -136,8 +136,8 @@
      },
      {
       "at": "2026-12-25T22:03:00.784Z",
-      "text": "Report written (ok)",
-      "ok": true
+      "text": "Report written (stale)",
+      "ok": false
      },
      {
       "at": "2026-12-25T22:02:56.016Z",
@@ -157,17 +157,17 @@
     ],
     "durationSec": 3.99,
     "baselineMedianSec": 3.5,
-    "latestIssue": null
+    "latestIssue": "Stage stale"
    }
   },
   {
    "id": "VERIFICATION",
    "label": "Verification",
-   "state": "OK",
+   "state": "WARN",
    "lastSuccess": "2026-12-25T22:08:37.824Z",
    "activity": null,
    "errors": 0,
-   "reason": "Last run completed",
+   "reason": "Stage stale",
    "items": 369,
    "detail": {
     "recent": [
@@ -183,8 +183,8 @@
      },
      {
       "at": "2026-12-25T22:08:37.516Z",
-      "text": "Report written (ok)",
-      "ok": true
+      "text": "Report written (stale)",
+      "ok": false
      },
      {
       "at": "2026-12-25T22:04:46.599Z",
@@ -204,17 +204,17 @@
     ],
     "durationSec": 0.261,
     "baselineMedianSec": 0.5,
-    "latestIssue": null
+    "latestIssue": "Stage stale"
    }
   },
   {
    "id": "QUEUE_PREPARATION",
    "label": "Queue Prep",
-   "state": "OK",
+   "state": "WARN",
    "lastSuccess": "2026-12-25T22:08:31.228Z",
    "activity": null,
    "errors": 0,
-   "reason": "Last run completed",
+   "reason": "Stage stale",
    "items": 351,
    "detail": {
     "recent": [
@@ -225,8 +225,8 @@
      },
      {
       "at": "2026-12-25T22:08:31.117Z",
-      "text": "Report written (ok)",
-      "ok": true
+      "text": "Report written (stale)",
+      "ok": false
      },
      {
       "at": "2026-12-25T22:05:05.014Z",
@@ -251,17 +251,17 @@
     ],
     "durationSec": 11.183,
     "baselineMedianSec": 7,
-    "latestIssue": null
+    "latestIssue": "Stage stale"
    }
   },
   {
    "id": "GMAIL_DISPATCH",
    "label": "Gmail Dispatch",
-   "state": "OK",
+   "state": "WARN",
    "lastSuccess": "2026-12-25T22:07:34.298Z",
    "activity": null,
    "errors": 0,
-   "reason": "Last run completed",
+   "reason": "Stage stale",
    "items": 0,
    "detail": {
     "recent": [
@@ -272,8 +272,8 @@
      },
      {
       "at": "2026-12-25T22:05:06.726Z",
-      "text": "Report written (ok)",
-      "ok": true
+      "text": "Report written (stale)",
+      "ok": false
      },
      {
       "at": "2026-12-25T18:05:52.523Z",
@@ -298,17 +298,17 @@
     ],
     "durationSec": 149.284,
     "baselineMedianSec": 154,
-    "latestIssue": null
+    "latestIssue": "Stage stale"
    }
   },
   {
    "id": "REPLY_PROCESSING",
    "label": "Reply Processing",
-   "state": "OK",
+   "state": "WARN",
    "lastSuccess": "2026-12-25T22:08:20.045Z",
    "activity": null,
    "errors": 0,
-   "reason": "Last run completed",
+   "reason": "Stage stale",
    "items": null,
    "detail": {
     "recent": [
@@ -319,8 +319,8 @@
      },
      {
       "at": "2026-12-25T22:08:19.929Z",
-      "text": "Report written (ok)",
-      "ok": true
+      "text": "Report written (stale)",
+      "ok": false
      },
      {
       "at": "2026-12-25T18:06:15.623Z",
@@ -345,7 +345,7 @@
     ],
     "durationSec": 45.747,
     "baselineMedianSec": 21,
-    "latestIssue": null
+    "latestIssue": "Stage stale"
    }
   }
  ],

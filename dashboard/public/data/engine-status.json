@@ -1,6 +1,6 @@
 {
  "schemaVersion": 1,
- "generatedAt": "2026-12-27T02:23:07.622Z",
+ "generatedAt": "2026-12-27T02:27:52.673Z",
  "lastLogAt": "2026-12-25T22:09:00.275Z",
  "thresholds": {
   "snapshotStaleMin": 75,
@@ -18,14 +18,14 @@
   "slowMinExtraSec": 30,
   "minBaselineSamples": 5
  },
- "state": "BLOCKED",
- "stoppedKind": "FAILED",
- "caution": false,
- "headline": "Dispatch window did not complete cleanly",
+ "state": "IDLE",
+ "stoppedKind": null,
+ "caution": true,
+ "headline": "Send queue shortage",
  "process": null,
  "heartbeats": {
   "exporter": {
-   "lastSuccessAt": "2026-12-27T02:23:07.622Z",
+   "lastSuccessAt": "2026-12-27T02:27:52.673Z",
    "lastError": null,
    "staleAfterMin": 75,
    "note": "Age is judged from this file’s publish time on GitHub Pages"
@@ -36,7 +36,7 @@
    "lock": "FREE"
   },
   "dispatch": {
-   "state": "FAILED",
+   "state": "GATES_OK",
    "gates": {
     "gmailAuthorization": "OK",
     "safetyAudit": "PASS",
@@ -46,17 +46,17 @@
     {
      "id": "MORNING",
      "label": "9:00 AM ET Full cycle",
-     "state": "MISSED"
+     "state": "UNKNOWN"
     },
     {
      "id": "MIDDAY",
      "label": "1:00 PM ET Full cycle",
-     "state": "MISSED"
+     "state": "UNKNOWN"
     },
     {
      "id": "AFTERNOON",
      "label": "5:00 PM ET Full cycle",
-     "state": "MISSED"
+     "state": "UNKNOWN"
     }
    ],
    "next": null
@@ -254,11 +254,11 @@
   {
    "id": "GMAIL_DISPATCH",
    "label": "Gmail Dispatch",
-   "state": "FAILED",
+   "state": "OK",
    "lastSuccess": "2026-12-25T22:07:34.298Z",
    "activity": null,
    "errors": 0,
-   "reason": "Most recent window missed today",
+   "reason": "Last run completed",
    "items": 0,
    "detail": {
     "recent": [
@@ -295,7 +295,7 @@
     ],
     "durationSec": 149.284,
     "baselineMedianSec": 154,
-    "latestIssue": "Most recent window missed today"
+    "latestIssue": null
    }
   },
   {
@@ -348,18 +348,6 @@
  ],
  "activePathways": [],
  "diagnostics": [
-  {
-   "id": "DISPATCH_ERRORS",
-   "rank": 90,
-   "severity": "CRITICAL",
-   "stage": "GMAIL_DISPATCH",
-   "title": "Dispatch window did not complete cleanly",
-   "evidence": [
-    "5:00 PM ET Full cycle: MISSED (0 sent, 0 blocker(s); task scheduler)",
-    "1:00 PM ET Full cycle: MISSED (0 sent, 0 blocker(s); task scheduler)",
-    "9:00 AM ET Full cycle: MISSED (0 sent, 0 blocker(s); task scheduler)"
-   ]
-  },
   {
    "id": "QUEUE_SHORTAGE",
    "rank": 55,

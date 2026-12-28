@@ -1,7 +1,7 @@
 {
  "schemaVersion": 1,
- "generatedAt": "2026-12-28T21:52:53.095Z",
- "lastLogAt": "2026-12-28T18:02:14.548Z",
+ "generatedAt": "2026-12-28T22:52:52.346Z",
+ "lastLogAt": "2026-12-28T22:01:13.412Z",
  "thresholds": {
   "snapshotStaleMin": 75,
   "processingTtlMin": 6,
@@ -25,7 +25,7 @@
  "process": null,
  "heartbeats": {
   "exporter": {
-   "lastSuccessAt": "2026-12-28T21:52:53.095Z",
+   "lastSuccessAt": "2026-12-28T22:52:52.346Z",
    "lastError": null,
    "staleAfterMin": 75,
    "note": "Age is judged from this file’s publish time on GitHub Pages"
@@ -56,13 +56,10 @@
     {
      "id": "AFTERNOON",
      "label": "5:00 PM ET Full cycle",
-     "state": "SCHEDULED"
+     "state": "BLOCKED"
     }
    ],
-   "next": {
-    "label": "5:00 PM ET Full cycle",
-    "at": "2026-12-28T22:00:00.000Z"
-   }
+   "next": null
   }
  },
  "indicators": [
@@ -164,13 +161,33 @@
    "id": "VERIFICATION",
    "label": "Verification",
    "state": "FAILED",
-   "lastSuccess": "2026-12-28T18:01:36.325Z",
+   "lastSuccess": "2026-12-28T22:00:47.840Z",
    "activity": null,
    "errors": 2,
    "reason": "Audit failing: sent history not reconciled with gmail",
    "items": 369,
    "detail": {
     "recent": [
+     {
+      "at": "2026-12-28T22:00:47.840Z",
+      "text": "FoundrySafetyAudit.js completed",
+      "ok": true
+     },
+     {
+      "at": "2026-12-28T22:00:46.829Z",
+      "text": "FoundryDailyAudit.js completed",
+      "ok": true
+     },
+     {
+      "at": "2026-12-28T22:00:46.368Z",
+      "text": "Report written (failed)",
+      "ok": false
+     },
+     {
+      "at": "2026-12-28T22:00:09.655Z",
+      "text": "ReconcileSuppression.js completed",
+      "ok": true
+     },
      {
       "at": "2026-12-28T18:01:36.325Z",
       "text": "FoundrySafetyAudit.js completed",
@@ -180,29 +197,9 @@
       "at": "2026-12-28T18:01:34.091Z",
       "text": "FoundryDailyAudit.js completed",
       "ok": true
-     },
-     {
-      "at": "2026-12-28T18:01:32.512Z",
-      "text": "Report written (failed)",
-      "ok": false
-     },
-     {
-      "at": "2026-12-28T18:00:10.360Z",
-      "text": "ReconcileSuppression.js completed",
-      "ok": true
-     },
-     {
-      "at": "2026-12-28T14:00:30.824Z",
-      "text": "FoundrySafetyAudit.js completed",
-      "ok": true
-     },
-     {
-      "at": "2026-12-28T14:00:30.336Z",
-      "text": "FoundryDailyAudit.js completed",
-      "ok": true
      }
     ],
-    "durationSec": 2.234,
+    "durationSec": 1.011,
     "baselineMedianSec": 0.5,
     "latestIssue": "Audit failing: sent history not reconciled with gmail"
    }
@@ -213,11 +210,16 @@
    "state": "WARN",
    "lastSuccess": "2026-12-25T22:08:31.228Z",
    "activity": null,
-   "errors": 2,
+   "errors": 3,
    "reason": "Stage stale",
    "items": 351,
    "detail": {
     "recent": [
+     {
+      "at": "2026-12-28T22:00:39.482Z",
+      "text": "FoundryFinalHandoffExport.js exit 1",
+      "ok": false
+     },
      {
       "at": "2026-12-28T18:01:24.774Z",
       "text": "FoundryFinalHandoffExport.js exit 1",
@@ -242,14 +244,9 @@
       "at": "2026-12-25T22:05:05.014Z",
       "text": "FoundryReady.js completed",
       "ok": true
-     },
-     {
-      "at": "2026-12-25T22:04:32.898Z",
-      "text": "FoundryFinalHandoffExport.js completed",
-      "ok": true
      }
     ],
-    "durationSec": 1.461,
+    "durationSec": 0.45,
     "baselineMedianSec": 7,
     "latestIssue": "Stage stale"
    }
@@ -307,19 +304,24 @@
    "state": "UNKNOWN",
    "lastSuccess": "2026-12-25T22:08:20.045Z",
    "activity": null,
-   "errors": 2,
+   "errors": 3,
    "reason": "Reply coverage unknown",
    "items": null,
    "detail": {
     "recent": [
      {
-      "at": "2026-12-28T18:01:23.313Z",
+      "at": "2026-12-28T22:00:39.032Z",
       "text": "FoundryDayReview.js exit 1",
       "ok": false
      },
      {
-      "at": "2026-12-28T18:01:22.167Z",
+      "at": "2026-12-28T22:00:38.756Z",
       "text": "Report written (unknown)",
+      "ok": false
+     },
+     {
+      "at": "2026-12-28T18:01:23.313Z",
+      "text": "FoundryDayReview.js exit 1",
       "ok": false
      },
      {
@@ -336,15 +338,10 @@
       "at": "2026-12-25T18:06:15.623Z",
       "text": "FoundryDayReview.js completed",
       "ok": true
-     },
-     {
-      "at": "2026-12-25T14:24:00.383Z",
-      "text": "FoundryDayReview.js completed",
-      "ok": true
      }
     ],
-    "durationSec": 49.378,
-    "baselineMedianSec": 21,
+    "durationSec": 20.288,
+    "baselineMedianSec": 20,
     "latestIssue": "Reply coverage unknown"
    }
   }
@@ -378,6 +375,7 @@
    "stage": "GMAIL_DISPATCH",
    "title": "Dispatch window did not complete cleanly",
    "evidence": [
+    "5:00 PM ET Full cycle: BLOCKED (0 sent, 1 blocker(s); cycle preflight)",
     "1:00 PM ET Full cycle: BLOCKED (0 sent, 1 blocker(s); cycle preflight)",
     "9:00 AM ET Full cycle: BLOCKED (0 sent, 1 blocker(s); cycle preflight)"
    ]
@@ -439,7 +437,6 @@
    1,
    1,
    1,
-   1,
    0,
    0,
    3,
@@ -465,10 +462,10 @@
    10,
    6,
    4,
-   9
+   9,
+   7
   ],
   "FoundrySafetyAudit.js": [
-   1,
    4,
    0,
    0,
@@ -497,10 +494,10 @@
    1,
    0,
    0,
-   2
+   2,
+   1
   ],
   "FoundryGmailReconcile.js": [
-   13,
    3,
    129,
    171,
@@ -529,10 +526,10 @@
    30,
    23,
    6,
-   20
+   20,
+   9
   ],
   "FoundryRefillPlan.js": [
-   1,
    94,
    1193,
    148,
@@ -561,7 +558,8 @@
    6,
    10,
    10,
-   15
+   15,
+   13
   ],
   "FastTargetedDiscovery.js": [
    7,
@@ -1019,7 +1017,6 @@
    1
   ],
   "FoundryFinalHandoffExport.js": [
-   1,
    2,
    0,
    1,
@@ -1048,10 +1045,10 @@
    11,
    11,
    0,
-   1
+   1,
+   0
   ],
   "FoundryLearningReport.js": [
-   0,
    2,
    0,
    1,
@@ -1080,7 +1077,8 @@
    1,
    0,
    0,
-   3
+   3,
+   1
   ],
   "FoundryContactAudit.js": [
    3,
@@ -1437,7 +1435,8 @@
    23,
    46,
    11,
-   49
+   49,
+   20
   ],
   "FoundryCandidatePreview.js": [
    2,
@@ -1454,7 +1453,8 @@
    10,
    8,
    5,
-   14
+   14,
+   10
   ],
   "FoundrySend.js": [
    371,
@@ -1488,7 +1488,8 @@
    2,
    4,
    1,
-   7
+   7,
+   3
   ],
   "FoundryBulkCompanyRefill.js": [
    73,

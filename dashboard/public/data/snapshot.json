@@ -1,6 +1,6 @@
 {
  "schemaVersion": 1,
- "generatedAt": "2026-12-29T04:57:52.096Z",
+ "generatedAt": "2026-12-29T05:02:51.967Z",
  "sourceAsOf": "2026-12-28T22:01:13.358Z",
  "timezone": "America/New_York",
  "exporter": {
@@ -15,7 +15,7 @@
    "Gmail authorization: Configuration / authorization incomplete; sender is gated",
    "Daily quality audit: SENT_HISTORY_NOT_RECONCILED_WITH_GMAIL, EXPORT_COUNT_MISMATCH",
    "Gmail ↔ CRM ledger reconciliation: Historical Gmail sends not reconciled; zero local sends is not proof of zero sent",
-   "Preparation freshness: Last prepared 78.8h ago"
+   "Preparation freshness: Last prepared 78.9h ago"
   ],
   "checks": [
    {
@@ -64,7 +64,7 @@
     "id": "preparation_fresh",
     "label": "Preparation freshness",
     "state": "WARN",
-    "detail": "Last prepared 78.8h ago",
+    "detail": "Last prepared 78.9h ago",
     "blocking": false
    },
    {
@@ -347,10 +347,6 @@
   "inboxDeliveryConfirmed": false,
   "daily": [
    {
-    "day": "2026-11-29",
-    "count": 0
-   },
-   {
     "day": "2026-11-30",
     "count": 0
    },
@@ -465,6 +461,10 @@
    {
     "day": "2026-12-28",
     "count": 0
+   },
+   {
+    "day": "2026-12-29",
+    "count": 0
    }
   ],
   "byCampaign": [
@@ -513,38 +513,38 @@
    {
     "id": "MORNING",
     "label": "9:00 AM ET Full cycle",
-    "scheduledAt": "2026-12-28T14:00:00.000Z",
-    "startedAt": "2026-12-28T14:00:06.0697567Z",
-    "finishedAt": "2026-12-28T14:00:47.5482259Z",
-    "sent": 0,
-    "errors": 1,
-    "runId": "foundry_cycle",
-    "evidence": "CYCLE_PREFLIGHT",
-    "state": "BLOCKED"
+    "scheduledAt": "2026-12-29T14:00:00.000Z",
+    "startedAt": null,
+    "finishedAt": null,
+    "sent": null,
+    "errors": null,
+    "runId": null,
+    "evidence": "NONE",
+    "state": "SCHEDULED"
    },
    {
     "id": "MIDDAY",
     "label": "1:00 PM ET Full cycle",
-    "scheduledAt": "2026-12-28T18:00:00.000Z",
-    "startedAt": "2026-12-28T18:00:04.7507397Z",
-    "finishedAt": "2026-12-28T18:02:14.5798721Z",
-    "sent": 0,
-    "errors": 1,
-    "runId": "foundry_cycle",
-    "evidence": "CYCLE_PREFLIGHT",
-    "state": "BLOCKED"
+    "scheduledAt": "2026-12-29T18:00:00.000Z",
+    "startedAt": null,
+    "finishedAt": null,
+    "sent": null,
+    "errors": null,
+    "runId": null,
+    "evidence": "NONE",
+    "state": "SCHEDULED"
    },
    {
     "id": "AFTERNOON",
     "label": "5:00 PM ET Full cycle",
-    "scheduledAt": "2026-12-28T22:00:00.000Z",
-    "startedAt": "2026-12-28T22:00:05.2752498Z",
-    "finishedAt": "2026-12-28T22:01:13.4679968Z",
-    "sent": 0,
-    "errors": 1,
-    "runId": "foundry_cycle",
-    "evidence": "CYCLE_PREFLIGHT",
-    "state": "BLOCKED"
+    "scheduledAt": "2026-12-29T22:00:00.000Z",
+    "startedAt": null,
+    "finishedAt": null,
+    "sent": null,
+    "errors": null,
+    "runId": null,
+    "evidence": "NONE",
+    "state": "SCHEDULED"
    }
   ],
   "lastDispatch": {
@@ -858,10 +858,6 @@
   ],
   "emailActivity": [
    {
-    "day": "2026-11-29",
-    "count": 0
-   },
-   {
     "day": "2026-11-30",
     "count": 0
    },
@@ -975,6 +971,10 @@
    },
    {
     "day": "2026-12-28",
+    "count": 0
+   },
+   {
+    "day": "2026-12-29",
     "count": 0
    }
   ],
@@ -1253,6 +1253,13 @@
     "failed": 0,
     "blocked": 3,
     "unknown": 0
+   },
+   {
+    "day": "2026-12-29",
+    "completed": 0,
+    "failed": 0,
+    "blocked": 0,
+    "unknown": 0
    }
   ],
   "conversionTrend": []
@@ -1264,7 +1271,7 @@
    "title": "Gmail authorization missing",
    "detail": "Sending is gated until both Gmail accounts are authorized and history is reconciled.",
    "firstDetected": "2026-12-28T14:52:52.049Z",
-   "lastDetected": "2026-12-29T04:57:52.096Z",
+   "lastDetected": "2026-12-29T05:02:51.967Z",
    "state": "ACTIVE"
   },
   {
@@ -1273,34 +1280,7 @@
    "title": "Dispatch history gate blocked",
    "detail": "Reconcile both Gmail histories before any cold outreach. READY routes are candidate routes, not approved recipients.",
    "firstDetected": "2026-12-28T14:52:52.049Z",
-   "lastDetected": "2026-12-29T04:57:52.096Z",
-   "state": "ACTIVE"
-  },
-  {
-   "id": "DISPATCH_BLOCKED_MORNING",
-   "severity": "CRITICAL",
-   "title": "Dispatch blocked · 9:00 AM ET Full cycle",
-   "detail": "0 sent, 1 blocker(s). Evidence: CYCLE_PREFLIGHT.",
-   "firstDetected": "2026-12-28T14:52:52.049Z",
-   "lastDetected": "2026-12-29T04:57:52.096Z",
-   "state": "ACTIVE"
-  },
-  {
-   "id": "DISPATCH_BLOCKED_MIDDAY",
-   "severity": "CRITICAL",
-   "title": "Dispatch blocked · 1:00 PM ET Full cycle",
-   "detail": "0 sent, 1 blocker(s). Evidence: CYCLE_PREFLIGHT.",
-   "firstDetected": "2026-12-28T18:52:52.089Z",
-   "lastDetected": "2026-12-29T04:57:52.096Z",
-   "state": "ACTIVE"
-  },
-  {
-   "id": "DISPATCH_BLOCKED_AFTERNOON",
-   "severity": "CRITICAL",
-   "title": "Dispatch blocked · 5:00 PM ET Full cycle",
-   "detail": "0 sent, 1 blocker(s). Evidence: CYCLE_PREFLIGHT.",
-   "firstDetected": "2026-12-28T22:52:52.346Z",
-   "lastDetected": "2026-12-29T04:57:52.096Z",
+   "lastDetected": "2026-12-29T05:02:51.967Z",
    "state": "ACTIVE"
   },
   {
@@ -1309,7 +1289,7 @@
    "title": "Zero send-eligible email routes",
    "detail": "369 candidate READY routes; 0 final send-eligible routes in the latest audit.",
    "firstDetected": "2026-12-28T14:52:52.049Z",
-   "lastDetected": "2026-12-29T04:57:52.096Z",
+   "lastDetected": "2026-12-29T05:02:51.967Z",
    "state": "ACTIVE"
   },
   {
@@ -1318,7 +1298,7 @@
    "title": "Daily audit failing",
    "detail": "sent history not reconciled with gmail, export count mismatch",
    "firstDetected": "2026-12-28T14:52:52.049Z",
-   "lastDetected": "2026-12-29T04:57:52.096Z",
+   "lastDetected": "2026-12-29T05:02:51.967Z",
    "state": "ACTIVE"
   },
   {
@@ -1327,7 +1307,7 @@
    "title": "EMAIL-ready inventory critical",
    "detail": "4 campaign(s) under 150 EMAIL-ready: Interior detailing, Property services, Website design, Inquiry follow-up.",
    "firstDetected": "2026-11-04T17:56:36.760Z",
-   "lastDetected": "2026-12-29T04:57:52.096Z",
+   "lastDetected": "2026-12-29T05:02:51.967Z",
    "state": "ACTIVE"
   },
   {
@@ -1336,7 +1316,7 @@
    "title": "Preparation stale",
    "detail": "No preparation report in the last 26 hours.",
    "firstDetected": "2026-12-27T00:12:52.890Z",
-   "lastDetected": "2026-12-29T04:57:52.096Z",
+   "lastDetected": "2026-12-29T05:02:51.967Z",
    "state": "ACTIVE"
   },
   {
@@ -1345,7 +1325,7 @@
    "title": "Bulk prospect recovery completed",
    "detail": "1609 company domains reviewed; 373 newly documented emails. 536 historical identities reviewed; 29 restored. Final eligible inventory is shown in Queue Prep.",
    "firstDetected": "2026-12-25T18:52:51.677Z",
-   "lastDetected": "2026-12-29T04:57:52.096Z",
+   "lastDetected": "2026-12-29T05:02:51.967Z",
    "state": "ACTIVE"
   },
   {
@@ -1354,7 +1334,7 @@
    "title": "349 locally cleared prospects (provisional)",
    "detail": "Website 128 · Inquiry 66 · Estimate 155 · Property 0 · Detailing 0. Not send-authorized; Gmail history and final identity/dispatch checks still required.",
    "firstDetected": "2026-12-28T14:52:52.049Z",
-   "lastDetected": "2026-12-29T04:57:52.096Z",
+   "lastDetected": "2026-12-29T05:02:51.967Z",
    "state": "ACTIVE"
   },
   {
@@ -1363,7 +1343,7 @@
    "title": "Recovery report · 2026-12-19",
    "detail": "0 cold emails accepted; 2 inbound quote replies recorded; 10 prior-contact routes excluded. Separate from routine dispatch.",
    "firstDetected": "2026-12-19T19:53:56.857Z",
-   "lastDetected": "2026-12-29T04:57:52.096Z",
+   "lastDetected": "2026-12-29T05:02:51.967Z",
    "state": "ACTIVE"
   },
   {
@@ -1372,7 +1352,7 @@
    "title": "Recovery repairs verified",
    "detail": "4 engine modules repaired: refill exclusion, website candidate eligibility, audit accuracy, official-site discovery. 34 tests passed, 0 failed. Fixture inventory is not live.",
    "firstDetected": "2026-12-19T19:53:56.857Z",
-   "lastDetected": "2026-12-29T04:57:52.096Z",
+   "lastDetected": "2026-12-29T05:02:51.967Z",
    "state": "ACTIVE"
   }
  ],
@@ -1768,6 +1748,20 @@
      "completed": 0,
      "failed": 0,
      "blocked": 3,
+     "unknown": 0
+    }
+   },
+   {
+    "day": "2026-12-29",
+    "total": 6319,
+    "qualified": 3108,
+    "ready": 369,
+    "sent": 0,
+    "health": "BLOCKED",
+    "windows": {
+     "completed": 0,
+     "failed": 0,
+     "blocked": 0,
      "unknown": 0
     }
    }

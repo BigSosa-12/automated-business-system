@@ -1,7 +1,7 @@
 {
  "schemaVersion": 1,
- "generatedAt": "2026-12-31T23:14:38.515Z",
- "lastLogAt": "2026-12-30T22:01:48.703Z",
+ "generatedAt": "2026-12-31T23:17:55.410Z",
+ "lastLogAt": "2026-12-31T23:16:01.755Z",
  "thresholds": {
   "snapshotStaleMin": 75,
   "processingTtlMin": 6,
@@ -25,7 +25,7 @@
  "process": null,
  "heartbeats": {
   "exporter": {
-   "lastSuccessAt": "2026-12-31T23:14:38.515Z",
+   "lastSuccessAt": "2026-12-31T23:17:55.410Z",
    "lastError": null,
    "staleAfterMin": 75,
    "note": "Age is judged from this file’s publish time on GitHub Pages"
@@ -56,7 +56,7 @@
     {
      "id": "AFTERNOON",
      "label": "5:00 PM ET Full cycle",
-     "state": "UNKNOWN"
+     "state": "BLOCKED"
     }
    ],
    "next": null
@@ -366,6 +366,16 @@
    "title": "Historical Gmail reconciliation incomplete",
    "evidence": [
     "Both histories must be reconciled before cold dispatch"
+   ]
+  },
+  {
+   "id": "DISPATCH_ERRORS",
+   "rank": 90,
+   "severity": "CRITICAL",
+   "stage": "GMAIL_DISPATCH",
+   "title": "Dispatch window did not complete cleanly",
+   "evidence": [
+    "5:00 PM ET Full cycle: BLOCKED (0 sent, 1 blocker(s); cycle preflight)"
    ]
   },
   {

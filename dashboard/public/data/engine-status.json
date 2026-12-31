@@ -1,6 +1,6 @@
 {
  "schemaVersion": 1,
- "generatedAt": "2026-12-31T07:02:53.388Z",
+ "generatedAt": "2026-12-31T23:14:38.515Z",
  "lastLogAt": "2026-12-30T22:01:48.703Z",
  "thresholds": {
   "snapshotStaleMin": 75,
@@ -25,7 +25,7 @@
  "process": null,
  "heartbeats": {
   "exporter": {
-   "lastSuccessAt": "2026-12-31T07:02:53.388Z",
+   "lastSuccessAt": "2026-12-31T23:14:38.515Z",
    "lastError": null,
    "staleAfterMin": 75,
    "note": "Age is judged from this file’s publish time on GitHub Pages"
@@ -46,23 +46,20 @@
     {
      "id": "MORNING",
      "label": "9:00 AM ET Full cycle",
-     "state": "SCHEDULED"
+     "state": "UNKNOWN"
     },
     {
      "id": "MIDDAY",
      "label": "1:00 PM ET Full cycle",
-     "state": "SCHEDULED"
+     "state": "UNKNOWN"
     },
     {
      "id": "AFTERNOON",
      "label": "5:00 PM ET Full cycle",
-     "state": "SCHEDULED"
+     "state": "UNKNOWN"
     }
    ],
-   "next": {
-    "label": "9:00 AM ET Full cycle",
-    "at": "2026-12-31T14:00:00.000Z"
-   }
+   "next": null
   }
  },
  "indicators": [
@@ -213,7 +210,7 @@
    "state": "WARN",
    "lastSuccess": "2026-12-25T22:08:31.228Z",
    "activity": null,
-   "errors": 2,
+   "errors": 0,
    "reason": "Stage stale",
    "items": 351,
    "detail": {
@@ -307,7 +304,7 @@
    "state": "UNKNOWN",
    "lastSuccess": "2026-12-25T22:08:20.045Z",
    "activity": null,
-   "errors": 2,
+   "errors": 0,
    "reason": "Reply coverage unknown",
    "items": null,
    "detail": {

@@ -1,6 +1,6 @@
 {
  "schemaVersion": 1,
- "generatedAt": "2027-01-01T00:47:56.649Z",
+ "generatedAt": "2027-01-01T00:53:21.198Z",
  "sourceAsOf": "2026-12-30T22:01:48.630Z",
  "timezone": "America/New_York",
  "exporter": {
@@ -519,8 +519,8 @@
     "sent": null,
     "errors": null,
     "runId": null,
-    "evidence": "TASK_SCHEDULER",
-    "state": "FAILED"
+    "evidence": "NONE",
+    "state": "UNKNOWN"
    },
    {
     "id": "MIDDAY",
@@ -531,8 +531,8 @@
     "sent": null,
     "errors": null,
     "runId": null,
-    "evidence": "TASK_SCHEDULER",
-    "state": "FAILED"
+    "evidence": "NONE",
+    "state": "UNKNOWN"
    },
    {
     "id": "AFTERNOON",
@@ -680,8 +680,8 @@
   }
  ],
  "schedulerEvidence": {
-  "available": true,
-  "reason": null
+  "available": false,
+  "reason": "ETIMEDOUT"
  },
  "locks": {
   "production": "FREE",
@@ -1271,9 +1271,9 @@
    {
     "day": "2026-12-31",
     "completed": 0,
-    "failed": 2,
+    "failed": 0,
     "blocked": 1,
-    "unknown": 0
+    "unknown": 2
    }
   ],
   "conversionTrend": []
@@ -1285,7 +1285,7 @@
    "title": "Gmail authorization missing",
    "detail": "Sending is gated until both Gmail accounts are authorized and history is reconciled.",
    "firstDetected": "2026-12-28T14:52:52.049Z",
-   "lastDetected": "2027-01-01T00:47:56.649Z",
+   "lastDetected": "2027-01-01T00:53:21.198Z",
    "state": "ACTIVE"
   },
   {
@@ -1294,25 +1294,7 @@
    "title": "Dispatch history gate blocked",
    "detail": "Reconcile both Gmail histories before any cold outreach. READY routes are candidate routes, not approved recipients.",
    "firstDetected": "2026-12-28T14:52:52.049Z",
-   "lastDetected": "2027-01-01T00:47:56.649Z",
-   "state": "ACTIVE"
-  },
-  {
-   "id": "DISPATCH_FAILED_MORNING",
-   "severity": "CRITICAL",
-   "title": "Dispatch failed · 9:00 AM ET Full cycle",
-   "detail": "0 sent, 0 blocker(s). Evidence: TASK_SCHEDULER.",
-   "firstDetected": "2026-12-31T23:22:52.253Z",
-   "lastDetected": "2027-01-01T00:47:56.649Z",
-   "state": "ACTIVE"
-  },
-  {
-   "id": "DISPATCH_FAILED_MIDDAY",
-   "severity": "CRITICAL",
-   "title": "Dispatch failed · 1:00 PM ET Full cycle",
-   "detail": "0 sent, 0 blocker(s). Evidence: TASK_SCHEDULER.",
-   "firstDetected": "2026-12-31T23:22:52.253Z",
-   "lastDetected": "2027-01-01T00:47:56.649Z",
+   "lastDetected": "2027-01-01T00:53:21.198Z",
    "state": "ACTIVE"
   },
   {
@@ -1321,7 +1303,7 @@
    "title": "Dispatch blocked · 5:00 PM ET Full cycle",
    "detail": "0 sent, 1 blocker(s). Evidence: CYCLE_PREFLIGHT.",
    "firstDetected": "2026-12-31T23:17:55.410Z",
-   "lastDetected": "2027-01-01T00:47:56.649Z",
+   "lastDetected": "2027-01-01T00:53:21.198Z",
    "state": "ACTIVE"
   },
   {
@@ -1330,7 +1312,7 @@
    "title": "Zero send-eligible email routes",
    "detail": "369 candidate READY routes; 0 final send-eligible routes in the latest audit.",
    "firstDetected": "2026-12-28T14:52:52.049Z",
-   "lastDetected": "2027-01-01T00:47:56.649Z",
+   "lastDetected": "2027-01-01T00:53:21.198Z",
    "state": "ACTIVE"
   },
   {
@@ -1339,7 +1321,7 @@
    "title": "Daily audit failing",
    "detail": "sent history not reconciled with gmail, export count mismatch",
    "firstDetected": "2026-12-28T14:52:52.049Z",
-   "lastDetected": "2027-01-01T00:47:56.649Z",
+   "lastDetected": "2027-01-01T00:53:21.198Z",
    "state": "ACTIVE"
   },
   {
@@ -1348,7 +1330,7 @@
    "title": "EMAIL-ready inventory critical",
    "detail": "4 campaign(s) under 150 EMAIL-ready: Interior detailing, Property services, Website design, Inquiry follow-up.",
    "firstDetected": "2026-11-04T17:56:36.760Z",
-   "lastDetected": "2027-01-01T00:47:56.649Z",
+   "lastDetected": "2027-01-01T00:53:21.198Z",
    "state": "ACTIVE"
   },
   {
@@ -1357,7 +1339,7 @@
    "title": "Preparation stale",
    "detail": "No preparation report in the last 26 hours.",
    "firstDetected": "2026-12-27T00:12:52.890Z",
-   "lastDetected": "2027-01-01T00:47:56.649Z",
+   "lastDetected": "2027-01-01T00:53:21.198Z",
    "state": "ACTIVE"
   },
   {
@@ -1366,7 +1348,7 @@
    "title": "Bulk prospect recovery completed",
    "detail": "1609 company domains reviewed; 373 newly documented emails. 536 historical identities reviewed; 29 restored. Final eligible inventory is shown in Queue Prep.",
    "firstDetected": "2026-12-25T18:52:51.677Z",
-   "lastDetected": "2027-01-01T00:47:56.649Z",
+   "lastDetected": "2027-01-01T00:53:21.198Z",
    "state": "ACTIVE"
   },
   {
@@ -1375,7 +1357,7 @@
    "title": "Recovery report · 2026-12-19",
    "detail": "0 cold emails accepted; 2 inbound quote replies recorded; 10 prior-contact routes excluded. Separate from routine dispatch.",
    "firstDetected": "2026-12-19T19:53:56.857Z",
-   "lastDetected": "2027-01-01T00:47:56.649Z",
+   "lastDetected": "2027-01-01T00:53:21.198Z",
    "state": "ACTIVE"
   },
   {
@@ -1384,7 +1366,7 @@
    "title": "Recovery repairs verified",
    "detail": "4 engine modules repaired: refill exclusion, website candidate eligibility, audit accuracy, official-site discovery. 34 tests passed, 0 failed. Fixture inventory is not live.",
    "firstDetected": "2026-12-19T19:53:56.857Z",
-   "lastDetected": "2027-01-01T00:47:56.649Z",
+   "lastDetected": "2027-01-01T00:53:21.198Z",
    "state": "ACTIVE"
   }
  ],
@@ -1820,9 +1802,9 @@
     "health": "BLOCKED",
     "windows": {
      "completed": 0,
-     "failed": 2,
+     "failed": 0,
      "blocked": 1,
-     "unknown": 0
+     "unknown": 2
     }
    }
   ]
@@ -1854,8 +1836,8 @@
     "note": "Sales/revenue not recorded"
    },
    "taskScheduler": {
-    "state": "AVAILABLE",
-    "note": "schtasks query"
+    "state": "UNAVAILABLE",
+    "note": "Task definitions only (no run results)"
    }
   },
   "crossChecks": [

@@ -1,6 +1,6 @@
 {
  "schemaVersion": 1,
- "generatedAt": "2027-01-02T19:24:07.986Z",
+ "generatedAt": "2027-01-02T19:28:59.167Z",
  "lastLogAt": "2027-01-02T03:51:19.895Z",
  "thresholds": {
   "snapshotStaleMin": 75,
@@ -25,8 +25,8 @@
  "process": null,
  "heartbeats": {
   "exporter": {
-   "lastSuccessAt": "2027-01-02T19:24:07.986Z",
-   "lastError": null,
+   "lastSuccessAt": "2027-01-02T19:28:59.167Z",
+   "lastError": "spawnSync git ETIMEDOUT",
    "staleAfterMin": 75,
    "note": "Age is judged from this file’s publish time on GitHub Pages"
   },
@@ -380,6 +380,16 @@
    "evidence": [
     "1:00 PM ET Full cycle: MISSED (0 sent, 0 blocker(s); task scheduler)",
     "9:00 AM ET Full cycle: MISSED (0 sent, 0 blocker(s); task scheduler)"
+   ]
+  },
+  {
+   "id": "PUBLISH_FAILURE",
+   "rank": 85,
+   "severity": "WARNING",
+   "stage": null,
+   "title": "Snapshot publishing failed",
+   "evidence": [
+    "spawnSync git ETIMEDOUT"
    ]
   },
   {

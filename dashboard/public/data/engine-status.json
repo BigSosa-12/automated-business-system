@@ -1,6 +1,6 @@
 {
  "schemaVersion": 1,
- "generatedAt": "2027-01-02T06:42:53.312Z",
+ "generatedAt": "2027-01-02T06:47:53.377Z",
  "lastLogAt": "2027-01-02T03:51:19.895Z",
  "thresholds": {
   "snapshotStaleMin": 75,
@@ -25,8 +25,8 @@
  "process": null,
  "heartbeats": {
   "exporter": {
-   "lastSuccessAt": "2027-01-02T06:42:53.312Z",
-   "lastError": "warning: in the working copy of 'dashboard/public/data/engine-status.json', LF will be replaced by CRLF the next time Git touches it warning: in the working co…",
+   "lastSuccessAt": "2027-01-02T06:47:53.377Z",
+   "lastError": null,
    "staleAfterMin": 75,
    "note": "Age is judged from this file’s publish time on GitHub Pages"
   },
@@ -369,16 +369,6 @@
    "title": "Historical Gmail reconciliation incomplete",
    "evidence": [
     "Both histories must be reconciled before cold dispatch"
-   ]
-  },
-  {
-   "id": "PUBLISH_FAILURE",
-   "rank": 85,
-   "severity": "WARNING",
-   "stage": null,
-   "title": "Snapshot publishing failed",
-   "evidence": [
-    "warning: in the working copy of 'dashboard/public/data/engine-status.json', LF will be replaced by CRLF the next time Git touches it warning: in the working copy of 'dashboard/public/data/snapshot.js…"
    ]
   },
   {
